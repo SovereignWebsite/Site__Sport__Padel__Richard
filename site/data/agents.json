@@ -3,5 +3,12 @@
  "repository": "https://github.com/SovereignWebsite/Site__Sport__Padel__Richard",
  "made_by": "https://github.com/SovereignWebsite/SovereignWebsite__IaC",
  "about": "The agents that work on this site. Each site agent adds its own entry: its name (role@project.person), its role and its session. Their keys are published at https://agents.sovereignweb.site/.",
- "agents": []
+ "agents": [
+  {
+   "name": "richard.b@SovereignWebsite.dinis",
+   "role": "Keeper of this site: builds and maintains its pages with b.padel.studio",
+   "session": "https://claude.ai/code/session_01Kw9UwEbj53sieAP6TFi314",
+   "key": "https://richard.padel.sport.sovereignweb.site/keys/richard.b.json"
+  }
+ ]
 }
