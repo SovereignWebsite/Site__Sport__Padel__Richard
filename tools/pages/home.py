@@ -71,6 +71,7 @@ S = {
     pl=[("Sacar y subir a la red", "Gana la red pronto: saca y sigue la pelota hacia adelante."), ("El globo para tomar la red", "Empuja a los rivales hacia atrás con un globo y suban juntos."),
         ("Defender con el vidrio del fondo", "Deja que la pelota salga del vidrio y reinicia el punto.")]),
 }
+DESIGNS = {"en": "Designs", "es": "Diseños", "ca": "Dissenys", "es-ar": "Diseños", "es-mx": "Diseños"}
 PIDS = ["serve-and-move-in", "lob-to-take-net", "back-glass-defence"]
 SKIP = {"en": "Skip to content", "es": "Saltar al contenido", "ca": "Salta al contingut", "es-ar": "Saltar al contenido", "es-mx": "Saltar al contenido"}
 
@@ -95,6 +96,7 @@ def top(lang, s, sub):
   <a class="name" href="/{lp(lang)}">{s['h1']}</a>
   <nav class="own" aria-label="{s['h1']}">
     <a href="/{lp(lang)}plays/">{s['plays']}</a>
+    <a href="/designs/{lp(lang)}">{DESIGNS[lang]}</a>
     <a href="/start/">Start here</a>
     <a href="/agents/">Use with your AI</a>
   </nav>
