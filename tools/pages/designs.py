@@ -43,7 +43,8 @@ def play(theme, pid="serve-and-move-in"):
 
 def page(slug, lang, title, desc, css, body):
     t = T[lang]
-    return (head(title, desc, path(slug, lang), BASE_CSS + "\n" + css, lang=hl(lang), noindex=True, alternates=alts(slug))
+    card = f"{U}assets/share/design-{slug}.jpg" if os.path.exists(f"site/assets/share/design-{slug}.jpg") else None
+    return (head(title, desc, path(slug, lang), BASE_CSS + "\n" + css, lang=hl(lang), noindex=True, alternates=alts(slug), image=card, image_alt=f"Design preview: {title}")
             + f'<body class="d-{slug}">\n<a class="skip" href="#main">{SKIP[lang]}</a>\n{FAMILY}\n{preview(t, slug, lang)}\n{body}\n{EMBED}\n</body>\n</html>\n')
 
 
@@ -310,26 +311,47 @@ h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1;margin:.4rem 0 1rem}p{color:va
 .sw3 span{border:3px solid #b3261e;padding:.2rem .6rem;transform:rotate(5deg)}
 .sw4{background:#11203b;color:#fff;font-weight:900}.sw4 span{border-bottom:4px solid #ff5a1f}
 .sw5{background:#e3ee4d;color:#111}.sw5 span{background:#fff;border-radius:10px;padding:.5rem 1rem;box-shadow:0 6px 16px rgba(0,0,0,.15)}
+.card img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:1px solid var(--line)}
 .txt{display:block;padding:1rem 1.2rem 1.3rem}.txt strong{display:block;font-size:1.2rem}.txt .d{display:block;color:var(--muted);font-size:.95rem;margin-top:.3rem}
 footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}"""
 
 
+def thumb(s, lang, i, t):
+    f = f"assets/designs/{s}-{lang}.jpg"
+    if os.path.exists("site/" + f):
+        return f'<img src="/{f}" width="960" height="600" alt="" loading="lazy" decoding="async">'
+    return f'<span class="sw sw{i + 1}"><span>{t["names"][i]}</span></span>'
+
+
 def index(lang):
     t = T[lang]
-    cards = "".join(f'<li><a class="card" href="/{path(s, lang)}"><span class="sw sw{i + 1}"><span>{t["names"][i]}</span></span>'
+    cards = "".join(f'<li><a class="card" href="/{path(s, lang)}">{thumb(s, lang, i, t)}'
                     f'<span class="txt"><strong>{i + 1}. {t["names"][i]}</strong><span class="d">{t["ideas"][i]}</span></span></a></li>' for i, s in enumerate(SLUGS))
     body = f"""<main id="main">
 <div class="mark">{t['ix_mark']}</div><h1>{t['ix_h1']}</h1>
 <p>{t['ix_lede']}</p><p>{t['ix_pick']}</p>
 <ul class="grid">{cards}</ul>
 <p>{t['ix_tr']}</p>
+<p>As data: <a href="/designs/designs.json">designs.json</a>. Each design has its own link preview card.</p>
 {footer()}
 </main>"""
     html = head(t["ix_h1"], t["ix_lede"][:150], path("", lang), BASE_CSS + "\n" + IX_CSS, lang=hl(lang), noindex=True, alternates=alts(""))
     return html + f'<body>\n<a class="skip" href="#main">{SKIP[lang]}</a>\n{FAMILY}\n{preview(t, "", lang)}\n{body}\n</body>\n</html>\n'
 
 
+def data():
+    import json
+    t = T["en"]
+    return json.dumps({"about": "Five design previews for Richard's site, each a different idea, in five languages. Placeholder words only.",
+        "languages": [{"code": h, "path": p} for _, h, p, _ in LANGS],
+        "designs": [{"id": s, "name": t["names"][i], "idea": t["ideas"][i], "url": U + path(s, "en"),
+                     "languages": {h: U + path(s, c) for c, h, _, _ in LANGS},
+                     "preview": U + f"assets/designs/{s}-en.jpg", "share_card": U + f"assets/share/design-{s}.jpg"} for i, s in enumerate(SLUGS)]},
+        indent=1, ensure_ascii=False) + "\n"
+
+
 if __name__ == "__main__":
+    write("site/designs/designs.json", data())
     for old in ["centre-court", "coachs-board", "clay-journal"]:  # the first round of previews, retired
         shutil.rmtree(f"site/designs/{old}", ignore_errors=True)
     for c, _, _, _ in LANGS:

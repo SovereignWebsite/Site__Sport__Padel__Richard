@@ -1,0 +1,102 @@
+{
+ "about": "Five design previews for Richard's site, each a different idea, in five languages. Placeholder words only.",
+ "languages": [
+  {
+   "code": "en-GB",
+   "path": ""
+  },
+  {
+   "code": "es-ES",
+   "path": "es/"
+  },
+  {
+   "code": "ca",
+   "path": "ca/"
+  },
+  {
+   "code": "es-AR",
+   "path": "es-ar/"
+  },
+  {
+   "code": "es-MX",
+   "path": "es-mx/"
+  }
+ ],
+ "designs": [
+  {
+   "id": "board",
+   "name": "Tactics Board",
+   "idea": "The method first: the plays lead the page, drawn in chalk, and every section is a drill.",
+   "url": "https://richard.padel.sport.sovereignweb.site/designs/board/",
+   "languages": {
+    "en-GB": "https://richard.padel.sport.sovereignweb.site/designs/board/",
+    "es-ES": "https://richard.padel.sport.sovereignweb.site/designs/board/es/",
+    "ca": "https://richard.padel.sport.sovereignweb.site/designs/board/ca/",
+    "es-AR": "https://richard.padel.sport.sovereignweb.site/designs/board/es-ar/",
+    "es-MX": "https://richard.padel.sport.sovereignweb.site/designs/board/es-mx/"
+   },
+   "preview": "https://richard.padel.sport.sovereignweb.site/assets/designs/board-en.jpg",
+   "share_card": "https://richard.padel.sport.sovereignweb.site/assets/share/design-board.jpg"
+  },
+  {
+   "id": "passport",
+   "name": "Passport",
+   "idea": "The international coach: an identity page, a visa for each way to train, stamps for places coached.",
+   "url": "https://richard.padel.sport.sovereignweb.site/designs/passport/",
+   "languages": {
+    "en-GB": "https://richard.padel.sport.sovereignweb.site/designs/passport/",
+    "es-ES": "https://richard.padel.sport.sovereignweb.site/designs/passport/es/",
+    "ca": "https://richard.padel.sport.sovereignweb.site/designs/passport/ca/",
+    "es-AR": "https://richard.padel.sport.sovereignweb.site/designs/passport/es-ar/",
+    "es-MX": "https://richard.padel.sport.sovereignweb.site/designs/passport/es-mx/"
+   },
+   "preview": "https://richard.padel.sport.sovereignweb.site/assets/designs/passport-en.jpg",
+   "share_card": "https://richard.padel.sport.sovereignweb.site/assets/share/design-passport.jpg"
+  },
+  {
+   "id": "scouting",
+   "name": "Scouting Report",
+   "idea": "The visitor first: two questions about your game, and the report suggests where to start.",
+   "url": "https://richard.padel.sport.sovereignweb.site/designs/scouting/",
+   "languages": {
+    "en-GB": "https://richard.padel.sport.sovereignweb.site/designs/scouting/",
+    "es-ES": "https://richard.padel.sport.sovereignweb.site/designs/scouting/es/",
+    "ca": "https://richard.padel.sport.sovereignweb.site/designs/scouting/ca/",
+    "es-AR": "https://richard.padel.sport.sovereignweb.site/designs/scouting/es-ar/",
+    "es-MX": "https://richard.padel.sport.sovereignweb.site/designs/scouting/es-mx/"
+   },
+   "preview": "https://richard.padel.sport.sovereignweb.site/assets/designs/scouting-en.jpg",
+   "share_card": "https://richard.padel.sport.sovereignweb.site/assets/share/design-scouting.jpg"
+  },
+  {
+   "id": "draw",
+   "name": "The Draw",
+   "idea": "Progress: a tournament draw from first lesson to final, each round a step of coaching.",
+   "url": "https://richard.padel.sport.sovereignweb.site/designs/draw/",
+   "languages": {
+    "en-GB": "https://richard.padel.sport.sovereignweb.site/designs/draw/",
+    "es-ES": "https://richard.padel.sport.sovereignweb.site/designs/draw/es/",
+    "ca": "https://richard.padel.sport.sovereignweb.site/designs/draw/ca/",
+    "es-AR": "https://richard.padel.sport.sovereignweb.site/designs/draw/es-ar/",
+    "es-MX": "https://richard.padel.sport.sovereignweb.site/designs/draw/es-mx/"
+   },
+   "preview": "https://richard.padel.sport.sovereignweb.site/assets/designs/draw-en.jpg",
+   "share_card": "https://richard.padel.sport.sovereignweb.site/assets/share/design-draw.jpg"
+  },
+  {
+   "id": "ticket",
+   "name": "The Ticket",
+   "idea": "Booking first: one ticket with everything a player needs to book a session.",
+   "url": "https://richard.padel.sport.sovereignweb.site/designs/ticket/",
+   "languages": {
+    "en-GB": "https://richard.padel.sport.sovereignweb.site/designs/ticket/",
+    "es-ES": "https://richard.padel.sport.sovereignweb.site/designs/ticket/es/",
+    "ca": "https://richard.padel.sport.sovereignweb.site/designs/ticket/ca/",
+    "es-AR": "https://richard.padel.sport.sovereignweb.site/designs/ticket/es-ar/",
+    "es-MX": "https://richard.padel.sport.sovereignweb.site/designs/ticket/es-mx/"
+   },
+   "preview": "https://richard.padel.sport.sovereignweb.site/assets/designs/ticket-en.jpg",
+   "share_card": "https://richard.padel.sport.sovereignweb.site/assets/share/design-ticket.jpg"
+  }
+ ]
+}

@@ -55,7 +55,8 @@ def footer(extra=""):
     return f"<footer>\n{SITE_LINKS}\n{extra}{FOOT_TEXT}</footer>"
 
 
-def head(title, desc, path, css, lang="en-GB", noindex=False, alternates=None, site_name="Richard, padel coach"):
+def head(title, desc, path, css, lang="en-GB", noindex=False, alternates=None, site_name="Richard, padel coach", image=None, image_alt="Richard, padel coach"):
+    img = image or CARD
     robots = '<meta name="robots" content="noindex">\n' if noindex else ""
     alt = "".join(f'<link rel="alternate" hreflang="{h}" href="{U}{p}">\n' for h, p in (alternates or []))
     loc = lang.replace("-", "_")
@@ -72,15 +73,15 @@ def head(title, desc, path, css, lang="en-GB", noindex=False, alternates=None, s
 <meta property="og:url" content="{U}{path}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="{CARD}">
+<meta property="og:image" content="{img}">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Richard, padel coach">
+<meta property="og:image:alt" content="{image_alt}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
-<meta name="twitter:image" content="{CARD}">
+<meta name="twitter:image" content="{img}">
 <link rel="canonical" href="{U}{path}">
 {alt}<style>
 {FAMILY_CSS}
