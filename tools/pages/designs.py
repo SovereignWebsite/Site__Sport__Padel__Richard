@@ -1,0 +1,338 @@
+#!/usr/bin/env python3
+"""Generate site/designs/: five design previews, each built on a different idea, each in five languages.
+Run from the repository root: python3 tools/pages/designs.py
+Placeholder words only (tools/pages/i18n.py): no facts about Richard, no photos or likeness, no web fonts."""
+import sys, os, shutil
+sys.path.insert(0, os.path.dirname(__file__))
+from common import head, footer, FAMILY, write, U
+from i18n import LANGS, T
+
+EMBED = '<script src="https://padel.sport.sovereignweb.site/studio/embed.js" defer></script>'
+SKIP = {"en": "Skip to content", "es": "Saltar al contenido", "ca": "Salta al contingut", "es-ar": "Saltar al contenido", "es-mx": "Saltar al contenido"}
+SLUGS = ["board", "passport", "scouting", "draw", "ticket"]
+BASE_CSS = """footer a,main a{overflow-wrap:anywhere}
+.preview{font:14px/1.5 system-ui,sans-serif;padding:.55rem 1rem;display:flex;flex-wrap:wrap;gap:.3rem 1rem;justify-content:center;align-items:center;text-align:center}
+.preview{padding-right:10rem}@media (max-width:40rem){.preview{padding:2.7rem 1rem .6rem}}
+.preview p{margin:0}.langs{display:flex;flex-wrap:wrap;gap:.2rem .7rem;justify-content:center}.langs a[aria-current]{font-weight:700;text-decoration:none}
+.site-links{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin-bottom:.8rem;font-size:.95rem}.site-links a{font-weight:600}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}"""
+
+
+def path(slug, lang):
+    lp = dict((c, p) for c, _, p, _ in LANGS)[lang]
+    return f"designs/{slug}/{lp}" if slug else f"designs/{lp}"
+
+
+def hl(lang):
+    return dict((c, h) for c, h, _, _ in LANGS)[lang]
+
+
+def preview(t, slug, lang):
+    links = " ".join(f'<a href="/{path(slug, c)}" hreflang="{h}" lang="{h}"{" aria-current=\"page\"" if c == lang else ""}>{n}</a>' for c, h, _, n in LANGS)
+    return (f'<aside class="preview" aria-label="{t["compare"]}"><p>{t["note"]} <a href="/{path("", lang)}">{t["compare"]}</a></p>'
+            f'<nav class="langs" aria-label="{t["lang"]}">{links}</nav></aside>')
+
+
+def alts(slug):
+    return [(h, path(slug, c)) for c, h, _, _ in LANGS]
+
+
+def play(theme, pid="serve-and-move-in"):
+    return f'<div data-padel-play="{pid}" data-theme="{theme}" data-view="top"></div>'
+
+
+def page(slug, lang, title, desc, css, body):
+    t = T[lang]
+    return (head(title, desc, path(slug, lang), BASE_CSS + "\n" + css, lang=hl(lang), noindex=True, alternates=alts(slug))
+            + f'<body class="d-{slug}">\n<a class="skip" href="#main">{SKIP[lang]}</a>\n{FAMILY}\n{preview(t, slug, lang)}\n{body}\n{EMBED}\n</body>\n</html>\n')
+
+
+def court_svg(cls, label):
+    return (f'<svg class="{cls}" viewBox="-4 -4 208 108" role="img" aria-label="{label}"><rect width="200" height="100" class="cs"/>'
+            '<g class="cl"><rect width="200" height="100"/><line x1="30.5" y1="0" x2="30.5" y2="100"/><line x1="169.5" y1="0" x2="169.5" y2="100"/>'
+            '<line x1="30.5" y1="50" x2="169.5" y2="50"/></g><line x1="100" y1="-3" x2="100" y2="103" class="cn"/></svg>')
+
+
+# ------------------------------------------------------------------ 1. Tactics board: the method leads
+BOARD_CSS = """:root{--bg:#20362c;--fg:#f2efe5;--muted:#d0d4c8;--chalk:#f4d56a;--line:rgba(242,239,229,.28);--family-fg:#d7dbcf;--family-fg-strong:#fff;--family-bg:#20362c;--family-top:2.2rem}
+body{color:var(--fg);font:18px/1.65 Georgia,"Iowan Old Style",serif;background:radial-gradient(ellipse at 20% 0%,#2b4a3d,transparent 55%),radial-gradient(ellipse at 90% 100%,#284437,transparent 50%),var(--bg)}
+a{color:var(--chalk)}.preview{background:#162820;color:var(--muted)}
+.hand{font-family:"Chalkboard SE","Bradley Hand","Segoe Print","Comic Sans MS",cursive}
+main{max-width:66rem;margin:0 auto;padding:2.5rem 1.25rem 3rem}
+.tray{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.5rem;border-bottom:3px solid #7a5534;padding-bottom:.6rem}
+.tray b{font-weight:400;font-size:1.25rem}.tray span{color:var(--chalk)}
+.hero{display:grid;grid-template-columns:1fr 1.35fr;gap:2.5rem;align-items:center;padding:2.5rem 0}
+h1{font-weight:400;font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.05;margin:.2rem 0 1rem}
+h1 u{text-decoration:none;background:linear-gradient(transparent 80%,rgba(244,213,106,.6) 80%,rgba(244,213,106,.6) 90%,transparent 90%)}
+.lede{color:var(--muted);font-size:1.1rem}
+.drills{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:1.2rem}
+.drills li{display:grid;grid-template-columns:5.5rem 1fr;gap:1rem;align-items:start;border-top:2px dashed var(--line);padding-top:1rem}
+.drills .n{font-size:1.1rem;color:var(--chalk);transform:rotate(-4deg)}
+.drills h2{font-weight:400;font-size:1.7rem;margin:0}.drills p{margin:.2rem 0 0;color:var(--muted)}
+.cap{color:var(--muted);font-size:.95rem;margin:.6rem 0 0}
+footer{border-top:3px solid #7a5534;margin-top:3rem;padding-top:1rem;font:.85rem/1.6 system-ui,sans-serif;color:var(--muted)}
+@media (max-width:50rem){.hero{grid-template-columns:1fr}.drills li{grid-template-columns:1fr}}"""
+
+
+def board(lang):
+    t = T[lang]
+    drills = "".join(f'<li><div class="n hand">{t["pz_drill"]} {i}</div><div><h2>{t[k + "_t"]}</h2><p>{t[k + "_d"]}</p></div></li>'
+                     for i, k in enumerate(["coaching", "plays", "contact"], 1))
+    body = f"""<main id="main">
+<div class="tray"><b>Richard</b><span class="hand">{t['pz_kicker']}</span></div>
+<div class="hero">
+  <div><p class="hand" style="color:var(--chalk);margin:0">{t['coach']}</p><h1>{t['pz_h1'].replace(t['pz_h1'].split()[-1], '<u>' + t['pz_h1'].split()[-1] + '</u>')}</h1><p class="lede">{t['pz_lede']}</p></div>
+  <div><h2 class="sr">{t['pz_board']}</h2>{play('chalk')}<p class="cap hand">{t['pz_board']}. {t['illus']}</p></div>
+</div>
+<ol class="drills">{drills}</ol>
+{footer()}
+</main>"""
+    return page("board", lang, f"{T[lang]['names'][0]}: Richard", t["ideas"][0], BOARD_CSS, body)
+
+
+# ------------------------------------------------------------------ 2. Passport: the international coach
+PASS_CSS = """:root{--bg:#4a1620;--paper:#f3ecd9;--ink:#1f1b16;--muted:#4f4638;--red:#8c2232;--blue:#1d3f6e;--family-fg:#ecd9dc;--family-fg-strong:#fff;--family-bg:#4a1620;--family-top:2.2rem}
+body{background:var(--bg);color:#ecd9dc;font:17px/1.55 "Iowan Old Style",Georgia,serif}
+.spread{color:var(--ink)}
+.preview{background:#36101a;color:#ecd9dc}.preview a{color:#fff}
+main{max-width:64rem;margin:0 auto;padding:2rem 1rem 3rem}
+.cover{text-align:center;color:#e9c97a;padding:1.5rem 0 2rem;letter-spacing:.3em;text-transform:uppercase;font-size:.95rem}
+.cover h1{font-weight:400;letter-spacing:.12em;font-size:clamp(1.6rem,4vw,2.4rem);margin:.6rem 0 .4rem;color:#f1d98f}
+.cover p{letter-spacing:0;text-transform:none;color:#ecd9dc;max-width:34rem;margin:.6rem auto 0;font-size:1rem}
+.cover svg{width:5rem;height:auto}.cover .cs{fill:none}.cover .cl{fill:none;stroke:#e9c97a;stroke-width:2}.cover .cn{stroke:#e9c97a;stroke-width:3}
+.spread{display:grid;grid-template-columns:1fr 1fr;background:var(--paper);border-radius:10px;box-shadow:0 20px 50px rgba(0,0,0,.45);margin:0 0 2rem;position:relative;
+  background-image:repeating-radial-gradient(circle at 50% 50%,rgba(29,63,110,.05) 0 2px,transparent 2px 9px),linear-gradient(90deg,transparent 49.6%,rgba(0,0,0,.18) 50%,transparent 50.4%)}
+.pg{padding:1.6rem 1.8rem 2.6rem;position:relative}
+.pg .no{position:absolute;bottom:.8rem;font:12px ui-monospace,Menlo,monospace;color:var(--muted)}.pg:first-child .no{left:1.8rem}.pg:last-child .no{right:1.8rem}
+h2{font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin:0 0 1rem;font-family:system-ui,sans-serif}
+.idgrid{display:grid;grid-template-columns:8.5rem 1fr;gap:1.2rem}
+.photo{border:2px dashed var(--muted);border-radius:6px;aspect-ratio:3/4;display:grid;place-items:center;text-align:center;font-size:.8rem;color:var(--muted);padding:.5rem}
+dl{margin:0;display:grid;gap:.45rem}dt{font:11px/1.2 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}dd{margin:0;font-size:1.15rem}
+.tba{color:var(--muted);font-style:italic;font-size:.95rem}
+.mrz{grid-column:1/-1;font:15px/1.5 ui-monospace,"Courier New",monospace;letter-spacing:.12em;margin-top:1.2rem;color:var(--ink);overflow-wrap:anywhere}
+.stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:1rem}
+.stamp{aspect-ratio:1;border-radius:50%;border:3px double currentColor;display:grid;place-items:center;text-align:center;padding:1rem;font:700 .85rem/1.25 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.stamp small{display:block;font-weight:400;text-transform:none;letter-spacing:0;margin-top:.3rem}
+.s1{color:var(--blue);transform:rotate(-8deg)}.s2{color:var(--red);transform:rotate(6deg);border-radius:14px}.s3{color:#2e6b3f;transform:rotate(-3deg)}
+.blank{color:#8a7f6c;border-style:dashed;border-width:2px}
+.pg p{color:var(--muted)}
+footer{color:#ecd9dc;font:.85rem/1.6 system-ui,sans-serif;padding-top:1rem}footer a{color:#fff}
+@media (max-width:52rem){.spread{grid-template-columns:1fr;background-image:repeating-radial-gradient(circle at 50% 50%,rgba(29,63,110,.05) 0 2px,transparent 2px 9px)}.pg+.pg{border-top:1px dashed #b9ab8e}.idgrid{grid-template-columns:6.5rem 1fr}}"""
+
+
+def passport(lang):
+    t = T[lang]
+    tba = f'<span class="tba">{t["tba"]}</span>'
+    body = f"""<main id="main">
+<div class="cover">{court_svg("emb", t["pp_cover"])}<h1>{t['pp_cover']}</h1><div>Richard</div><p>{t['pp_lede']}</p></div>
+<div class="spread">
+ <section class="pg"><h2>{t['pp_id']}</h2>
+  <div class="idgrid"><div class="photo">{t['pp_photo']}</div>
+  <dl><dt>{t['pp_surname']}</dt><dd>{tba}</dd><dt>{t['pp_given']}</dt><dd>Richard</dd><dt>{t['pp_prof']}</dt><dd>{t['coach']}</dd><dt>{t['pp_langs']}</dt><dd>{tba}</dd><dt>{t['pp_base']}</dt><dd>{tba}</dd></dl>
+  <p class="mrz" aria-hidden="true">P&lt;&lt;RICHARD&lt;&lt;PADEL&lt;COACH&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</p></div>
+  <span class="no">{t['pp_page']} 2</span></section>
+ <section class="pg"><h2>{t['pp_visas']}</h2>
+  <div class="stamps"><div class="stamp s1">{t['pp_v1']}<small>{t['pp_valid']}: {t['tba']}</small></div><div class="stamp s2">{t['pp_v2']}<small>{t['pp_valid']}: {t['tba']}</small></div><div class="stamp s3">{t['pp_v3']}<small>{t['pp_valid']}: {t['tba']}</small></div></div>
+  <p>{t['coaching_d']}</p><span class="no">{t['pp_page']} 3</span></section>
+</div>
+<div class="spread">
+ <section class="pg"><h2>{t['pp_entries']}</h2>
+  <div class="stamps"><div class="stamp blank">?</div><div class="stamp blank">?</div><div class="stamp blank">?</div></div>
+  <p>{t['pp_entries_d']}</p><h2>{t['contact_t']}</h2><p>{t['contact_d']}</p><span class="no">{t['pp_page']} 4</span></section>
+ <section class="pg"><h2>{t['plays_t']}</h2>{play('print')}<p>{t['illus']}</p><span class="no">{t['pp_page']} 5</span></section>
+</div>
+{footer()}
+</main>"""
+    return page("passport", lang, f"{t['names'][1]}: Richard", t["ideas"][1], PASS_CSS, body)
+
+
+# ------------------------------------------------------------------ 3. Scouting report: the visitor first
+SC_CSS = """:root{--bg:#e9e6df;--paper:#fdfcf7;--ink:#1d1d1b;--muted:#4f4c45;--red:#b3261e;--hi:#fff2a8;--family-top:2.2rem}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Courier New",Courier,ui-monospace,monospace}
+.preview{background:#d9d5cc;color:#2b2a27;font-family:system-ui,sans-serif}.preview a{color:#1d1d1b}
+main{max-width:56rem;margin:2rem auto 3rem;background:var(--paper);box-shadow:0 2px 0 #cfcab9,0 14px 40px rgba(0,0,0,.18);padding:2.5rem clamp(1.2rem,4vw,3.2rem) 2rem;position:relative}
+.stamp{position:absolute;top:1.6rem;right:1.6rem;border:3px solid var(--red);color:var(--red);padding:.2rem .7rem;font:700 1rem system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;transform:rotate(6deg)}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:.1rem 1rem;font-size:.95rem;border-bottom:2px solid var(--ink);padding-bottom:1rem;margin-bottom:1.5rem;max-width:30rem}
+.meta b{font-weight:700}
+h1{font:800 clamp(1.8rem,4.6vw,2.8rem)/1.1 system-ui,-apple-system,sans-serif;margin:0 0 .6rem;max-width:20ch}
+.lede{color:var(--muted)}
+h2{font:700 1rem system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:.3rem;margin:2.2rem 0 1rem}
+fieldset{border:0;padding:0;margin:0 0 1.2rem}legend{font-weight:700;margin-bottom:.5rem}
+.opts{display:flex;flex-wrap:wrap;gap:.5rem}
+.opts label{display:inline-flex;align-items:center;gap:.45rem;border:2px solid var(--ink);padding:.45rem .8rem;cursor:pointer;min-height:44px;background:#fff}
+.opts input{accent-color:var(--red);width:1.1rem;height:1.1rem}
+.opts label:has(input:checked){background:var(--hi)}
+.rec{border:2px dashed var(--ink);padding:1rem 1.2rem;background:#fffbe6}
+.rec p{margin:0}.rec .r{display:none}
+.scout:has(#lv1:checked) .r1,.scout:has(#lv2:checked) .r2,.scout:has(#lv3:checked) .r3,.scout:has(#lv4:checked) .r4{display:block}
+.scout:has(input[name=lv]:checked) .pick{display:none}
+.rec .r b{background:var(--hi)}
+.redact{background:var(--ink);color:var(--paper);padding:0 .4rem;font-size:.85rem;letter-spacing:.05em}
+.lines{list-style:none;padding:0;margin:0}.lines li{display:grid;grid-template-columns:12rem 1fr;gap:1rem;padding:.45rem 0;border-bottom:1px dotted #8b8579}
+.lines span{color:var(--muted)}.lines .redact{color:var(--paper)}
+.note{font-size:.85rem;color:var(--muted);margin-top:1rem}
+footer{border-top:2px solid var(--ink);margin-top:2.5rem;padding-top:1rem;font:.85rem/1.6 system-ui,sans-serif;color:var(--muted)}
+@media (max-width:40rem){.lines li{grid-template-columns:1fr;gap:0}.stamp{position:static;display:inline-block;margin-bottom:1rem}}"""
+
+
+def scouting(lang):
+    t = T[lang]
+    lv = "".join(f'<label><input type="radio" name="lv" id="lv{i}"> {t["sc_l" + str(i)]}</label>' for i in range(1, 5))
+    gl = "".join(f'<label><input type="radio" name="goal"> {t["sc_g" + str(i)]}</label>' for i in range(1, 4))
+    recs = "".join(f'<p class="r r{i}"><b>{t["sc_l" + str(i)]}:</b> {t["sc_r" + str(i)]}</p>' for i in range(1, 5))
+    red = f'<span class="redact">{t["tba"]}</span>'
+    body = f"""<main id="main" class="scout">
+<div class="stamp" aria-hidden="true">{t['sc_stamp']}</div>
+<div class="meta"><b>{t['sc_stamp']}</b><span>No. 001</span><b>{t['coach']}</b><span>Richard</span></div>
+<h1>{t['sc_h1']}</h1><p class="lede">{t['sc_lede']}</p>
+<h2>1. {t['sc_q1']} / {t['sc_q2']}</h2>
+<fieldset><legend>{t['sc_q1']}</legend><div class="opts">{lv}</div></fieldset>
+<fieldset><legend>{t['sc_q2']}</legend><div class="opts">{gl}</div></fieldset>
+<div class="rec" aria-live="polite"><p><b>{t['sc_rec']}</b></p><p class="pick">{t['sc_pick']}</p>{recs}</div>
+<p class="note">{t['sc_note']}</p>
+<h2>2. {t['sc_subject']}</h2>
+<ul class="lines"><li><b>{t['coaching_t']}</b><span>{t['coaching_d']}</span></li><li><b>{t['pp_base']}</b>{red}</li><li><b>{t['pp_langs']}</b>{red}</li><li><b>{t['contact_t']}</b><span>{t['contact_d']}</span></li></ul>
+<h2>3. {t['sc_exhibit']}</h2>
+{play('print', 'lob-to-take-net')}<p class="note">{t['illus']}</p>
+{footer()}
+</main>"""
+    return page("scouting", lang, f"{t['names'][2]}: Richard", t["ideas"][2], SC_CSS, body)
+
+
+# ------------------------------------------------------------------ 4. The draw: progress, round by round
+DR_CSS = """:root{--bg:#f1f3f6;--fg:#11203b;--muted:#46536a;--card:#fff;--acc:#ff5a1f;--acc-ink:#b23500;--line:#c7cfdb;--family-top:2.2rem;--family-fg:#d9e0ea;--family-fg-strong:#fff;--family-bg:#11203b}
+body{background:var(--bg);color:var(--fg);font:17px/1.55 "Avenir Next","Segoe UI",system-ui,sans-serif}
+a{color:var(--acc-ink)}.preview{background:#11203b;color:#d9e0ea}.preview a{color:#fff}
+main{max-width:76rem;margin:0 auto;padding:2.5rem 1.25rem 3rem}
+.kick{font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--acc-ink);font-size:.8rem}
+h1{font-weight:900;font-size:clamp(2.4rem,6.5vw,4.6rem);line-height:.98;margin:.4rem 0 .8rem;letter-spacing:-.02em;max-width:16ch}
+.lede{color:var(--muted);max-width:40rem}
+.seed{display:inline-block;background:var(--fg);color:#fff;padding:.35rem .8rem;font-weight:700;font-size:.9rem;margin:.6rem 0 2rem}
+.bracket{display:grid;grid-template-columns:repeat(4,1fr);gap:0;list-style:none;padding:0;margin:0}
+.round{position:relative;padding:0 1.4rem}
+.round::after{content:"";position:absolute;right:0;top:50%;width:1.4rem;border-top:3px solid var(--acc)}
+.round:last-child::after{display:none}
+.round h2{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 .6rem}
+.match{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:0 2px 8px rgba(17,32,59,.06)}
+.match .row{display:flex;justify-content:space-between;padding:.55rem .8rem;border-bottom:1px solid var(--line);font-weight:700}
+.match .row:last-of-type{border-bottom:0;color:var(--muted);font-weight:500}
+.match .row span:last-child{font-variant-numeric:tabular-nums;color:var(--acc-ink)}
+.match h3{font-size:1.25rem;margin:0;padding:.7rem .8rem .2rem}.match p{margin:0;padding:0 .8rem .8rem;color:var(--muted);font-size:.95rem}
+.round:last-child .match{border:3px solid var(--acc)}
+.trophy{display:block;width:2.6rem;margin:0 auto .4rem}
+.row2{display:grid;grid-template-columns:1fr 1.3fr;gap:2.5rem;margin-top:3.5rem;align-items:start}
+.row2 h2{font-size:1.8rem;margin:0 0 .5rem;font-weight:900}
+.row2 p{color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;font-size:.85rem;color:var(--muted)}
+@media (max-width:56rem){.bracket{grid-template-columns:1fr;gap:1.4rem}.round{padding:0 0 0 1.4rem;border-left:3px solid var(--acc)}.round::after{display:none}.row2{grid-template-columns:1fr}}"""
+
+
+def draw(lang):
+    t = T[lang]
+    rounds = ""
+    for i in range(1, 5):
+        trophy = '<svg class="trophy" viewBox="0 0 40 40" aria-hidden="true"><path d="M10 4h20v8a10 10 0 0 1-20 0zM10 8H4a6 6 0 0 0 7 8M30 8h6a6 6 0 0 1-7 8M17 22h6v7h-6zM12 30h16v5H12z" fill="#ff5a1f"/></svg>' if i == 4 else ""
+        rounds += (f'<li class="round"><h2>{t["dr_r" + str(i)]}</h2><div class="match">{trophy}<div class="row"><span>{t["dr_you"]}</span><span>{i}</span></div>'
+                   f'<div class="row"><span>{t["dr_next"]}</span><span>&#8594;</span></div><h3>{t["dr_r" + str(i) + "t"]}</h3><p>{t["dr_r" + str(i) + "d"]}</p></div></li>')
+    body = f"""<main id="main">
+<div class="kick">{t['dr_kicker']} · {t['coach']}</div>
+<h1>{t['dr_h1']}</h1><p class="lede">{t['dr_lede']}</p>
+<div class="seed">{t['dr_seed']}</div>
+<ol class="bracket">{rounds}</ol>
+<div class="row2"><div><h2>{t['plays_t']}</h2><p>{t['plays_d']}</p><h2>{t['contact_t']}</h2><p>{t['contact_d']}</p></div><div>{play('broadcast', 'lob-to-take-net')}<p class="lede">{t['illus']}</p></div></div>
+{footer()}
+</main>"""
+    return page("draw", lang, f"{t['names'][3]}: Richard", t["ideas"][3], DR_CSS, body)
+
+
+# ------------------------------------------------------------------ 5. The ticket: booking first
+TK_CSS = """:root{--bg:#e3ee4d;--ink:#111;--muted:#3b3b36;--card:#fff;--family-fg:#eee;--family-fg-strong:#fff;--family-bg:#111;--family-top:2.2rem}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 "Helvetica Neue",Arial,system-ui,sans-serif}
+a{color:var(--ink)}.preview{background:#111;color:#eee}.preview a{color:#fff}
+main{max-width:60rem;margin:0 auto;padding:3rem 1rem}
+.ticket{display:grid;grid-template-columns:1fr 13rem;background:var(--card);border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.18);position:relative;overflow:hidden}
+.ticket::before,.ticket::after{content:"";position:absolute;right:12.25rem;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--bg)}
+.ticket::before{top:-.75rem}.ticket::after{bottom:-.75rem}
+.main{padding:2rem 2.2rem}
+.admit{display:inline-block;border:2px solid var(--ink);border-radius:999px;padding:.15rem .8rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:.78rem}
+h1{font-size:clamp(2.2rem,6vw,3.8rem);line-height:1;margin:.8rem 0 .6rem;letter-spacing:-.03em}
+.lede{color:var(--muted);margin:0 0 1.4rem}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink)}
+.fields div{padding:.7rem .8rem .7rem 0;border-bottom:1px solid #ddd}
+.fields b{display:block;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.fields span{font-weight:700;font-size:1.05rem}
+.types{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.2rem 0 0;list-style:none;padding:0}
+.types li{border:2px solid var(--ink);border-radius:8px;padding:.35rem .9rem;font-weight:700}
+.types li:first-child{background:var(--ink);color:#fff}
+.stub{border-left:3px dashed #bbb;padding:2rem 1.2rem;display:flex;flex-direction:column;justify-content:space-between;gap:1rem;text-align:center}
+.stub .big{font-size:2.4rem;font-weight:900;line-height:1}
+.bar{height:4.5rem;background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 4px,#111 4px 7px,transparent 7px 9px,#111 9px 10px,transparent 10px 13px)}
+.book{font-weight:700}
+.below{display:grid;grid-template-columns:1.3fr 1fr;gap:2rem;margin-top:2.5rem}
+.below h2{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;margin:0 0 .6rem}
+.below p{color:var(--muted)}
+footer{border-top:2px solid var(--ink);margin-top:3rem;padding-top:1rem;font-size:.85rem;color:var(--muted)}
+@media (max-width:46rem){.ticket{grid-template-columns:1fr}.ticket::before,.ticket::after{display:none}.stub{border-left:0;border-top:3px dashed #bbb}.fields{grid-template-columns:1fr 1fr}.below{grid-template-columns:1fr}.main{padding:1.5rem 1.2rem}}"""
+
+
+def ticket(lang):
+    t = T[lang]
+    f = lambda k, v: f'<div><b>{t[k]}</b><span>{v}</span></div>'
+    body = f"""<main id="main">
+<div class="ticket">
+ <div class="main"><span class="admit">{t['tk_admit']}</span><h1>{t['tk_h1']}</h1><p class="lede">{t['tk_lede']}</p>
+  <div class="fields">{f('tk_venue', t['tba'])}{f('tk_time', t['tba'])}{f('tk_price', t['tba'])}{f('tk_type', t['tk_t1'] + ' / ' + t['tk_t2'] + ' / ' + t['tk_t3'])}{f('tk_side', t['tk_side_v'])}{f('coach', 'Richard')}</div>
+  <ul class="types" aria-label="{t['tk_type']}"><li>{t['tk_t1']}</li><li>{t['tk_t2']}</li><li>{t['tk_t3']}</li></ul></div>
+ <div class="stub"><div><div class="big">1</div><div>{t['tk_admit']}</div></div><div class="bar" aria-hidden="true"></div><div class="book">{t['tk_book']}</div></div>
+</div>
+<div class="below"><div><h2>{t['tk_prog']}</h2>{play('studio', 'back-glass-defence')}<p>{t['illus']}</p></div>
+<div><h2>{t['tk_terms']}</h2><p>{t['tk_terms_d']}</p><h2>{t['contact_t']}</h2><p>{t['contact_d']}</p></div></div>
+{footer()}
+</main>"""
+    return page("ticket", lang, f"{t['names'][4]}: Richard", t["ideas"][4], TK_CSS, body)
+
+
+# ------------------------------------------------------------------ index
+IX_CSS = """:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#5d5c57;--accent:#2f6b4f;--line:#e4e1d8;--family-top:2.2rem}
+@media (prefers-color-scheme:dark){:root{--bg:#141513;--fg:#ecebe6;--muted:#a8a69e;--accent:#7fc3a0;--line:#2c2d29;--family-bg:#1c1c1c;--family-fg:#b5b5b5;--family-fg-strong:#fff}}
+body{background:var(--bg);color:var(--fg);font:18px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent)}.preview{border-bottom:1px solid var(--line);color:var(--muted)}
+main{max-width:70rem;margin:0 auto;padding:3rem 1.25rem}
+.mark{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1;margin:.4rem 0 1rem}p{color:var(--muted);max-width:48rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));gap:1.4rem;margin:2.2rem 0;list-style:none;padding:0}
+.card{display:block;border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--fg);height:100%}
+.card:hover,.card:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.sw{display:grid;place-items:center;aspect-ratio:16/9;font-size:1.5rem;font-weight:800;padding:1rem;text-align:center}
+.sw1{background:#20362c;color:#f4d56a;font-family:"Chalkboard SE","Bradley Hand","Segoe Print",cursive;font-weight:400}
+.sw2{background:#4a1620;color:#f1d98f;font-family:Georgia,serif;font-weight:400;letter-spacing:.2em;text-transform:uppercase;font-size:1.2rem}
+.sw3{background:#fdfcf7;color:#b3261e;font-family:"Courier New",monospace;border-bottom:1px solid var(--line)}
+.sw3 span{border:3px solid #b3261e;padding:.2rem .6rem;transform:rotate(5deg)}
+.sw4{background:#11203b;color:#fff;font-weight:900}.sw4 span{border-bottom:4px solid #ff5a1f}
+.sw5{background:#e3ee4d;color:#111}.sw5 span{background:#fff;border-radius:10px;padding:.5rem 1rem;box-shadow:0 6px 16px rgba(0,0,0,.15)}
+.txt{display:block;padding:1rem 1.2rem 1.3rem}.txt strong{display:block;font-size:1.2rem}.txt .d{display:block;color:var(--muted);font-size:.95rem;margin-top:.3rem}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}"""
+
+
+def index(lang):
+    t = T[lang]
+    cards = "".join(f'<li><a class="card" href="/{path(s, lang)}"><span class="sw sw{i + 1}"><span>{t["names"][i]}</span></span>'
+                    f'<span class="txt"><strong>{i + 1}. {t["names"][i]}</strong><span class="d">{t["ideas"][i]}</span></span></a></li>' for i, s in enumerate(SLUGS))
+    body = f"""<main id="main">
+<div class="mark">{t['ix_mark']}</div><h1>{t['ix_h1']}</h1>
+<p>{t['ix_lede']}</p><p>{t['ix_pick']}</p>
+<ul class="grid">{cards}</ul>
+<p>{t['ix_tr']}</p>
+{footer()}
+</main>"""
+    html = head(t["ix_h1"], t["ix_lede"][:150], path("", lang), BASE_CSS + "\n" + IX_CSS, lang=hl(lang), noindex=True, alternates=alts(""))
+    return html + f'<body>\n<a class="skip" href="#main">{SKIP[lang]}</a>\n{FAMILY}\n{preview(t, "", lang)}\n{body}\n</body>\n</html>\n'
+
+
+if __name__ == "__main__":
+    for old in ["centre-court", "coachs-board", "clay-journal"]:  # the first round of previews, retired
+        shutil.rmtree(f"site/designs/{old}", ignore_errors=True)
+    for c, _, _, _ in LANGS:
+        write(f"site/{path('', c)}index.html", index(c))
+        for slug, fn in zip(SLUGS, [board, passport, scouting, draw, ticket]):
+            write(f"site/{path(slug, c)}index.html", fn(c))
