@@ -7,7 +7,7 @@ import sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 from common import head, footer, FAMILY, write
 
-READ = "3 December 2026"
+READ = "3 and 4 December 2026"
 
 # Each block: (label, kind) kind: "" plain, "good" learn from, "warn" avoid. Notes: (block index, kind, text)
 SITES = [
@@ -88,10 +88,63 @@ SITES = [
                 (0, "warn", "25 menu items: the visitor has to work to find a way in."),
                 (6, "warn", "Latest stories dated March 2023: an old news section says the site is not kept up.")],
          prices="Shop only", book="Account, cart, contact", proof="Pro squad, sponsors", langs="ES", video="Yes", cookies="Set"),
+    dict(id="hellopadel", name="Hello Padel Academy, online platform", url="https://www.hellopadelacademy.com/", who="Calls itself the number 1 platform for padel players and coaches: lessons from professionals, structured training and coach certification.",
+         model="Institution, international, online", bg="#000000", fg="#ffffff", acc="#ffdd00",
+         hero='"Take Your Padel To a #DifferentLevel"', cta='"Unlock the full potential of your padel" (a sign-up)',
+         blocks=["Header: Level up, Events, Coach, Certifications, sign in", "Hero: video, headline, one yellow button", "Why Hello Padel: five feature cards", "How the platform works",
+                 "Your level: unlock levels, a quiz after each video", "Three products: Player, Live Sessions, Pro Lessons", "Learn from the best: three professional players",
+                 "Official platform of four national federations (logos)", "Watch now: video carousel, 20+ free lessons", "Trusted by 20,000+ players: testimonials", "Coach certification, gift offer, app store codes"],
+         notes=[(4, "good", "A short quiz after each video and a visible level give players a reason to come back."),
+                (7, "good", "Federation logos are stronger outside proof than a player count."),
+                (8, "good", "A free tier of lessons lowers the barrier before any price is asked."),
+                (0, "warn", "The whole site is drawn on a canvas, with no text in its HTML: search engines, screen readers and link previews see only the title. It is why it did not load for us the first time.")],
+         prices="No (not on the home page)", book="Sign up on the platform or its apps", proof="Federation logos, \"20,000+ players\", star-rated testimonials (no count)", langs="EN", video="Yes", cookies="Banner"),
+    dict(id="jmb", name="JMB Padel Academy, Jordi Muñoz's academy in Alicante", url="https://www.jmbpadelacademy.com/", who="A full-time academy in Alicante led by its founder, Jordi Muñoz, with English-speaking coaches and more than 20 years of experience.",
+         model="Personal brand, local, in person", bg="#090909", fg="#cdcdcd", acc="#0066ff",
+         hero='"Vive la experiencia JMB Padel Academy en Alicante"', cta='"Empieza ahora" (the programmes page)',
+         blocks=["Header: Programmes, About, Method, Partners, Blog, Contact, WhatsApp", "Hero: video, headline, one button", "Welcome: four promises", "Programmes: four cards",
+                 "Train with Jordi Muñoz: private sessions", "Method and aims", "How we train: morning technique, afternoon tactics", "The founder's story",
+                 "Testimonials: five slides", "Open a JMB academy at your club; contact form"],
+         notes=[(6, "good", "A typical training day as two sessions, each saying what it covers, so a visitor can picture the week."),
+                (4, "good", "Time with the founder himself is its own priced offer (130 euros an hour): the personal brand, sold directly."),
+                (3, "warn", "Every programme card says only \"Request information\", though the programme pages do show prices (a premium week from 330 to 880 euros a player): the home page hides its own openness.")],
+         prices="Yes, on programme pages (a week 330 to 880 euros a player; the founder 130 euros an hour)", book="WhatsApp, form, email or phone", proof="Founder's story, five testimonials", langs="ES, EN, IT", video="Yes", cookies="Banner (each tool named)"),
+    dict(id="mejora", name="Mejora tu Pádel, Manu Martín's coaching site", url="https://mejoratupadel.com/", who="The site of Manuel Martín Reina, sports director of the Fuencarral Padel Club: clinics, tutorials and video analysis.",
+         model="Personal brand, international, mixed", bg="#ffffff", fg="#444444", acc="#d63e2d",
+         hero='"Find your best level."', cta='"View tutorials" (tutorials page); a second button to buy a pass',
+         blocks=["Header: About me, Blog, Clinics, Video analysis, Tutorials, Events, Contact", "Hero: photo slider, headline, two buttons", "Three tiles: About me, Clinics, Tutorials",
+                 "Video analysis: upload your videos, buy a pass", "Newsletter form", "Footer"],
+         notes=[(3, "good", "Remote video analysis (you send clips, the coach sends corrections) is a clear way to coach players he cannot meet."),
+                (1, "warn", "Machine-translated English on the buttons weakens a well-known coach's authority."),
+                (3, "warn", "The button to buy a pass leads to a shop page that is not finished yet."),
+                (2, "warn", "No proof on the home page: no record, players or reviews.")],
+         prices="No (shop page unfinished)", book="Shop button, contact form", proof="None on the home page", langs="ES, EN", video="No", cookies="Banner"),
+    dict(id="ppa", name="Premier Padel Academy, the tour's own academy", url="https://www.premierpadel.academy/en", who="The official academy of the Premier Padel tour: camps, clinics and experiences around the world.",
+         model="Institution, international, in person", bg="#ffffff", fg="#0b1f3a", acc="#c8f22f",
+         hero='"Play like the pros. Learn with the best"', cta='"See all programs" (a search of all camps)',
+         blocks=["Header: Destinations, Programs, FIP methodology, FAQs, EN / ES, cart", "Hero: video, where-and-when search", "Featured programs: city, dates, price, places left",
+                 "Why us: three reasons", "Upcoming programs: four cards", "Reviews: three quotes", "Train with the FIP methodology", "Live Premier Padel experiences",
+                 "Official partners: logos", "Footer: Talk to an expert (WhatsApp)"],
+         notes=[(2, "good", "Every card shows city, exact dates, price and places left, so a visitor can decide without a click."),
+                (1, "good", "A where-and-when search treats camps like trips, the way players already plan them."),
+                (9, "good", "A WhatsApp \"Talk to an expert\" sits beside the cart for anyone who wants a person first."),
+                (4, "warn", "The same four cards repeat in three sections, which pads the page.")],
+         prices="Yes (camps from 330 to 950 euros)", book="Online cart, WhatsApp", proof="Three reviews, federation and tour logos", langs="EN, ES", video="Yes", cookies="None seen"),
+    dict(id="bela", name="Bela Padel Center, Fernando Belasteguín's clubs", url="https://belapadelcenter.com/", who="The clubs of Fernando Belasteguín, in Barcelona, Alicante and Buenos Aires.",
+         model="Personal brand, international, in person", bg="#ffffff", fg="#838383", acc="#003366",
+         hero='"Centro de Pádel en Barcelona"', cta='"Reservar pista de pádel" (court booking on Playtomic)',
+         blocks=["Header: Barcelona, Alicante, Buenos Aires, International, About Bela, EN / ES", "Hero: photo slider", "News: four posts", "Belasteguín's record",
+                 "Our centres: three cards", "Barcelona: adult and junior academy contacts", "Alicante: camps and hotels contact", "Sponsor logos", "Funding notice", "Footer"],
+         notes=[(3, "good", "Leads with numbers a visitor can check (230 titles, 16 years in a row as world number 1), not adjectives."),
+                (5, "good", "Separate addresses for adult and junior academy enquiries send each person to the right coach."),
+                (0, "warn", "The headline says Barcelona only, though the site serves three cities."),
+                (4, "warn", "Booking goes out to Playtomic, and only for courts: there is no way to book coaching on the site.")],
+         prices="No", book="Courts on Playtomic; academy by email or phone", proof="Career record, sponsor logos", langs="ES, EN", video="No", cookies="Banner"),
 ]
 
 # Positioning: x 0 = local in person, 1 = global online; y 0 = personal brand, 1 = institution
-POS = {"pou": (.08, .12), "bellmont": (.38, .2), "tps": (.9, .72), "m3": (.58, .9), "ppc": (.45, .68), "skool": (.86, .32), "merlo": (.3, .55)}
+POS = {"pou": (.08, .12), "bellmont": (.38, .2), "tps": (.9, .72), "m3": (.58, .9), "ppc": (.45, .68), "skool": (.86, .32), "merlo": (.3, .55),
+       "hellopadel": (.94, .98), "jmb": (.16, .3), "mejora": (.5, .3), "ppa": (.42, .95), "bela": (.22, .45)}
 
 
 def wireframe(s):
@@ -213,7 +266,9 @@ LEARN = [
     ("Say how pricing works.", "The Padel School and Padel Skool show prices; Marc Pou at least explains the route. Even \"from\" prices or \"how we quote\" removes a barrier."),
     ("Answer questions before they are asked.", "An FAQ on level, location, languages, group size and cost (Marc Pou has eight)."),
     ("Speak the visitor's language.", "Marc Pou offers three languages. Padel lives in Spanish: Spain and Argentina, with Catalan, English and more around them."),
-    ("Teach on the page.", "Not one personal coach site we read shows tactics a visitor can play with. Richard's plays page already does: it is the gap to own."),
+    ("Teach on the page.", "Not one site we read lets a visitor play a tactic step by step; some have videos, none an interactive board. Richard's plays page already does: it is the gap to own."),
+    ("Put the price on the card.", "Premier Padel Academy shows city, dates, price and places left on every camp; a visitor decides without asking. JMB has prices too, but only a click deeper."),
+    ("Sell time with the coach.", "JMB offers a session with its founder as its own priced line. For a personal coach, that is the whole offer: say plainly what an hour with Richard is, once Richard agrees."),
     ("Let players speak.", "Padel Pro Camp's video testimonials are the strongest proof seen; Bellmont puts quotes just above the form. Only with each player's consent."),
 ]
 AVOID = [
@@ -222,7 +277,9 @@ AVOID = [
     ("Menus that sprawl.", "Twenty-five menu items, or a discount label on every link, make a coach look like a shop."),
     ("Unbacked superlatives.", "\"Number 1 in history\" invites doubt. Plain facts persuade."),
     ("Repeated or anonymous testimonials.", "One quote under two names undoes the trust it was meant to build."),
-    ("Cookie banners and trackers.", "Six of the seven sites ask for consent or set cookies. Richard's site needs none, and can say so."),
+    ("Unfinished pages.", "A main button that leads to an unfinished shop, or machine-translated buttons, costs a good coach trust. Better no button than a broken one."),
+    ("Words drawn as pictures.", "Hello Padel draws its whole site on a canvas: search engines, screen readers and link previews see only its title. Richard's words stay in the page as text."),
+    ("Cookie banners and trackers.", "Ten of the twelve sites ask for consent or set cookies. Richard's site needs none, and can say so."),
 ]
 
 
@@ -254,20 +311,20 @@ def page():
 {defs}
 <div class="mark">Research, {READ}</div>
 <h1>What the best padel coaching sites do, and what Richard's can learn</h1>
-<p class="lede">We read seven of the most visible websites of padel coaches and academies close to Richard's world: former professionals, coaches of professional players, Spanish and international. For each, a drawing of its home page from top to bottom, with what to learn from <span class="k"><span class="dot dg" aria-hidden="true">&#10003;</span>(green)</span> and what to avoid <span class="k"><span class="dot dw" aria-hidden="true">!</span>(amber)</span>. Then a map of where each one sits, and what it means for Richard's site.</p>
-<p>Shared openly so other coaches can learn from it too. Every observation is from each site's own public pages as read on {READ}; sites change, so check before you quote. We drew each page instead of copying screenshots, so no one's photo is reproduced here. Hello Padel Academy was on the list, but its site did not load for us, so it is left out.</p>
+<p class="lede">We read twelve of the most visible websites of padel coaches and academies close to Richard's world: former professionals, coaches of professional players, Spanish and international. For each, a drawing of its home page from top to bottom, with what to learn from <span class="k"><span class="dot dg" aria-hidden="true">&#10003;</span>(green)</span> and what to avoid <span class="k"><span class="dot dw" aria-hidden="true">!</span>(amber)</span>. Then a map of where each one sits, and what it means for Richard's site.</p>
+<p>Shared openly so other coaches can learn from it too. Every observation is from each site's own public pages as read on 3 December 2026 (the first seven) and 4 December 2026 (the last five); sites change, so check before you quote. We drew each page instead of copying screenshots, so no one's photo is reproduced here. Hello Padel Academy did not load for us on 3 December; on 4 December we read it in a browser, as its text is drawn, not written.</p>
 <ol class="toc">{toc}</ol>
 
 <h2>The map</h2>
-<p>Where each site sits: from a coach you meet locally to a platform you join online, and from one person's name to an institution. Most are either a local personal coach or a big online platform. The space between, a personal coach whose site reaches and teaches players anywhere, is open.</p>
+<p>Where each site sits: from a coach you meet locally to a platform you join online, and from one person's name to an institution. Most are either a local personal coach or a big online platform. The space between, a personal coach whose site reaches and teaches players anywhere, is open; Mejora tu Pádel, with remote video analysis, comes closest.</p>
 {chart()}
 
 <h2>Side by side</h2>
-<div class="scroll"><table><caption class="sr">Comparison of the seven sites and the proposal for Richard</caption>
+<div class="scroll"><table><caption class="sr">Comparison of the twelve sites and the proposal for Richard</caption>
 <thead><tr><th>Site</th><th>Prices shown</th><th>How to book</th><th>Proof</th><th>Languages</th><th>Video</th><th>Cookies</th></tr></thead>
 <tbody>{rows}</tbody></table></div>
 
-<h2>Seven sites, drawn</h2>
+<h2>Twelve sites, drawn</h2>
 {''.join(secs)}
 
 <h2>What Richard's site can take</h2>
@@ -283,7 +340,7 @@ def page():
 </body>
 </html>
 """
-    return head("Padel coaching sites: what to learn", "A competitive and strategic analysis of seven padel coaching websites, drawn and annotated, and what Richard's site can learn.", "admin/research/", CSS) + body
+    return head("Padel coaching sites: what to learn", "A competitive and strategic analysis of twelve padel coaching websites, drawn and annotated, and what Richard's site can learn.", "admin/research/", CSS) + body
 
 
 if __name__ == "__main__":
