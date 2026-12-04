@@ -6,6 +6,7 @@ import sys, os, shutil
 sys.path.insert(0, os.path.dirname(__file__))
 from common import head, footer, FAMILY, write, U
 from i18n import LANGS, T
+import vault
 
 EMBED = '<script src="https://padel.sport.sovereignweb.site/studio/embed.js" defer></script>'
 SKIP = {"en": "Skip to content", "es": "Saltar al contenido", "ca": "Salta al contingut", "es-ar": "Saltar al contenido", "es-mx": "Saltar al contenido"}
@@ -28,6 +29,9 @@ BASE_CSS = """footer a,main a{overflow-wrap:anywhere}
 .plangs a{display:inline-block;padding:.5rem .2rem}.plangs a[aria-current]{font-weight:700;text-decoration:none}
 @media (max-width:52rem){.pcards{grid-template-columns:1fr 1fr}}
 .site-links{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin-bottom:.8rem;font-size:.95rem}.site-links a{font-weight:600}
+.vid{margin:3rem 0 1rem;max-width:60rem}.prow{display:grid;grid-template-columns:1fr 1.4fr;gap:1rem;margin-bottom:1.2rem;align-items:start}.prow figure{margin:0}.prow img{display:block;width:100%;height:auto;border-radius:10px}.prow figcaption{margin-top:.4rem}.prow figcaption a{color:inherit}.prow q{font-style:italic;font-weight:700}@media (max-width:40rem){.prow{grid-template-columns:1fr}}.vid h2{margin:0 0 .8rem}.vgrid video,.vgrid img{display:block;width:100%;height:auto;border-radius:10px}
+.vitem{margin:0}.vitem figcaption{margin-top:.4rem}.vplay{margin-top:.6rem;font:700 1rem system-ui,sans-serif;min-height:44px;padding:.4rem 1rem;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.vstatus,.vcredit{margin:.5rem 0 0}.vcredit a{color:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}"""
 
 
@@ -84,6 +88,29 @@ def photo(t, cls, kind="profile", eager=True):
     return f'<figure class="{cls}">{img}<figcaption><a href="{IG}">{t["photo_credit"]}</a></figcaption></figure>'
 
 
+QUOTE = {"en": "Focus on where you want to go, not on what you fear."}
+QUOTE_ES = "Céntrate hacia donde quieres ir, no en lo que temes."
+
+
+def photos_row(t):
+    """Two of Richard's Instagram photos (posted by Dinis in richard.b's session, 4 Dec 2026), the crowd blurred."""
+    lang_en = t["coach"] == "Padel coach"
+    q = QUOTE["en"] if lang_en else QUOTE_ES
+    alt = "Richard"
+    return (f'<div class="prow"><figure><img src="/assets/photos/richard-dubai-2022.webp" width="1200" height="1188" alt="{alt}, World Padel Championships, Dubai 2022" loading="lazy" decoding="async">'
+            f'<figcaption>World Padel Championships, Dubai 2022. <a href="{IG}">{t["photo_credit"]}</a></figcaption></figure>'
+            f'<figure><img src="/assets/photos/richard-wpt-madrid.webp" width="1200" height="680" alt="{alt}, World Padel Tour, Madrid" loading="lazy" decoding="async">'
+            f'<figcaption><q>{q}</q> World Padel Tour, Madrid. <a href="{IG}">{t["photo_credit"]}</a></figcaption></figure></div>')
+
+
+def video_block(t):
+    """The cleared videos, decrypted in the browser from the public media vault (site/assets/vault-media.js)."""
+    return (f'<section class="vid" aria-label="{t["video_t"]}" data-vault-server="{vault.SERVER}" data-vault-id="{vault.VAULT_ID}" '
+            f'data-vault-read-key="{vault.READ_KEY}" data-vault-refs="{vault.REFS}"><h2>{t["video_t"]}</h2>'
+            f'{photos_row(t)}<div class="vgrid"></div><p class="vstatus" role="status">{t["video_open"]}</p>'
+            f'<p class="vcredit"><a href="https://www.instagram.com/rockslanepadel/">{t["video_credit"]}</a></p></section>')
+
+
 def play(theme, pid="serve-and-move-in"):
     return f'<div data-padel-play="{pid}" data-theme="{theme}" data-view="top"></div>'
 
@@ -92,7 +119,7 @@ def page(slug, lang, title, desc, css, body, home=False):
     t = T[lang]
     card = f"{U}assets/share/design-{slug}.jpg" if os.path.exists(f"site/assets/share/design-{slug}.jpg") else None
     return (head(title, desc, path(slug, lang, home), BASE_CSS + "\n" + css, lang=hl(lang), alternates=alts(slug, home), image=card, image_alt=f"Design preview: {title}")
-            + f'<body class="d-{slug}">\n<a class="skip" href="#main">{SKIP[lang]}</a>\n{FAMILY}\n{preview(t, slug, lang, home)}\n{body}\n{EMBED}\n</body>\n</html>\n')
+            + f'<body class="d-{slug}">\n<a class="skip" href="#main">{SKIP[lang]}</a>\n{FAMILY}\n{preview(t, slug, lang, home)}\n{body}\n{EMBED}\n<script src=\"/assets/vault-media.js\" defer></script>\n</body>\n</html>\n')
 
 
 def court_svg(cls, label):
@@ -136,6 +163,7 @@ def board(lang, home=False):
   <div>{play('chalk')}<p class="cap hand">{t['pz_board']}</p></div>
 </div>
 <ol class="drills">{drills}</ol>
+{video_block(t)}
 {footer()}
 </main>"""
     if home:
@@ -173,7 +201,8 @@ dl{margin:0;display:grid;gap:.45rem}dt{font:11px/1.2 system-ui,sans-serif;letter
 .pg p{color:var(--muted)}.pg .tbaline{color:var(--ink);margin-top:1rem;grid-column:1/-1}
 footer{color:#ecd9dc;font:.85rem/1.6 system-ui,sans-serif;padding-top:1rem}footer a{color:#fff}
 @media (max-width:52rem){.spread{grid-template-columns:1fr;background-image:repeating-radial-gradient(circle at 50% 50%,rgba(29,63,110,.05) 0 2px,transparent 2px 9px)}.pg+.pg{border-top:1px dashed #b9ab8e}.idgrid{grid-template-columns:6.5rem 1fr}.pg{padding:1.2rem 1rem 2.4rem}}
-.photo{margin:0}.photo img{display:block;width:100%;height:auto;border:1px solid #8a7f6c;filter:saturate(.9) contrast(1.02)}.photo figcaption{font:1rem/1.3 system-ui,sans-serif;margin-top:.3rem}.photo figcaption a{color:var(--muted)}"""
+.photo{margin:0}.photo img{display:block;width:100%;height:auto;border:1px solid #8a7f6c;filter:saturate(.9) contrast(1.02)}.photo figcaption{font:1rem/1.3 system-ui,sans-serif;margin-top:.3rem}.photo figcaption a{color:var(--muted)}
+.vid,.vid figcaption,.vid p{color:#f3e6e8}.vid a{color:#fff}.vid h2{color:#f1d98f}"""
 
 
 def passport(lang):
@@ -196,6 +225,7 @@ def passport(lang):
  <section class="pg"><h2>{t['plays_t']}</h2>{play('print', 'bandeja-and-recovery')}<span class="no">{t['pp_page']} 3</span></section>
  <section class="pg"><h2>{t['pp_entries']}</h2><p class="tbaline">{t['pp_entries_d']}</p><h2>{t['contact_t']}</h2><p>{t['contact_d']}</p><span class="no">{t['pp_page']} 4</span></section>
 </div>
+{video_block(t)}
 {footer()}
 </main>"""
     return page("passport", lang, f"{t['names'][1]}: Richard", t["ideas"][1], PASS_CSS, body)
@@ -251,6 +281,7 @@ def scouting(lang):
 <p class="note">{t['contact_d']}</p>
 <h2>2. {t['sc_exhibit']}</h2>
 {play('print', 'lob-to-take-net')}
+{video_block(t)}
 {footer()}
 </main>"""
     return page("scouting", lang, f"{t['names'][2]}: Richard", t["ideas"][2], SC_CSS, body)
@@ -301,6 +332,7 @@ def draw(lang):
 <ol class="bracket">{rounds}</ol>
 <section class="row2"><h2>{t['plays_t']}</h2>{play('broadcast', 'through-the-middle')}</section>
 <section class="contact"><h2>{t['contact_t']}</h2><p>{t['contact_d']}</p></section>
+{video_block(t)}
 {footer()}
 </main>"""
     return page("draw", lang, f"{t['names'][3]}: Richard", t["ideas"][3], DR_CSS, body)
@@ -352,6 +384,7 @@ def ticket(lang):
 </div>
 <div class="below"><div><h2 id="prog">{t['tk_prog']}</h2>{play('studio', 'back-glass-defence')}</div>
 <div><h2>{t['tk_terms']}</h2><p>{t['tk_terms_d']}</p><h2>{t['contact_t']}</h2><p>{t['contact_d']}</p></div></div>
+{video_block(t)}
 {footer()}
 </main>"""
     return page("ticket", lang, f"{t['names'][4]}: Richard", t["ideas"][4], TK_CSS, body)

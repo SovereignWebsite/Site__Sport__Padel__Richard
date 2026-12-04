@@ -1,0 +1,5 @@
+"""Richard's public media vault on SG/Send (dev.send.sgraph.ai). The read key is public on purpose: it only reads."""
+SERVER = "https://dev.send.sgraph.ai"
+VAULT_ID = "5yxjm2l6"
+READ_KEY = "d0352993d0f9615460cbb838463cfd18578305e08d113c5af1541deeef7811af"
+REFS = "ref-pid-muw-37e7b2be3c3c ref-pid-snw-ef1dbb7ef059"

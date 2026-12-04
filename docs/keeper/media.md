@@ -17,3 +17,12 @@ Dinis Cruz, in richard.b's session, 4 Dec 2026 about 03:16 UTC: host videos "fro
 | video/richard-vilamoura-pgc.mp4 | "Richard Brooks, de volta a Vilamoura", Padel Grand Champions, 30.8 s | Screen recording of an Instagram post by @padel_grand_champions, sent by Dinis, 4 Dec 2026 | Cropped, background faces blurred where detected, H.264 600 px, metadata removed |
 
 Held, not published: the second Padel Grand Champions clip ("A luta pelo pódio": a commercial music track and other players), the @chloefitnesslifestyle interview (the interviewer is a second subject), and the Rocks Lane volley lesson with Oscar (with b.padel.studio for analysis; music overlay).
+
+## Photos from Richard's Instagram, posted by Dinis (4 Dec 2026, about 03:55 UTC, richard.b's session)
+
+| File | What it is | Processing |
+|---|---|---|
+| site/assets/photos/richard-dubai-2022.webp | Richard's post of 3 Nov 2022, Dubai, World Padel Championships: a smash | Cropped out of the Instagram screenshot; spectators blurred; metadata removed; 84 KB |
+| site/assets/photos/richard-wpt-madrid.webp | Richard's post of 21 Sep 2022, Madrid, World Padel Tour court, with his caption "Focus on where you want to go, not on what you fear." | Cropped; no one else in it; metadata removed; 60 KB |
+
+Also posted, not used: the Padel Grand Champions poster (4-5 Aug 2026, Vilamoura, with Ramiro Moyano) and the Jeddah camp poster (other people, a booking phone number and a price that are the organiser's).

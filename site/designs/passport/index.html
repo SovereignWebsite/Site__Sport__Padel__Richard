@@ -65,6 +65,9 @@ footer a,main a{overflow-wrap:anywhere}
 .plangs a{display:inline-block;padding:.5rem .2rem}.plangs a[aria-current]{font-weight:700;text-decoration:none}
 @media (max-width:52rem){.pcards{grid-template-columns:1fr 1fr}}
 .site-links{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin-bottom:.8rem;font-size:1rem}.site-links a{font-weight:600}
+.vid{margin:3rem 0 1rem;max-width:60rem}.prow{display:grid;grid-template-columns:1fr 1.4fr;gap:1rem;margin-bottom:1.2rem;align-items:start}.prow figure{margin:0}.prow img{display:block;width:100%;height:auto;border-radius:10px}.prow figcaption{margin-top:.4rem}.prow figcaption a{color:inherit}.prow q{font-style:italic;font-weight:700}@media (max-width:40rem){.prow{grid-template-columns:1fr}}.vid h2{margin:0 0 .8rem}.vgrid video,.vgrid img{display:block;width:100%;height:auto;border-radius:10px}
+.vitem{margin:0}.vitem figcaption{margin-top:.4rem}.vplay{margin-top:.6rem;font:700 1rem system-ui,sans-serif;min-height:44px;padding:.4rem 1rem;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.vstatus,.vcredit{margin:.5rem 0 0}.vcredit a{color:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 :root{--bg:#4a1620;--paper:#f3ecd9;--ink:#1f1b16;--muted:#2e2820;--red:#8c2232;--blue:#1d3f6e;--family-fg:#ecd9dc;--family-fg-strong:#fff;--family-bg:#4a1620;--family-top:2.2rem}
 body{background:var(--bg);color:#ecd9dc;font:17px/1.55 "Iowan Old Style",Georgia,serif}
@@ -96,6 +99,7 @@ dl{margin:0;display:grid;gap:.45rem}dt{font:1rem/1.2 system-ui,sans-serif;letter
 footer{color:#ecd9dc;font:1rem/1.6 system-ui,sans-serif;padding-top:1rem}footer a{color:#fff}
 @media (max-width:52rem){.spread{grid-template-columns:1fr;background-image:repeating-radial-gradient(circle at 50% 50%,rgba(29,63,110,.05) 0 2px,transparent 2px 9px)}.pg+.pg{border-top:1px dashed #b9ab8e}.idgrid{grid-template-columns:6.5rem 1fr}.pg{padding:1.2rem 1rem 2.4rem}}
 .photo{margin:0}.photo img{display:block;width:100%;height:auto;border:1px solid #8a7f6c;filter:saturate(.9) contrast(1.02)}.photo figcaption{font:1rem/1.3 system-ui,sans-serif;margin-top:.3rem}.photo figcaption a{color:var(--muted)}
+.vid,.vid figcaption,.vid p{color:#f3e6e8}.vid a{color:#fff}.vid h2{color:#f1d98f}
 </style>
 </head>
 <body class="d-passport">
@@ -135,6 +139,7 @@ footer{color:#ecd9dc;font:1rem/1.6 system-ui,sans-serif;padding-top:1rem}footer 
  <section class="pg"><h2>Plays</h2><div data-padel-play="bandeja-and-recovery" data-theme="print" data-view="top"></div><span class="no">Page 3</span></section>
  <section class="pg"><h2>Entries: places coached</h2><p class="tbaline">Stamped here once Richard agrees which to show.</p><h2>Get in touch</h2><p>A public way to reach Richard, added once Richard chooses one. No private details on this site.</p><span class="no">Page 4</span></section>
 </div>
+<section class="vid" aria-label="Video" data-vault-server="https://dev.send.sgraph.ai" data-vault-id="5yxjm2l6" data-vault-read-key="d0352993d0f9615460cbb838463cfd18578305e08d113c5af1541deeef7811af" data-vault-refs="ref-pid-muw-37e7b2be3c3c ref-pid-snw-ef1dbb7ef059"><h2>Video</h2><div class="prow"><figure><img src="/assets/photos/richard-dubai-2022.webp" width="1200" height="1188" alt="Richard, World Padel Championships, Dubai 2022" loading="lazy" decoding="async"><figcaption>World Padel Championships, Dubai 2022. <a href="https://www.instagram.com/richardbrooks_/">Photo: @richardbrooks_ on Instagram</a></figcaption></figure><figure><img src="/assets/photos/richard-wpt-madrid.webp" width="1200" height="680" alt="Richard, World Padel Tour, Madrid" loading="lazy" decoding="async"><figcaption><q>Focus on where you want to go, not on what you fear.</q> World Padel Tour, Madrid. <a href="https://www.instagram.com/richardbrooks_/">Photo: @richardbrooks_ on Instagram</a></figcaption></figure></div><div class="vgrid"></div><p class="vstatus" role="status">Opening the video...</p><p class="vcredit"><a href="https://www.instagram.com/rockslanepadel/">Video: @rockslanepadel on Instagram. Richard's photos and videos stay his and their makers'; our text and drawings are CC BY 4.0.</a></p></section>
 <footer>
 <nav class="site-links" aria-label="About this site">
   <a href="/start/">Start here</a>
@@ -145,5 +150,6 @@ footer{color:#ecd9dc;font:1rem/1.6 system-ui,sans-serif;padding-top:1rem}footer 
 A sovereign website, made with the <a href="https://sovereignwebsite.org/">open pattern</a>. Source: <a href="https://github.com/SovereignWebsite/Site__Sport__Padel__Richard">github.com/SovereignWebsite/Site__Sport__Padel__Richard</a>.</footer>
 </main>
 <script src="https://padel.sport.sovereignweb.site/studio/embed.js" defer></script>
+<script src="/assets/vault-media.js" defer></script>
 </body>
 </html>
