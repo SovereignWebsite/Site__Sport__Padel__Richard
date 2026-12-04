@@ -211,7 +211,7 @@ main{max-width:64rem;margin:0 auto;padding:2rem 1rem 3rem}
 .pg{padding:1.6rem 1.8rem 2.6rem;position:relative;min-width:0}.idgrid>*{min-width:0}.mrz{word-break:break-all}
 .pg .no{position:absolute;bottom:.8rem;font:12px ui-monospace,Menlo,monospace;color:var(--muted)}.pg:first-child .no{left:1.8rem}.pg:last-child .no{right:1.8rem}
 h2{font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin:0 0 1rem;font-family:system-ui,sans-serif}
-.idgrid{display:grid;grid-template-columns:8.5rem 1fr;gap:1.2rem}
+.idgrid{display:grid;grid-template-columns:12rem 1fr;gap:1.4rem}
 .photo{border:2px dashed var(--muted);border-radius:6px;aspect-ratio:3/4;display:grid;place-items:center;text-align:center;font-size:.8rem;color:var(--muted);padding:.5rem}
 dl{margin:0;display:grid;gap:.45rem}dt{font:11px/1.2 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}dd{margin:0;font-size:1.15rem}
 .tba{color:var(--muted);font-style:italic;font-size:.95rem}
@@ -225,8 +225,8 @@ dl{margin:0;display:grid;gap:.45rem}dt{font:11px/1.2 system-ui,sans-serif;letter
 .blank{color:#8a7f6c;border-style:dashed;border-width:2px}
 .pg p{color:var(--muted)}.pg .tbaline{color:var(--ink);margin-top:1rem;grid-column:1/-1}
 footer{color:#ecd9dc;font:.85rem/1.6 system-ui,sans-serif;padding-top:1rem}footer a{color:#fff}
-@media (max-width:52rem){.spread{grid-template-columns:1fr;background-image:repeating-radial-gradient(circle at 50% 50%,rgba(29,63,110,.05) 0 2px,transparent 2px 9px)}.pg+.pg{border-top:1px dashed #b9ab8e}.idgrid{grid-template-columns:6.5rem 1fr}.pg{padding:1.2rem 1rem 2.4rem}}
-.photo{margin:0}.photo img{display:block;width:100%;height:auto;border:1px solid #8a7f6c;filter:saturate(.9) contrast(1.02)}.photo figcaption{font:1rem/1.3 system-ui,sans-serif;margin-top:.3rem}.photo figcaption a{color:var(--muted)}
+@media (max-width:52rem){.spread{grid-template-columns:1fr;background-image:repeating-radial-gradient(circle at 50% 50%,rgba(29,63,110,.05) 0 2px,transparent 2px 9px)}.pg+.pg{border-top:1px dashed #b9ab8e}.idgrid{grid-template-columns:9rem 1fr;gap:1rem}.pg{padding:1.2rem 1rem 2.4rem}}
+.photo{margin:0;border:0;padding:0;aspect-ratio:auto;display:block;text-align:left}.photo img{display:block;width:100%;height:auto;border:1px solid #8a7f6c;box-shadow:0 2px 6px rgba(0,0,0,.18);filter:saturate(.9) contrast(1.02)}.photo figcaption{font:1rem/1.3 system-ui,sans-serif;margin-top:.3rem}.photo figcaption a{color:var(--muted)}
 .vid,.vid figcaption,.vid p{color:#f3e6e8}.vid a{color:#fff}.vid h2{color:#f1d98f}"""
 
 
@@ -259,11 +259,11 @@ def passport(lang):
 # ------------------------------------------------------------------ 3. Scouting report: the visitor first
 SC_CSS = """:root{--bg:#e9e6df;--paper:#fdfcf7;--ink:#1d1d1b;--muted:#4f4c45;--red:#b3261e;--hi:#fff2a8;--family-top:2.75rem}
 body{background:var(--bg);color:var(--ink);font:18px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
-.meta,.stamp,.opts label{font-family:"Courier New",Courier,ui-monospace,monospace}
+.meta,.stamp,.opts label{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 .preview{background:#d9d5cc;color:#2b2a27;font-family:system-ui,sans-serif}.preview a{color:#1d1d1b}
 main{max-width:56rem;margin:2rem auto 3rem;background:var(--paper);box-shadow:0 2px 0 #cfcab9,0 14px 40px rgba(0,0,0,.18);padding:2.5rem clamp(1.2rem,4vw,3.2rem) 2rem;position:relative}
 .stamp{position:absolute;top:1.6rem;right:1.6rem;border:3px solid var(--red);color:var(--red);padding:.2rem .7rem;font:700 1rem system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;transform:rotate(6deg)}
-.meta{display:grid;grid-template-columns:auto 1fr;gap:.1rem 1rem;font-size:.95rem;border-bottom:2px solid var(--ink);padding-bottom:1rem;margin-bottom:1.5rem;max-width:30rem}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:.1rem 1rem;font-size:1.05rem;color:var(--ink);font-weight:500;border-bottom:2px solid var(--ink);padding-bottom:1rem;margin-bottom:1.5rem;max-width:30rem}
 .meta b{font-weight:700}
 h1{font:800 clamp(1.8rem,4.6vw,2.8rem)/1.1 system-ui,-apple-system,sans-serif;margin:0 0 .6rem;max-width:20ch}
 .lede{color:var(--muted)}
@@ -285,7 +285,7 @@ fieldset{border:0;padding:0;margin:0 0 1.2rem}legend{font-weight:700;margin-bott
 footer{border-top:2px solid var(--ink);margin-top:2.5rem;padding-top:1rem;font:.85rem/1.6 system-ui,sans-serif;color:var(--muted)}
 @media (max-width:40rem){.lines li{grid-template-columns:1fr;gap:0}.stamp{position:static;display:inline-block;margin-bottom:1rem}}
 .head{display:flex;gap:1.2rem;align-items:flex-start;flex-wrap:wrap;margin-bottom:1rem}.head .meta{margin:0;border:0;padding:0}
-.pic{margin:0;background:#fff;padding:.5rem .5rem .3rem;box-shadow:0 2px 8px rgba(0,0,0,.2);transform:rotate(-2deg);width:9.5rem}.pic img{display:block;width:100%;height:auto}.pic figcaption{font:1rem/1.3 system-ui,sans-serif;margin-top:.3rem}.pic figcaption a{color:var(--muted)}"""
+.pic{margin:0;background:#fff;padding:.5rem .5rem .3rem;box-shadow:0 2px 8px rgba(0,0,0,.2);transform:rotate(-2deg);width:min(14rem,44vw)}.pic img{display:block;width:100%;height:auto}.pic figcaption{font:1rem/1.3 system-ui,sans-serif;margin-top:.3rem}.pic figcaption a{color:var(--muted)}"""
 
 
 def scouting(lang):
@@ -339,8 +339,13 @@ h1{font-weight:900;font-size:clamp(2.4rem,6.5vw,4.6rem);line-height:.98;margin:.
 .row2 p{color:var(--muted)}
 footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;font-size:.85rem;color:var(--muted)}
 @media (max-width:56rem){.bracket{grid-template-columns:1fr;gap:1.4rem}.round{padding:0 0 0 1.4rem;border-left:3px solid var(--acc)}.round::after{display:none}.row2{grid-template-columns:1fr}}
-.pic{float:right;margin:0 0 1rem 1.5rem;text-align:center}.pic img{display:block;width:min(17rem,42vw);height:auto;aspect-ratio:1;border-radius:50%;border:6px solid var(--acc);box-shadow:0 10px 30px rgba(17,32,59,.25)}.pic figcaption{margin-top:.5rem}
-@media (max-width:40rem){.pic{float:none;margin:0 auto 1rem;width:max-content}.pic img{width:60vw}}"""
+.dhero{position:relative;margin:-1rem 0 2rem;border-radius:14px;overflow:hidden;background:#11203b;box-shadow:0 14px 40px rgba(17,32,59,.3)}
+.dhero img{display:block;width:100%;height:min(62svh,34rem);object-fit:cover;object-position:46% 45%}
+.dhero figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:.5rem 1rem;padding:1rem;background:linear-gradient(0deg,rgba(9,17,33,.85),rgba(9,17,33,0))}
+.lt{display:flex;flex-direction:column;align-items:flex-start}.lt-tag{background:var(--acc);color:#11203b;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:.2rem .6rem;font-size:1rem}
+.lt-name{background:#fff;color:#11203b;font-weight:900;font-size:clamp(2.6rem,11vw,5.5rem);line-height:1;padding:.15rem .7rem .25rem;letter-spacing:-.02em}
+.lt-credit{color:#fff;font-size:1rem}
+@media (max-width:40rem){.dhero{margin:-1.5rem -1.25rem 1.5rem;border-radius:0}.dhero img{height:56svh;object-position:44% 50%}}"""
 
 
 def draw(lang):
@@ -351,7 +356,9 @@ def draw(lang):
         rounds += (f'<li class="round"><h2>{t["dr_r" + str(i)]}</h2><div class="match">{trophy}'
                    f'<h3><span class="num" aria-hidden="true">{i}</span>{t["dr_r" + str(i) + "t"]}</h3><p>{t["dr_r" + str(i) + "d"]}</p></div></li>')
     body = f"""<main id="main">
-{photo(t, 'pic')}<div class="kick">{t['dr_kicker']} · {t['coach']}</div>
+<figure class="dhero"><img src="/assets/photos/richard-hero-madrid.webp" width="1030" height="680" alt="Richard playing a backhand on a World Padel Tour court in Madrid" fetchpriority="high" decoding="async">
+<figcaption><span class="lt"><span class="lt-tag">{t['coach']}</span><span class="lt-name" aria-hidden="true">Richard</span></span><a class="lt-credit" href="{IG}">{t['photo_credit']}</a></figcaption></figure>
+<div class="kick">{t['dr_kicker']} · {t['coach']}</div>
 <h1>{t['dr_h1']}</h1><p class="lede">{lede(t['dr_lede'])}</p>
 <div class="seed">{t['dr_seed']}</div>
 <ol class="bracket">{rounds}</ol>
@@ -392,7 +399,8 @@ h1{font-size:clamp(2.2rem,6vw,3.8rem);line-height:1;margin:.8rem 0 .6rem;letter-
 .below p{color:var(--muted)}
 footer{border-top:2px solid var(--ink);margin-top:3rem;padding-top:1rem;font-size:.85rem;color:var(--muted)}
 @media (max-width:46rem){.ticket{grid-template-columns:1fr}.ticket::before,.ticket::after{display:none}.stub{border-left:0;border-top:3px dashed #bbb}.fields{grid-template-columns:1fr 1fr}.below{grid-template-columns:1fr}.main{padding:1.5rem 1.2rem}}
-.pic{margin:0 auto}.pic img{display:block;width:9rem;height:9rem;border-radius:50%;object-fit:cover;border:3px solid var(--ink);margin:0 auto}.pic figcaption{margin-top:.4rem}"""
+.pic{margin:0 auto;width:100%;max-width:15rem}.pic img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:10px;filter:contrast(1.05)}.pic figcaption{margin-top:.4rem}
+@media (max-width:46rem){.stub{order:-1;border-top:0;border-bottom:3px dashed #bbb;flex-direction:row;align-items:center;text-align:left;padding:1.2rem}.stub{flex-wrap:wrap;gap:.8rem 1.2rem}.stub .pic{max-width:9.5rem;flex:0 0 9.5rem}.stub .big{flex:1 1 8rem}.stub .toplays{flex-basis:100%}.stub .pic img{aspect-ratio:3/4}}"""
 
 
 def ticket(lang):
@@ -405,7 +413,7 @@ def ticket(lang):
   <p class="tbaline">{t['tk_side']}: {t['tk_side_x']}</p>
   <p class="tbaline">{t['tk_venue']}, {t['tk_time'].lower()}, {t['tk_price'].lower()}: {t['tba']}</p>
 </div>
- <div class="stub">{photo(t, 'pic')}<div class="big">{t['tk_book']}</div><a class="toplays" href="#prog">{t['plays_t']} <span aria-hidden="true">&#8595;</span></a></div>
+ <div class="stub">{photo(t, 'pic', 'portrait')}<div class="big">{t['tk_book']}</div><a class="toplays" href="#prog">{t['plays_t']} <span aria-hidden="true">&#8595;</span></a></div>
 </div>
 <div class="below"><div><h2 id="prog">{t['tk_prog']}</h2>{play('studio', 'back-glass-defence', more=(t, 'ticket', lang, False))}</div>
 <div><h2>{t['tk_terms']}</h2><p>{t['tk_terms_d']}</p><h2>{t['contact_t']}</h2><p>{t['contact_d']}</p></div></div>
