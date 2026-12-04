@@ -12,8 +12,21 @@ SKIP = {"en": "Skip to content", "es": "Saltar al contenido", "ca": "Salta al co
 SLUGS = ["board", "passport", "scouting", "draw", "ticket"]
 BASE_CSS = """footer a,main a{overflow-wrap:anywhere}
 .preview{font:14px/1.5 system-ui,sans-serif;padding:.55rem 1rem;display:flex;flex-wrap:wrap;gap:.3rem 1rem;justify-content:center;align-items:center;text-align:center}
-.preview{padding-right:10rem}@media (max-width:40rem){.preview{padding:2.7rem 1rem .6rem}}
-.preview p{margin:0}.preview .choose{font-weight:700;white-space:nowrap}.langs{display:flex;flex-wrap:wrap;gap:.2rem .7rem;justify-content:center}.langs a[aria-current]{font-weight:700;text-decoration:none}
+.preview{padding-right:11rem;position:relative}@media (max-width:40rem){.preview{padding:2.6rem .8rem .5rem;gap:.3rem .6rem}}
+.preview p{margin:0}
+.picker summary{cursor:pointer;font-weight:700;list-style:none;display:inline-flex;align-items:center;gap:.35rem;min-height:44px;padding:0 .8rem;border:2px solid currentColor;border-radius:999px}
+.picker summary::-webkit-details-marker{display:none}.picker summary::after{content:"";width:.4rem;height:.4rem;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px)}
+.picker .panel{position:absolute;left:0;right:0;top:100%;z-index:40;background:#fff;color:#1d1d1b;padding:1rem;box-shadow:0 12px 30px rgba(0,0,0,.3);text-align:left}
+.picker .panel a{color:#1d1d1b}
+.pcards{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem;max-width:64rem}
+.pcards a{display:block;text-decoration:none;border:2px solid #ddd;border-radius:8px;overflow:hidden;font-weight:700}
+.pcards a[aria-current]{border:3px solid #c2410c;outline:3px solid #c2410c;outline-offset:2px}
+.pcards a[aria-current] span::after{content:" \\2713"}
+.pcards img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}.pcards span{display:block;padding:.4rem .5rem}
+.picker .panel p{max-width:64rem;margin:.8rem auto 0}
+.plangs{list-style:none;margin:0 auto;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;justify-content:center}
+.plangs a{display:inline-block;padding:.5rem .2rem}.plangs a[aria-current]{font-weight:700;text-decoration:none}
+@media (max-width:52rem){.pcards{grid-template-columns:1fr 1fr}}
 .site-links{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin-bottom:.8rem;font-size:.95rem}.site-links a{font-weight:600}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}"""
 
@@ -33,9 +46,17 @@ def hl(lang):
 
 
 def preview(t, slug, lang, home=False):
-    links = " ".join(f'<a href="/{path(slug, c, home)}" hreflang="{h}" lang="{h}"{" aria-current=\"page\"" if c == lang else ""}>{n}</a>' for c, h, _, n in LANGS)
-    return (f'<aside class="preview" aria-label="{t["compare"]}"><p>{t["draft"]} <a class="choose" href="/{path("", lang)}">{t["choose"]}</a></p>'
-            f'<nav class="langs" aria-label="{t["lang"]}">{links}</nav></aside>')
+    cur = slug if slug else None
+    cards = "".join(
+        f'<li><a href="/{path(d, lang, home and d == HOME)}"{" aria-current=\"page\"" if d == cur else ""}>'
+        f'<img src="/assets/designs/{d}-{lang}.jpg" width="960" height="600" alt="" loading="lazy" decoding="async"><span>{t["names"][i]}</span></a></li>'
+        for i, d in enumerate(SLUGS))
+    links = "".join(f'<li><a href="/{path(slug, c, home)}" hreflang="{h}" lang="{h}"{" aria-current=\"page\"" if c == lang else ""}>{n}</a></li>' for c, h, _, n in LANGS)
+    cur_name = dict((c, n) for c, _, _, n in LANGS)[lang]
+    return (f'<aside class="preview" aria-label="{t["compare"]}"><p>{t["draft_short"]}</p>'
+            f'<details class="picker"><summary>{t["choose"]}</summary><div class="panel"><ul class="pcards">{cards}</ul>'
+            f'<p><a href="/{path("", lang)}">{t["all_five"]}</a></p></div></details>'
+            f'<details class="picker langpick"><summary><span class="sr">{t["lang"]}: </span>{cur_name}</summary><div class="panel"><ul class="plangs">{links}</ul></div></details></aside>')
 
 
 def alts(slug, home=False):
@@ -67,7 +88,7 @@ a{color:var(--chalk)}.preview{background:#162820;color:var(--muted)}
 main{max-width:66rem;margin:0 auto;padding:2.5rem 1.25rem 3rem}
 .tray{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.5rem;border-bottom:3px solid #7a5534;padding-bottom:.6rem}
 .tray b{font-weight:400;font-size:1.25rem}.bnav{display:flex;gap:1.2rem;margin-right:auto;margin-left:1.5rem;font-family:system-ui,sans-serif;font-size:.95rem}.tray span{color:var(--chalk)}
-.hero{display:grid;grid-template-columns:1fr 1.35fr;gap:2.5rem;align-items:center;padding:2.5rem 0}
+.hero{display:grid;grid-template-columns:1fr 1.35fr;gap:2.5rem;align-items:start;padding:2.5rem 0}
 h1{font-weight:400;font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.05;margin:.2rem 0 1rem}
 h1 u{text-decoration:none;background:linear-gradient(transparent 80%,rgba(244,213,106,.6) 80%,rgba(244,213,106,.6) 90%,transparent 90%)}
 .lede{color:var(--muted);font-size:1.1rem}
@@ -88,7 +109,7 @@ def board(lang, home=False):
 <div class="tray"><b>Richard</b><nav class="bnav" aria-label="Richard"><a href="/{path('', lang, True)}plays/">{t['plays_t']}</a><a href="/{path('', lang)}">{t['choose']}</a></nav><span class="hand">{t['pz_kicker']}</span></div>
 <div class="hero">
   <div><p class="hand" style="color:var(--chalk);margin:0">{t['coach']}</p><h1>{t['pz_h1'].replace(t['pz_h1'].split()[-1], '<u>' + t['pz_h1'].split()[-1] + '</u>')}</h1><p class="lede">{t['pz_lede']}</p></div>
-  <div><h2 class="sr">{t['pz_board']}</h2>{play('chalk')}<p class="cap hand">{t['pz_board']}. {t['illus']}</p></div>
+  <div>{play('chalk')}<p class="cap hand">{t['pz_board']}. {t['illus']}</p></div>
 </div>
 <ol class="drills">{drills}</ol>
 {footer()}
@@ -123,7 +144,7 @@ dl{margin:0;display:grid;gap:.45rem}dt{font:11px/1.2 system-ui,sans-serif;letter
 .stamp small{display:block;font-weight:400;text-transform:none;letter-spacing:0;margin-top:.3rem}
 .s1{color:var(--blue);transform:rotate(-8deg)}.s2{color:var(--red);transform:rotate(6deg);border-radius:14px}.s3{color:#2e6b3f;transform:rotate(-3deg)}
 .blank{color:#8a7f6c;border-style:dashed;border-width:2px}
-.pg p{color:var(--muted)}
+.pg p{color:var(--muted)}.tbaline{font-style:italic;margin-top:1rem;grid-column:1/-1}
 footer{color:#ecd9dc;font:.85rem/1.6 system-ui,sans-serif;padding-top:1rem}footer a{color:#fff}
 @media (max-width:52rem){.spread{grid-template-columns:1fr;background-image:repeating-radial-gradient(circle at 50% 50%,rgba(29,63,110,.05) 0 2px,transparent 2px 9px)}.pg+.pg{border-top:1px dashed #b9ab8e}.idgrid{grid-template-columns:6.5rem 1fr}}"""
 
@@ -136,18 +157,17 @@ def passport(lang):
 <div class="spread">
  <section class="pg"><h2>{t['pp_id']}</h2>
   <div class="idgrid"><div class="photo">{t['pp_photo']}</div>
-  <dl><dt>{t['pp_surname']}</dt><dd>{tba}</dd><dt>{t['pp_given']}</dt><dd>Richard</dd><dt>{t['pp_prof']}</dt><dd>{t['coach']}</dd><dt>{t['pp_langs']}</dt><dd>{tba}</dd><dt>{t['pp_base']}</dt><dd>{tba}</dd></dl>
+  <dl><dt>{t['pp_given']}</dt><dd>Richard</dd><dt>{t['pp_prof']}</dt><dd>{t['coach']}</dd></dl>
+  <p class="tbaline">{t['pp_surname']}, {t['pp_langs'].lower()}, {t['pp_base'].lower()}: {t['tba']}</p>
   <p class="mrz" aria-hidden="true">P&lt;&lt;RICHARD&lt;&lt;PADEL&lt;COACH&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</p></div>
   <span class="no">{t['pp_page']} 2</span></section>
  <section class="pg"><h2>{t['pp_visas']}</h2>
-  <div class="stamps"><div class="stamp s1">{t['pp_v1']}<small>{t['pp_valid']}: {t['tba']}</small></div><div class="stamp s2">{t['pp_v2']}<small>{t['pp_valid']}: {t['tba']}</small></div><div class="stamp s3">{t['pp_v3']}<small>{t['pp_valid']}: {t['tba']}</small></div></div>
+  <div class="stamps"><div class="stamp s1">{t['pp_v1']}</div><div class="stamp s2">{t['pp_v2']}</div><div class="stamp s3">{t['pp_v3']}</div></div>
   <p>{t['coaching_d']}</p><span class="no">{t['pp_page']} 3</span></section>
 </div>
 <div class="spread">
- <section class="pg"><h2>{t['pp_entries']}</h2>
-  <div class="stamps"><div class="stamp blank">?</div><div class="stamp blank">?</div><div class="stamp blank">?</div></div>
-  <p>{t['pp_entries_d']}</p><h2>{t['contact_t']}</h2><p>{t['contact_d']}</p><span class="no">{t['pp_page']} 4</span></section>
- <section class="pg"><h2>{t['plays_t']}</h2>{play('print')}<p>{t['illus']}</p><span class="no">{t['pp_page']} 5</span></section>
+ <section class="pg"><h2>{t['plays_t']}</h2>{play('print', 'bandeja-and-recovery')}<p>{t['illus']}</p><span class="no">{t['pp_page']} 4</span></section>
+ <section class="pg"><h2>{t['pp_entries']}</h2><p class="tbaline">{t['pp_entries_d']}</p><h2>{t['contact_t']}</h2><p>{t['contact_d']}</p><span class="no">{t['pp_page']} 5</span></section>
 </div>
 {footer()}
 </main>"""
@@ -188,7 +208,6 @@ def scouting(lang):
     lv = "".join(f'<label><input type="radio" name="lv" id="lv{i}"> {t["sc_l" + str(i)]}</label>' for i in range(1, 5))
     gl = "".join(f'<label><input type="radio" name="goal"> {t["sc_g" + str(i)]}</label>' for i in range(1, 4))
     recs = "".join(f'<p class="r r{i}"><b>{t["sc_l" + str(i)]}:</b> {t["sc_r" + str(i)]}</p>' for i in range(1, 5))
-    red = f'<span class="redact">{t["tba"]}</span>'
     body = f"""<main id="main" class="scout">
 <div class="stamp" aria-hidden="true">{t['sc_stamp']}</div>
 <div class="meta"><b>{t['sc_stamp']}</b><span>No. 001</span><b>{t['coach']}</b><span>Richard</span></div>
@@ -199,7 +218,7 @@ def scouting(lang):
 <div class="rec" aria-live="polite"><p><b>{t['sc_rec']}</b></p><p class="pick">{t['sc_pick']}</p>{recs}</div>
 <p class="note">{t['sc_note']}</p>
 <h2>2. {t['sc_subject']}</h2>
-<ul class="lines"><li><b>{t['coaching_t']}</b><span>{t['coaching_d']}</span></li><li><b>{t['pp_base']}</b>{red}</li><li><b>{t['pp_langs']}</b>{red}</li><li><b>{t['contact_t']}</b><span>{t['contact_d']}</span></li></ul>
+<ul class="lines"><li><b>{t['coaching_t']}</b><span>{t['coaching_d']}</span></li><li><b>{t['pp_base']}, {t['pp_langs'].lower()}</b><span>{t['tba']}</span></li><li><b>{t['contact_t']}</b><span>{t['contact_d']}</span></li></ul>
 <h2>3. {t['sc_exhibit']}</h2>
 {play('print', 'lob-to-take-net')}<p class="note">{t['illus']}</p>
 {footer()}
@@ -247,7 +266,7 @@ def draw(lang):
 <h1>{t['dr_h1']}</h1><p class="lede">{t['dr_lede']}</p>
 <div class="seed">{t['dr_seed']}</div>
 <ol class="bracket">{rounds}</ol>
-<div class="row2"><div><h2>{t['plays_t']}</h2><p>{t['plays_d']}</p><h2>{t['contact_t']}</h2><p>{t['contact_d']}</p></div><div>{play('broadcast', 'lob-to-take-net')}<p class="lede">{t['illus']}</p></div></div>
+<div class="row2"><div><h2>{t['plays_t']}</h2><p>{t['plays_d']}</p><h2>{t['contact_t']}</h2><p>{t['contact_d']}</p></div><div>{play('broadcast', 'through-the-middle')}<p class="lede">{t['illus']}</p></div></div>
 {footer()}
 </main>"""
     return page("draw", lang, f"{t['names'][3]}: Richard", t["ideas"][3], DR_CSS, body)
@@ -269,6 +288,7 @@ h1{font-size:clamp(2.2rem,6vw,3.8rem);line-height:1;margin:.8rem 0 .6rem;letter-
 .fields div{padding:.7rem .8rem .7rem 0;border-bottom:1px solid #ddd}
 .fields b{display:block;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .fields span{font-weight:700;font-size:1.05rem}
+.tbaline{color:var(--muted);font-style:italic;margin:.8rem 0 0}
 .types{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.2rem 0 0;list-style:none;padding:0}
 .types li{border:2px solid var(--ink);border-radius:8px;padding:.35rem .9rem;font-weight:700}
 .types li:first-child{background:var(--ink);color:#fff}
@@ -289,7 +309,8 @@ def ticket(lang):
     body = f"""<main id="main">
 <div class="ticket">
  <div class="main"><span class="admit">{t['tk_admit']}</span><h1>{t['tk_h1']}</h1><p class="lede">{t['tk_lede']}</p>
-  <div class="fields">{f('tk_venue', t['tba'])}{f('tk_time', t['tba'])}{f('tk_price', t['tba'])}{f('tk_type', t['tk_t1'] + ' / ' + t['tk_t2'] + ' / ' + t['tk_t3'])}{f('tk_side', t['tk_side_v'])}{f('coach', 'Richard')}</div>
+  <div class="fields">{f('tk_type', t['tk_t1'] + ' / ' + t['tk_t2'] + ' / ' + t['tk_t3'])}{f('tk_side', t['tk_side_v'])}{f('coach', 'Richard')}</div>
+  <p class="tbaline">{t['tk_venue']}, {t['tk_time'].lower()}, {t['tk_price'].lower()}: {t['tba']}</p>
   <ul class="types" aria-label="{t['tk_type']}"><li>{t['tk_t1']}</li><li>{t['tk_t2']}</li><li>{t['tk_t3']}</li></ul></div>
  <div class="stub"><div><div class="big">1</div><div>{t['tk_admit']}</div></div><div class="bar" aria-hidden="true"></div><div class="book">{t['tk_book']}</div></div>
 </div>
@@ -308,7 +329,7 @@ a{color:var(--accent)}.preview{border-bottom:1px solid var(--line);color:var(--m
 main{max-width:70rem;margin:0 auto;padding:3rem 1.25rem}
 .mark{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
 h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1;margin:.4rem 0 1rem}p{color:var(--muted);max-width:48rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));gap:1.4rem;margin:2.2rem 0;list-style:none;padding:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(19rem,45%),1fr));gap:1.4rem;margin:2.2rem 0;list-style:none;padding:0}
 .card{display:block;border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--fg);height:100%}
 .card:hover,.card:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .sw{display:grid;place-items:center;aspect-ratio:16/9;font-size:1.5rem;font-weight:800;padding:1rem;text-align:center}

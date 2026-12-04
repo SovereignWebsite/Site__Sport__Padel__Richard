@@ -26,9 +26,10 @@
 <link rel="alternate" hreflang="ca" href="https://richard.padel.sport.sovereignweb.site/designs/passport/ca/">
 <link rel="alternate" hreflang="es-AR" href="https://richard.padel.sport.sovereignweb.site/designs/passport/es-ar/">
 <link rel="alternate" hreflang="es-MX" href="https://richard.padel.sport.sovereignweb.site/designs/passport/es-mx/">
+<script src="/assets/menus.js" defer></script>
 <style>
 .family-credit{--fam-fg:var(--family-fg,#5a5a5a);--fam-strong:var(--family-fg-strong,#111);--fam-bg:var(--family-bg,#fff);
-  position:absolute;top:var(--family-top,.4rem);right:var(--family-right,.75rem);z-index:50;font-size:.75rem;line-height:1.4}
+  position:absolute;top:var(--family-top,.4rem);right:var(--family-right,.75rem);z-index:50;font-size:1rem;line-height:1.4}
 .family-credit summary{display:inline-flex;align-items:center;gap:.3rem;cursor:pointer;color:var(--fam-fg);list-style:none;min-height:24px;padding:.15rem .3rem;border-radius:4px}
 .family-credit summary::-webkit-details-marker{display:none}
 .family-credit summary::after{content:"";width:.35rem;height:.35rem;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg) translateY(-2px)}
@@ -43,40 +44,54 @@
 .skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;z-index:60;background:#fff;color:#000;padding:.3rem .6rem}
 footer a,main a{overflow-wrap:anywhere}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0}
-.preview-note{font-size:.85rem;padding:.55rem 1rem;text-align:center}
+.preview-note{font-size:1rem;padding:.55rem 1rem;text-align:center}
 @media (prefers-reduced-motion:reduce){.moving{display:none}}
+body .sws-top,body .sws-version{font-size:1rem}
 footer a,main a{overflow-wrap:anywhere}
-.preview{font:14px/1.5 system-ui,sans-serif;padding:.55rem 1rem;display:flex;flex-wrap:wrap;gap:.3rem 1rem;justify-content:center;align-items:center;text-align:center}
-.preview{padding-right:10rem}@media (max-width:40rem){.preview{padding:2.7rem 1rem .6rem}}
-.preview p{margin:0}.preview .choose{font-weight:700;white-space:nowrap}.langs{display:flex;flex-wrap:wrap;gap:.2rem .7rem;justify-content:center}.langs a[aria-current]{font-weight:700;text-decoration:none}
-.site-links{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin-bottom:.8rem;font-size:.95rem}.site-links a{font-weight:600}
+.preview{font:1rem/1.5 system-ui,sans-serif;padding:.55rem 1rem;display:flex;flex-wrap:wrap;gap:.3rem 1rem;justify-content:center;align-items:center;text-align:center}
+.preview{padding-right:11rem;position:relative}@media (max-width:40rem){.preview{padding:2.6rem .8rem .5rem;gap:.3rem .6rem}}
+.preview p{margin:0}
+.picker summary{cursor:pointer;font-weight:700;list-style:none;display:inline-flex;align-items:center;gap:.35rem;min-height:44px;padding:0 .8rem;border:2px solid currentColor;border-radius:999px}
+.picker summary::-webkit-details-marker{display:none}.picker summary::after{content:"";width:.4rem;height:.4rem;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px)}
+.picker .panel{position:absolute;left:0;right:0;top:100%;z-index:40;background:#fff;color:#1d1d1b;padding:1rem;box-shadow:0 12px 30px rgba(0,0,0,.3);text-align:left}
+.picker .panel a{color:#1d1d1b}
+.pcards{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem;max-width:64rem}
+.pcards a{display:block;text-decoration:none;border:2px solid #ddd;border-radius:8px;overflow:hidden;font-weight:700}
+.pcards a[aria-current]{border:3px solid #c2410c;outline:3px solid #c2410c;outline-offset:2px}
+.pcards a[aria-current] span::after{content:" \2713"}
+.pcards img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}.pcards span{display:block;padding:.4rem .5rem}
+.picker .panel p{max-width:64rem;margin:.8rem auto 0}
+.plangs{list-style:none;margin:0 auto;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;justify-content:center}
+.plangs a{display:inline-block;padding:.5rem .2rem}.plangs a[aria-current]{font-weight:700;text-decoration:none}
+@media (max-width:52rem){.pcards{grid-template-columns:1fr 1fr}}
+.site-links{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin-bottom:.8rem;font-size:1rem}.site-links a{font-weight:600}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 :root{--bg:#4a1620;--paper:#f3ecd9;--ink:#1f1b16;--muted:#4f4638;--red:#8c2232;--blue:#1d3f6e;--family-fg:#ecd9dc;--family-fg-strong:#fff;--family-bg:#4a1620;--family-top:2.2rem}
 body{background:var(--bg);color:#ecd9dc;font:17px/1.55 "Iowan Old Style",Georgia,serif}
 .spread{color:var(--ink)}
 .preview{background:#36101a;color:#ecd9dc}.preview a{color:#fff}
 main{max-width:64rem;margin:0 auto;padding:2rem 1rem 3rem}
-.cover{text-align:center;color:#e9c97a;padding:1.5rem 0 2rem;letter-spacing:.3em;text-transform:uppercase;font-size:.95rem}
+.cover{text-align:center;color:#e9c97a;padding:1.5rem 0 2rem;letter-spacing:.3em;text-transform:uppercase;font-size:1rem}
 .cover h1{font-weight:400;letter-spacing:.12em;font-size:clamp(1.6rem,4vw,2.4rem);margin:.6rem 0 .4rem;color:#f1d98f}
 .cover p{letter-spacing:0;text-transform:none;color:#ecd9dc;max-width:34rem;margin:.6rem auto 0;font-size:1rem}
 .cover svg{width:5rem;height:auto}.cover .cs{fill:none}.cover .cl{fill:none;stroke:#e9c97a;stroke-width:2}.cover .cn{stroke:#e9c97a;stroke-width:3}
 .spread{display:grid;grid-template-columns:1fr 1fr;background:var(--paper);border-radius:10px;box-shadow:0 20px 50px rgba(0,0,0,.45);margin:0 0 2rem;position:relative;
   background-image:repeating-radial-gradient(circle at 50% 50%,rgba(29,63,110,.05) 0 2px,transparent 2px 9px),linear-gradient(90deg,transparent 49.6%,rgba(0,0,0,.18) 50%,transparent 50.4%)}
 .pg{padding:1.6rem 1.8rem 2.6rem;position:relative}
-.pg .no{position:absolute;bottom:.8rem;font:12px ui-monospace,Menlo,monospace;color:var(--muted)}.pg:first-child .no{left:1.8rem}.pg:last-child .no{right:1.8rem}
-h2{font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin:0 0 1rem;font-family:system-ui,sans-serif}
+.pg .no{position:absolute;bottom:.8rem;font:1rem ui-monospace,Menlo,monospace;color:var(--muted)}.pg:first-child .no{left:1.8rem}.pg:last-child .no{right:1.8rem}
+h2{font-size:1rem;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin:0 0 1rem;font-family:system-ui,sans-serif}
 .idgrid{display:grid;grid-template-columns:8.5rem 1fr;gap:1.2rem}
-.photo{border:2px dashed var(--muted);border-radius:6px;aspect-ratio:3/4;display:grid;place-items:center;text-align:center;font-size:.8rem;color:var(--muted);padding:.5rem}
-dl{margin:0;display:grid;gap:.45rem}dt{font:11px/1.2 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}dd{margin:0;font-size:1.15rem}
-.tba{color:var(--muted);font-style:italic;font-size:.95rem}
-.mrz{grid-column:1/-1;font:15px/1.5 ui-monospace,"Courier New",monospace;letter-spacing:.12em;margin-top:1.2rem;color:var(--ink);overflow-wrap:anywhere}
+.photo{border:2px dashed var(--muted);border-radius:6px;aspect-ratio:3/4;display:grid;place-items:center;text-align:center;font-size:1rem;color:var(--muted);padding:.5rem}
+dl{margin:0;display:grid;gap:.45rem}dt{font:1rem/1.2 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}dd{margin:0;font-size:1.15rem}
+.tba{color:var(--muted);font-style:italic;font-size:1rem}
+.mrz{grid-column:1/-1;font:1rem/1.5 ui-monospace,"Courier New",monospace;letter-spacing:.12em;margin-top:1.2rem;color:var(--ink);overflow-wrap:anywhere}
 .stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:1rem}
-.stamp{aspect-ratio:1;border-radius:50%;border:3px double currentColor;display:grid;place-items:center;text-align:center;padding:1rem;font:700 .85rem/1.25 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.stamp{aspect-ratio:1;border-radius:50%;border:3px double currentColor;display:grid;place-items:center;text-align:center;padding:1rem;font:700 1rem/1.25 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em}
 .stamp small{display:block;font-weight:400;text-transform:none;letter-spacing:0;margin-top:.3rem}
 .s1{color:var(--blue);transform:rotate(-8deg)}.s2{color:var(--red);transform:rotate(6deg);border-radius:14px}.s3{color:#2e6b3f;transform:rotate(-3deg)}
 .blank{color:#8a7f6c;border-style:dashed;border-width:2px}
-.pg p{color:var(--muted)}
-footer{color:#ecd9dc;font:.85rem/1.6 system-ui,sans-serif;padding-top:1rem}footer a{color:#fff}
+.pg p{color:var(--muted)}.tbaline{font-style:italic;margin-top:1rem;grid-column:1/-1}
+footer{color:#ecd9dc;font:1rem/1.6 system-ui,sans-serif;padding-top:1rem}footer a{color:#fff}
 @media (max-width:52rem){.spread{grid-template-columns:1fr;background-image:repeating-radial-gradient(circle at 50% 50%,rgba(29,63,110,.05) 0 2px,transparent 2px 9px)}.pg+.pg{border-top:1px dashed #b9ab8e}.idgrid{grid-template-columns:6.5rem 1fr}}
 </style>
 </head>
@@ -99,24 +114,23 @@ footer{color:#ecd9dc;font:.85rem/1.6 system-ui,sans-serif;padding-top:1rem}foote
     <li><a href="https://newsroom.sgit.ai/">Newsroom</a></li>
   </ul>
 </details>
-<aside class="preview" aria-label="Los cinco diseños"><p>Borrador: Richard aún no ha visto ni aprobado este texto. Esta página es uno de cinco diseños. <a class="choose" href="/designs/es/">Elige un diseño</a></p><nav class="langs" aria-label="Idioma"><a href="/designs/passport/" hreflang="en-GB" lang="en-GB">English</a> <a href="/designs/passport/es/" hreflang="es-ES" lang="es-ES" aria-current="page">Español</a> <a href="/designs/passport/ca/" hreflang="ca" lang="ca">Català</a> <a href="/designs/passport/es-ar/" hreflang="es-AR" lang="es-AR">Español (Argentina)</a> <a href="/designs/passport/es-mx/" hreflang="es-MX" lang="es-MX">Español (México)</a></nav></aside>
+<aside class="preview" aria-label="Los cinco diseños"><p>Borrador: Richard aún no ha aprobado este texto.</p><details class="picker"><summary>Elige un diseño</summary><div class="panel"><ul class="pcards"><li><a href="/designs/board/es/"><img src="/assets/designs/board-es.jpg" width="960" height="600" alt="" loading="lazy" decoding="async"><span>La pizarra</span></a></li><li><a href="/designs/passport/es/" aria-current="page"><img src="/assets/designs/passport-es.jpg" width="960" height="600" alt="" loading="lazy" decoding="async"><span>El pasaporte</span></a></li><li><a href="/designs/scouting/es/"><img src="/assets/designs/scouting-es.jpg" width="960" height="600" alt="" loading="lazy" decoding="async"><span>El informe de scouting</span></a></li><li><a href="/designs/draw/es/"><img src="/assets/designs/draw-es.jpg" width="960" height="600" alt="" loading="lazy" decoding="async"><span>El cuadro</span></a></li><li><a href="/designs/ticket/es/"><img src="/assets/designs/ticket-es.jpg" width="960" height="600" alt="" loading="lazy" decoding="async"><span>La entrada</span></a></li></ul><p><a href="/designs/es/">Los cinco, lado a lado</a></p></div></details><details class="picker langpick"><summary><span class="sr">Idioma: </span>Español</summary><div class="panel"><ul class="plangs"><li><a href="/designs/passport/" hreflang="en-GB" lang="en-GB">English</a></li><li><a href="/designs/passport/es/" hreflang="es-ES" lang="es-ES" aria-current="page">Español</a></li><li><a href="/designs/passport/ca/" hreflang="ca" lang="ca">Català</a></li><li><a href="/designs/passport/es-ar/" hreflang="es-AR" lang="es-AR">Español (Argentina)</a></li><li><a href="/designs/passport/es-mx/" hreflang="es-MX" lang="es-MX">Español (México)</a></li></ul></div></details></aside>
 <main id="main">
 <div class="cover"><svg class="emb" viewBox="-4 -4 208 108" role="img" aria-label="Pasaporte de pádel"><rect width="200" height="100" class="cs"/><g class="cl"><rect width="200" height="100"/><line x1="30.5" y1="0" x2="30.5" y2="100"/><line x1="169.5" y1="0" x2="169.5" y2="100"/><line x1="30.5" y1="50" x2="169.5" y2="50"/></g><line x1="100" y1="-3" x2="100" y2="103" class="cn"/></svg><h1>Pasaporte de pádel</h1><div>Richard</div><p>Este diseño es un pasaporte: la carrera de un entrenador internacional contada en páginas y sellos.</p></div>
 <div class="spread">
  <section class="pg"><h2>Identidad</h2>
   <div class="idgrid"><div class="photo">Foto solo con el consentimiento de Richard</div>
-  <dl><dt>Apellidos</dt><dd><span class="tba">por acordar</span></dd><dt>Nombre</dt><dd>Richard</dd><dt>Profesión</dt><dd>Entrenador de pádel</dd><dt>Idiomas</dt><dd><span class="tba">por acordar</span></dd><dt>Residencia</dt><dd><span class="tba">por acordar</span></dd></dl>
+  <dl><dt>Nombre</dt><dd>Richard</dd><dt>Profesión</dt><dd>Entrenador de pádel</dd></dl>
+  <p class="tbaline">Apellidos, idiomas, residencia: por acordar</p>
   <p class="mrz" aria-hidden="true">P&lt;&lt;RICHARD&lt;&lt;PADEL&lt;COACH&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</p></div>
   <span class="no">Página 2</span></section>
  <section class="pg"><h2>Visados: formas de entrenar con Richard</h2>
-  <div class="stamps"><div class="stamp s1">Clases particulares<small>Válido: por acordar</small></div><div class="stamp s2">Clínics en tu club<small>Válido: por acordar</small></div><div class="stamp s3">Online<small>Válido: por acordar</small></div></div>
+  <div class="stamps"><div class="stamp s1">Clases particulares</div><div class="stamp s2">Clínics en tu club</div><div class="stamp s3">Online</div></div>
   <p>Qué ofrece Richard, para quién y dónde, con sus propias palabras una vez acordado.</p><span class="no">Página 3</span></section>
 </div>
 <div class="spread">
- <section class="pg"><h2>Entradas: lugares donde ha entrenado</h2>
-  <div class="stamps"><div class="stamp blank">?</div><div class="stamp blank">?</div><div class="stamp blank">?</div></div>
-  <p>Se sellan aquí cuando Richard acuerde cuáles mostrar.</p><h2>Contacto</h2><p>Una forma pública de contactar con Richard, cuando Richard elija una. Ningún dato privado en esta web.</p><span class="no">Página 4</span></section>
- <section class="pg"><h2>Jugadas</h2><div data-padel-play="serve-and-move-in" data-theme="print" data-view="top"></div><p>Una jugada de ejemplo de la biblioteca de Padel Studio, no una de Richard.</p><span class="no">Página 5</span></section>
+ <section class="pg"><h2>Jugadas</h2><div data-padel-play="bandeja-and-recovery" data-theme="print" data-view="top"></div><p>Una jugada de ejemplo de la biblioteca de Padel Studio, no una de Richard.</p><span class="no">Página 4</span></section>
+ <section class="pg"><h2>Entradas: lugares donde ha entrenado</h2><p class="tbaline">Se sellan aquí cuando Richard acuerde cuáles mostrar.</p><h2>Contacto</h2><p>Una forma pública de contactar con Richard, cuando Richard elija una. Ningún dato privado en esta web.</p><span class="no">Página 5</span></section>
 </div>
 <footer>
 <nav class="site-links" aria-label="About this site">

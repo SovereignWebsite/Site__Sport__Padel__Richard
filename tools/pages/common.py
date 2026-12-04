@@ -1,3 +1,4 @@
+import re
 """Shared parts of the generated pages: head with link-preview tags, the family credit, footer. Seeded from site/index.html."""
 U = "https://richard.padel.sport.sovereignweb.site/"
 CARD = U + "assets/share/card-1200x630.jpg"
@@ -20,7 +21,8 @@ FAMILY_CSS = """.family-credit{--fam-fg:var(--family-fg,#5a5a5a);--fam-strong:va
 footer a,main a{overflow-wrap:anywhere}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0}
 .preview-note{font-size:.85rem;padding:.55rem 1rem;text-align:center}
-@media (prefers-reduced-motion:reduce){.moving{display:none}}"""
+@media (prefers-reduced-motion:reduce){.moving{display:none}}
+body .sws-top,body .sws-version{font-size:1rem}"""
 
 FAMILY = """<details class="family-credit">
   <summary>Sovereign Website</summary>
@@ -55,6 +57,15 @@ def footer(extra=""):
     return f"<footer>\n{SITE_LINKS}\n{extra}{FOOT_TEXT}</footer>"
 
 
+def min_font(css):
+    """design.b round 1: no text under 16 px. Raises every font size below 1rem (or 16px) to 1rem."""
+    def small(n, u):
+        n = float(n)
+        return (u == "rem" and n < 1) or (u == "px" and n < 16)
+    css = re.sub(r"font-size:(\d*\.?\d+)(rem|px)", lambda m: "font-size:1rem" if small(*m.groups()) else m.group(0), css)
+    return re.sub(r"(font:(?:(?:\d{3}|italic|normal|bold)\s+)*)(\d*\.?\d+)(rem|px)", lambda m: m.group(1) + ("1rem" if small(m.group(2), m.group(3)) else m.group(2) + m.group(3)), css)
+
+
 def head(title, desc, path, css, lang="en-GB", noindex=False, alternates=None, site_name="Richard, padel coach", image=None, image_alt="Richard, padel coach"):
     img = image or CARD
     robots = '<meta name="robots" content="noindex">\n' if noindex else ""
@@ -83,9 +94,10 @@ def head(title, desc, path, css, lang="en-GB", noindex=False, alternates=None, s
 <meta name="twitter:description" content="{desc}">
 <meta name="twitter:image" content="{img}">
 <link rel="canonical" href="{U}{path}">
-{alt}<style>
-{FAMILY_CSS}
-{css}
+{alt}<script src="/assets/menus.js" defer></script>
+<style>
+{min_font(FAMILY_CSS)}
+{min_font(css)}
 </style>
 </head>
 """

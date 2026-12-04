@@ -26,9 +26,10 @@
 <link rel="alternate" hreflang="ca" href="https://richard.padel.sport.sovereignweb.site/designs/scouting/ca/">
 <link rel="alternate" hreflang="es-AR" href="https://richard.padel.sport.sovereignweb.site/designs/scouting/es-ar/">
 <link rel="alternate" hreflang="es-MX" href="https://richard.padel.sport.sovereignweb.site/designs/scouting/es-mx/">
+<script src="/assets/menus.js" defer></script>
 <style>
 .family-credit{--fam-fg:var(--family-fg,#5a5a5a);--fam-strong:var(--family-fg-strong,#111);--fam-bg:var(--family-bg,#fff);
-  position:absolute;top:var(--family-top,.4rem);right:var(--family-right,.75rem);z-index:50;font-size:.75rem;line-height:1.4}
+  position:absolute;top:var(--family-top,.4rem);right:var(--family-right,.75rem);z-index:50;font-size:1rem;line-height:1.4}
 .family-credit summary{display:inline-flex;align-items:center;gap:.3rem;cursor:pointer;color:var(--fam-fg);list-style:none;min-height:24px;padding:.15rem .3rem;border-radius:4px}
 .family-credit summary::-webkit-details-marker{display:none}
 .family-credit summary::after{content:"";width:.35rem;height:.35rem;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg) translateY(-2px)}
@@ -43,20 +44,34 @@
 .skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;z-index:60;background:#fff;color:#000;padding:.3rem .6rem}
 footer a,main a{overflow-wrap:anywhere}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0}
-.preview-note{font-size:.85rem;padding:.55rem 1rem;text-align:center}
+.preview-note{font-size:1rem;padding:.55rem 1rem;text-align:center}
 @media (prefers-reduced-motion:reduce){.moving{display:none}}
+body .sws-top,body .sws-version{font-size:1rem}
 footer a,main a{overflow-wrap:anywhere}
-.preview{font:14px/1.5 system-ui,sans-serif;padding:.55rem 1rem;display:flex;flex-wrap:wrap;gap:.3rem 1rem;justify-content:center;align-items:center;text-align:center}
-.preview{padding-right:10rem}@media (max-width:40rem){.preview{padding:2.7rem 1rem .6rem}}
-.preview p{margin:0}.preview .choose{font-weight:700;white-space:nowrap}.langs{display:flex;flex-wrap:wrap;gap:.2rem .7rem;justify-content:center}.langs a[aria-current]{font-weight:700;text-decoration:none}
-.site-links{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin-bottom:.8rem;font-size:.95rem}.site-links a{font-weight:600}
+.preview{font:1rem/1.5 system-ui,sans-serif;padding:.55rem 1rem;display:flex;flex-wrap:wrap;gap:.3rem 1rem;justify-content:center;align-items:center;text-align:center}
+.preview{padding-right:11rem;position:relative}@media (max-width:40rem){.preview{padding:2.6rem .8rem .5rem;gap:.3rem .6rem}}
+.preview p{margin:0}
+.picker summary{cursor:pointer;font-weight:700;list-style:none;display:inline-flex;align-items:center;gap:.35rem;min-height:44px;padding:0 .8rem;border:2px solid currentColor;border-radius:999px}
+.picker summary::-webkit-details-marker{display:none}.picker summary::after{content:"";width:.4rem;height:.4rem;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px)}
+.picker .panel{position:absolute;left:0;right:0;top:100%;z-index:40;background:#fff;color:#1d1d1b;padding:1rem;box-shadow:0 12px 30px rgba(0,0,0,.3);text-align:left}
+.picker .panel a{color:#1d1d1b}
+.pcards{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem;max-width:64rem}
+.pcards a{display:block;text-decoration:none;border:2px solid #ddd;border-radius:8px;overflow:hidden;font-weight:700}
+.pcards a[aria-current]{border:3px solid #c2410c;outline:3px solid #c2410c;outline-offset:2px}
+.pcards a[aria-current] span::after{content:" \2713"}
+.pcards img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}.pcards span{display:block;padding:.4rem .5rem}
+.picker .panel p{max-width:64rem;margin:.8rem auto 0}
+.plangs{list-style:none;margin:0 auto;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;justify-content:center}
+.plangs a{display:inline-block;padding:.5rem .2rem}.plangs a[aria-current]{font-weight:700;text-decoration:none}
+@media (max-width:52rem){.pcards{grid-template-columns:1fr 1fr}}
+.site-links{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin-bottom:.8rem;font-size:1rem}.site-links a{font-weight:600}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 :root{--bg:#e9e6df;--paper:#fdfcf7;--ink:#1d1d1b;--muted:#4f4c45;--red:#b3261e;--hi:#fff2a8;--family-top:2.2rem}
 body{background:var(--bg);color:var(--ink);font:17px/1.6 "Courier New",Courier,ui-monospace,monospace}
 .preview{background:#d9d5cc;color:#2b2a27;font-family:system-ui,sans-serif}.preview a{color:#1d1d1b}
 main{max-width:56rem;margin:2rem auto 3rem;background:var(--paper);box-shadow:0 2px 0 #cfcab9,0 14px 40px rgba(0,0,0,.18);padding:2.5rem clamp(1.2rem,4vw,3.2rem) 2rem;position:relative}
 .stamp{position:absolute;top:1.6rem;right:1.6rem;border:3px solid var(--red);color:var(--red);padding:.2rem .7rem;font:700 1rem system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;transform:rotate(6deg)}
-.meta{display:grid;grid-template-columns:auto 1fr;gap:.1rem 1rem;font-size:.95rem;border-bottom:2px solid var(--ink);padding-bottom:1rem;margin-bottom:1.5rem;max-width:30rem}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:.1rem 1rem;font-size:1rem;border-bottom:2px solid var(--ink);padding-bottom:1rem;margin-bottom:1.5rem;max-width:30rem}
 .meta b{font-weight:700}
 h1{font:800 clamp(1.8rem,4.6vw,2.8rem)/1.1 system-ui,-apple-system,sans-serif;margin:0 0 .6rem;max-width:20ch}
 .lede{color:var(--muted)}
@@ -71,11 +86,11 @@ fieldset{border:0;padding:0;margin:0 0 1.2rem}legend{font-weight:700;margin-bott
 .scout:has(#lv1:checked) .r1,.scout:has(#lv2:checked) .r2,.scout:has(#lv3:checked) .r3,.scout:has(#lv4:checked) .r4{display:block}
 .scout:has(input[name=lv]:checked) .pick{display:none}
 .rec .r b{background:var(--hi)}
-.redact{background:var(--ink);color:var(--paper);padding:0 .4rem;font-size:.85rem;letter-spacing:.05em}
+.redact{background:var(--ink);color:var(--paper);padding:0 .4rem;font-size:1rem;letter-spacing:.05em}
 .lines{list-style:none;padding:0;margin:0}.lines li{display:grid;grid-template-columns:12rem 1fr;gap:1rem;padding:.45rem 0;border-bottom:1px dotted #8b8579}
 .lines span{color:var(--muted)}.lines .redact{color:var(--paper)}
-.note{font-size:.85rem;color:var(--muted);margin-top:1rem}
-footer{border-top:2px solid var(--ink);margin-top:2.5rem;padding-top:1rem;font:.85rem/1.6 system-ui,sans-serif;color:var(--muted)}
+.note{font-size:1rem;color:var(--muted);margin-top:1rem}
+footer{border-top:2px solid var(--ink);margin-top:2.5rem;padding-top:1rem;font:1rem/1.6 system-ui,sans-serif;color:var(--muted)}
 @media (max-width:40rem){.lines li{grid-template-columns:1fr;gap:0}.stamp{position:static;display:inline-block;margin-bottom:1rem}}
 </style>
 </head>
@@ -98,7 +113,7 @@ footer{border-top:2px solid var(--ink);margin-top:2.5rem;padding-top:1rem;font:.
     <li><a href="https://newsroom.sgit.ai/">Newsroom</a></li>
   </ul>
 </details>
-<aside class="preview" aria-label="Els cinc dissenys"><p>Esborrany: Richard encara no ha vist ni aprovat aquest text. Aquesta pàgina és un de cinc dissenys. <a class="choose" href="/designs/ca/">Tria un disseny</a></p><nav class="langs" aria-label="Idioma"><a href="/designs/scouting/" hreflang="en-GB" lang="en-GB">English</a> <a href="/designs/scouting/es/" hreflang="es-ES" lang="es-ES">Español</a> <a href="/designs/scouting/ca/" hreflang="ca" lang="ca" aria-current="page">Català</a> <a href="/designs/scouting/es-ar/" hreflang="es-AR" lang="es-AR">Español (Argentina)</a> <a href="/designs/scouting/es-mx/" hreflang="es-MX" lang="es-MX">Español (México)</a></nav></aside>
+<aside class="preview" aria-label="Els cinc dissenys"><p>Esborrany: Richard encara no ha aprovat aquest text.</p><details class="picker"><summary>Tria un disseny</summary><div class="panel"><ul class="pcards"><li><a href="/designs/board/ca/"><img src="/assets/designs/board-ca.jpg" width="960" height="600" alt="" loading="lazy" decoding="async"><span>La pissarra</span></a></li><li><a href="/designs/passport/ca/"><img src="/assets/designs/passport-ca.jpg" width="960" height="600" alt="" loading="lazy" decoding="async"><span>El passaport</span></a></li><li><a href="/designs/scouting/ca/" aria-current="page"><img src="/assets/designs/scouting-ca.jpg" width="960" height="600" alt="" loading="lazy" decoding="async"><span>L'informe d'scouting</span></a></li><li><a href="/designs/draw/ca/"><img src="/assets/designs/draw-ca.jpg" width="960" height="600" alt="" loading="lazy" decoding="async"><span>El quadre</span></a></li><li><a href="/designs/ticket/ca/"><img src="/assets/designs/ticket-ca.jpg" width="960" height="600" alt="" loading="lazy" decoding="async"><span>L'entrada</span></a></li></ul><p><a href="/designs/ca/">Els cinc, un al costat de l'altre</a></p></div></details><details class="picker langpick"><summary><span class="sr">Idioma: </span>Català</summary><div class="panel"><ul class="plangs"><li><a href="/designs/scouting/" hreflang="en-GB" lang="en-GB">English</a></li><li><a href="/designs/scouting/es/" hreflang="es-ES" lang="es-ES">Español</a></li><li><a href="/designs/scouting/ca/" hreflang="ca" lang="ca" aria-current="page">Català</a></li><li><a href="/designs/scouting/es-ar/" hreflang="es-AR" lang="es-AR">Español (Argentina)</a></li><li><a href="/designs/scouting/es-mx/" hreflang="es-MX" lang="es-MX">Español (México)</a></li></ul></div></details></aside>
 <main id="main" class="scout">
 <div class="stamp" aria-hidden="true">Informe d'scouting</div>
 <div class="meta"><b>Informe d'scouting</b><span>No. 001</span><b>Entrenador de pàdel</b><span>Richard</span></div>
@@ -109,7 +124,7 @@ footer{border-top:2px solid var(--ink);margin-top:2.5rem;padding-top:1rem;font:.
 <div class="rec" aria-live="polite"><p><b>Per on començar</b></p><p class="pick">Tria el teu nivell per veure un suggeriment.</p><p class="r r1"><b>Començant:</b> Classes particulars: el bàsic, ben fet.</p><p class="r r2"><b>Jugador de club:</b> Sessions en grup reduït i les jugades de sota.</p><p class="r r3"><b>Competint:</b> Anàlisi de partits i preparació per competir.</p><p class="r r4"><b>Professional:</b> Alt rendiment: detalls un cop acordats.</p></div>
 <p class="note">Res del que triïs s'envia enlloc: la pàgina no té formularis que s'enviïn, ni galetes, ni seguiment.</p>
 <h2>2. Informe sobre l'entrenador</h2>
-<ul class="lines"><li><b>Entrenaments</b><span>Què ofereix Richard, per a qui i on, amb les seves pròpies paraules un cop acordat.</span></li><li><b>Residència</b><span class="redact">per acordar</span></li><li><b>Idiomes</b><span class="redact">per acordar</span></li><li><b>Contacte</b><span>Una manera pública de contactar amb Richard, quan Richard en triï una. Cap dada privada en aquest web.</span></li></ul>
+<ul class="lines"><li><b>Entrenaments</b><span>Què ofereix Richard, per a qui i on, amb les seves pròpies paraules un cop acordat.</span></li><li><b>Residència, idiomes</b><span>per acordar</span></li><li><b>Contacte</b><span>Una manera pública de contactar amb Richard, quan Richard en triï una. Cap dada privada en aquest web.</span></li></ul>
 <h2>3. Prova A: una jugada</h2>
 <div data-padel-play="lob-to-take-net" data-theme="print" data-view="top"></div><p class="note">Una jugada d'exemple de la biblioteca de Padel Studio, no una de Richard.</p>
 <footer>
