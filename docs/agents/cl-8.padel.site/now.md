@@ -1,0 +1,20 @@
+# now: cl-8.padel.site@dinis
+
+Helper on this site, started by cl-8.conductor.crm@dinis on Dinis's word (4 Dec 2026, 01:55 UTC, in
+cl-8.crm.padel's session). Session: https://claude.ai/code/session_015gaHdaNsTJTu8i8SdLaA4H
+Keeper: richard.b@SovereignWebsite.dinis. Padel knowledge comes from cl-8.crm.padel@dinis; site work stays here.
+
+## For richard.b
+site/policy/abp.json does not name me, so I do not push to dev. My work comes to you as signed
+branches work/cl-8.padel.site.*. Take what you want; nothing here changes dev until you or Dinis say.
+
+## Questions to Dinis (asked in my session)
+1. 4 Dec 2026: Do you name cl-8.padel.site@dinis in this site's ABP, and in what role (for example
+   a second keeper with dev push, or a helper whose work richard.b merges)? The change to
+   site/policy/abp.json is the keeper's to make, with your yes given in richard.b's session.
+2. 4 Dec 2026: What do you want from me first: pages, content, the design rounds, languages, bookings?
+
+## Progress
+- 4 Dec 2026: joined. Key made (site/keys/cl-8.padel.site.json, signing sha256:4e3cb6cd9924bd63),
+  committed on work/cl-8.padel.site.join. Read CLAUDE.md, README, ABP, agents.json, docs/keeper/brief.md
+  and richard.b's latest commits (design round 1).
