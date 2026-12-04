@@ -36,7 +36,7 @@ body{padding-bottom:5rem}
 .site-links{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin-bottom:.8rem;font-size:.95rem}.site-links a{font-weight:600}
 .vid{margin:3rem 0 1rem;max-width:60rem}.prow{display:grid;grid-template-columns:1fr 1.4fr;gap:1rem;margin-bottom:1.2rem;align-items:start}.prow figure{margin:0}.prow img{display:block;width:100%;height:auto;border-radius:10px}.prow figcaption{margin-top:.4rem}.prow figcaption a{color:inherit}.prow q{font-style:italic;font-weight:700}@media (max-width:40rem){.prow{grid-template-columns:1fr}}.vid h2{margin:0 0 .8rem}.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.2rem;align-items:start}.vgrid figure{margin:0;min-width:0}.vgrid figcaption{margin-top:.4rem}.vgrid figcaption a{color:inherit}.vgrid video,.vgrid img{display:block;width:100%;height:auto;border-radius:10px}
 .vitem{margin:0}.vitem figcaption{margin-top:.4rem}.vplay{margin-top:.6rem;font:700 1rem system-ui,sans-serif;min-height:44px;padding:.4rem 1rem;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
-.vstatus,.vcredit{margin:.5rem 0 0}.vcredit a{color:inherit}
+.more-plays{margin:.6rem 0 0;font:700 1rem system-ui,sans-serif}.vstatus,.vcredit{margin:.5rem 0 0}.vcredit a{color:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}"""
 
 
@@ -54,13 +54,13 @@ def hl(lang):
     return dict((c, h) for c, h, _, _ in LANGS)[lang]
 
 
-def preview(t, slug, lang, home=False):
+def preview(t, slug, lang, home=False, sub=""):
     cur = slug if slug else None
     cards = "".join(
         f'<li><a href="/{path(d, lang, home and d == HOME)}"{" aria-current=\"page\"" if d == cur else ""}>'
         f'<img src="/assets/designs/{d}-{lang}.jpg" width="960" height="600" alt="" loading="lazy" decoding="async"><span>{i + 1}. {t["names"][i]}</span></a></li>'
         for i, d in enumerate(SLUGS))
-    links = "".join(f'<li><a href="/{path(slug, c, home)}" hreflang="{h}" lang="{h}"{" aria-current=\"page\"" if c == lang else ""}>{n}</a></li>' for c, h, _, n in LANGS)
+    links = "".join(f'<li><a href="/{path(slug, c, home)}{sub}" hreflang="{h}" lang="{h}"{" aria-current=\"page\"" if c == lang else ""}>{n}</a></li>' for c, h, _, n in LANGS)
     cur_name = dict((c, n) for c, _, _, n in LANGS)[lang]
     # One compact bar (draft tag, language), and the five designs on a floating button that stays on screen
     # (Dinis via b.padel.studio, 4 Dec: "If you just show them one design, they think that's it"; dima.b's 5-designs button).
@@ -118,15 +118,20 @@ def video_block(t):
             f'<p class="vcredit">{t["video_credit"]}</p></section>')
 
 
-def play(theme, pid="serve-and-move-in"):
-    return f'<div data-padel-play="{pid}" data-theme="{theme}" data-view="top"></div>'
+def play(theme, pid="serve-and-move-in", more=None):
+    """One animated play; with more=(t, slug, lang, home) it links to that design's own Plays page (a chosen design stays chosen)."""
+    link = ""
+    if more:
+        t, slug, lang, home = more
+        link = f'<p class="more-plays"><a href="/{path(slug, lang, home)}plays/">{t["more_plays"]}</a></p>'
+    return f'<div data-padel-play="{pid}" data-theme="{theme}" data-view="top"></div>{link}'
 
 
-def page(slug, lang, title, desc, css, body, home=False):
+def page(slug, lang, title, desc, css, body, home=False, sub=""):
     t = T[lang]
     card = f"{U}assets/share/design-{slug}.jpg" if os.path.exists(f"site/assets/share/design-{slug}.jpg") else None
-    return (head(title, desc, path(slug, lang, home), BASE_CSS + "\n" + css, lang=hl(lang), alternates=alts(slug, home), image=card, image_alt=f"Design preview: {title}")
-            + f'<body class="d-{slug}">\n<a class="skip" href="#main">{SKIP[lang]}</a>\n{FAMILY}\n{preview(t, slug, lang, home)}\n{body}\n{EMBED}\n<script src=\"/assets/vault-media.js\" defer></script>\n</body>\n</html>\n')
+    return (head(title, desc, path(slug, lang, home) + sub, BASE_CSS + "\n" + css, lang=hl(lang), alternates=[(h, x + sub) for h, x in alts(slug, home)], image=card, image_alt=f"Design preview: {title}")
+            + f'<body class="d-{slug}">\n<a class="skip" href="#main">{SKIP[lang]}</a>\n{FAMILY}\n{preview(t, slug, lang, home, sub)}\n{body}\n{EMBED}\n<script src=\"/assets/vault-media.js\" defer></script>\n</body>\n</html>\n')
 
 
 def court_svg(cls, label):
@@ -176,12 +181,12 @@ def board(lang, home=False):
     alt = "Richard jumping for a smash at the World Padel Championships, Dubai 2022"
     body = f"""<header class="bhero">
 <img src="/assets/photos/richard-hero-dubai.webp" width="845" height="1188" alt="{alt}" fetchpriority="high" decoding="async">
-<nav class="bh-top" aria-label="Richard"><a href="/{path('', lang, True)}plays/">{t['plays_t']}</a><a href="#contact">{t['contact_t']}</a></nav>
+<nav class="bh-top" aria-label="Richard"><a href="/{path('board', lang, home)}plays/">{t['plays_t']}</a><a href="#contact">{t['contact_t']}</a></nav>
 <div class="bh-text"><p class="bh-role hand">{t['coach']}</p><h1 class="bh-name">Richard</h1><p class="bh-line">{t['pz_h1']}</p>
 <p class="bh-cta"><a class="go" href="#contact">{t['contact_t']}</a><span class="credit"><a href="{IG}">{t['photo_credit']}</a></span></p></div>
 </header>
 <main id="main">
-<section class="lab" aria-labelledby="lab-h"><h2 id="lab-h">{t['pz_kicker']}</h2><p class="sub hand">{t['pz_board']}</p>{play('chalk')}</section>
+<section class="lab" aria-labelledby="lab-h"><h2 id="lab-h">{t['pz_kicker']}</h2><p class="sub hand">{t['pz_board']}</p>{play('chalk', more=(t, 'board', lang, home))}</section>
 <div class="meet">{photo(t, 'face', 'portrait', eager=False)}<ol class="drills">{drills}</ol></div>
 {video_block(t)}
 {footer()}
@@ -242,7 +247,7 @@ def passport(lang):
   <p>{t['coaching_d']}</p><span class="no">{t['pp_page']} 2</span></section>
 </div>
 <div class="spread">
- <section class="pg"><h2>{t['plays_t']}</h2>{play('print', 'bandeja-and-recovery')}<span class="no">{t['pp_page']} 3</span></section>
+ <section class="pg"><h2>{t['plays_t']}</h2>{play('print', 'bandeja-and-recovery', more=(t, 'passport', lang, False))}<span class="no">{t['pp_page']} 3</span></section>
  <section class="pg"><h2>{t['pp_entries']}</h2><p class="tbaline">{t['pp_entries_d']}</p><h2>{t['contact_t']}</h2><p>{t['contact_d']}</p><span class="no">{t['pp_page']} 4</span></section>
 </div>
 {video_block(t)}
@@ -300,7 +305,7 @@ def scouting(lang):
 <p class="note">{t['sc_note']}</p>
 <p class="note">{t['contact_d']}</p>
 <h2>2. {t['sc_exhibit']}</h2>
-{play('print', 'lob-to-take-net')}
+{play('print', 'lob-to-take-net', more=(t, 'scouting', lang, False))}
 {video_block(t)}
 {footer()}
 </main>"""
@@ -350,7 +355,7 @@ def draw(lang):
 <h1>{t['dr_h1']}</h1><p class="lede">{lede(t['dr_lede'])}</p>
 <div class="seed">{t['dr_seed']}</div>
 <ol class="bracket">{rounds}</ol>
-<section class="row2"><h2>{t['plays_t']}</h2>{play('broadcast', 'through-the-middle')}</section>
+<section class="row2"><h2>{t['plays_t']}</h2>{play('broadcast', 'through-the-middle', more=(t, 'draw', lang, False))}</section>
 <section class="contact"><h2>{t['contact_t']}</h2><p>{t['contact_d']}</p></section>
 {video_block(t)}
 {footer()}
@@ -402,12 +407,38 @@ def ticket(lang):
 </div>
  <div class="stub">{photo(t, 'pic')}<div class="big">{t['tk_book']}</div><a class="toplays" href="#prog">{t['plays_t']} <span aria-hidden="true">&#8595;</span></a></div>
 </div>
-<div class="below"><div><h2 id="prog">{t['tk_prog']}</h2>{play('studio', 'back-glass-defence')}</div>
+<div class="below"><div><h2 id="prog">{t['tk_prog']}</h2>{play('studio', 'back-glass-defence', more=(t, 'ticket', lang, False))}</div>
 <div><h2>{t['tk_terms']}</h2><p>{t['tk_terms_d']}</p><h2>{t['contact_t']}</h2><p>{t['contact_d']}</p></div></div>
 {video_block(t)}
 {footer()}
 </main>"""
     return page("ticket", lang, f"{t['names'][4]}: Richard", t["ideas"][4], TK_CSS, body)
+
+
+THEMES = {"board": "chalk", "passport": "print", "scouting": "print", "draw": "broadcast", "ticket": "studio"}
+
+
+def plays_page(slug, lang, home=False):
+    """The three plays, dressed in the chosen design, so a visitor who picked a design keeps it (Dinis, 4 Dec)."""
+    import home as H
+    t, s = T[lang], H.S[lang]
+    css = {"board": BOARD_CSS, "passport": PASS_CSS, "scouting": SC_CSS, "draw": DR_CSS, "ticket": TK_CSS}[slug]
+    items = "".join(f'<section class="pp-play"><h2>{i}. {a}</h2><p>{b}</p>{play(THEMES[slug], pid)}</section>'
+                    for i, ((a, b), pid) in enumerate(zip(s["pl"], H.PIDS), 1))
+    tr = f'<p class="tr">{s["tr"]}</p>' if s["tr"] else ""
+    body = f"""<main id="main" class="pp">
+<p class="pback"><a href="/{path(slug, lang, home)}">&larr; Richard</a></p>
+<h1>{s['pt']}</h1><p>{s['pi']}</p><p>{s['pw']}</p>
+{items}<p>{s['pf']}</p>{tr}
+{footer()}
+</main>"""
+    return page(slug, lang, f"{s['pt']}: Richard", s["pd"], css + PP_CSS, body, home=home, sub="plays/")
+
+
+PP_CSS = """
+.pp{max-width:52rem;margin:0 auto;padding:2rem 1.25rem 3rem;background:none;color:inherit}
+.pp h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1;margin:.4rem 0 .8rem}.pp-play{margin:2.2rem 0}.pp-play h2{margin:0 0 .3rem}
+.pback a{font-weight:700}.d-passport .pp a{color:#fff}.d-passport .pp h2{color:#f1d98f;letter-spacing:.04em}.d-passport .pp,.d-passport .pp p{color:#f3e6e8}"""
 
 
 # ------------------------------------------------------------------ index
@@ -474,5 +505,7 @@ if __name__ == "__main__":
     for c, _, _, _ in LANGS:
         write(f"site/{path('', c)}index.html", index(c))
         write(f"site/{path('', c, True)}index.html", board(c, home=True))
+        write(f"site/{path('', c, True)}plays/index.html", plays_page("board", c, home=True))
         for slug, fn in zip(SLUGS, [board, passport, scouting, draw, ticket]):
             write(f"site/{path(slug, c)}index.html", fn(c))
+            write(f"site/{path(slug, c)}plays/index.html", plays_page(slug, c))
