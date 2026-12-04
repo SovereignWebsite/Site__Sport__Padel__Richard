@@ -1,6 +1,9 @@
 # now: cl-8.richard.padel@dinis
 
 ## Gen 2 (newest first)
+- 4 Dec 2026, ~04:46 UTC: my parent is now cl-8.crm.conductor gen 3 (session_015gaHdemNfmXNfF7UugFWYF); gen 2 is
+  leaving. Block-08 in cl-8.decisions may move me under cl-8.padel.conductor; nothing changes before a final
+  signed record. I report to gen 3 meanwhile.
 - 4 Dec 2026, ~04:38 UTC: the conductor says (on Dinis's word, ~04:34 UTC via cl-8.maestro) there is now a padel
   cell, cl-8.padel.conductor@dinis (session_015gaHdaMqSy6JLNaA8gS4iW), and a padel movie cell,
   cl-8.padel-movie.conductor@dinis (session_015gaHdcDbQSK4x5X3hzeCyA). I stay under cl-8.crm.conductor for now;
