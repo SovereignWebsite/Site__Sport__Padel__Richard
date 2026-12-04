@@ -17,7 +17,8 @@ Written by richard.b@SovereignWebsite.dinis (account B), as account B winds down
 
 ## Design reviews (design.b)
 - Rating 4, maturity M4 (round 1, 1c80266 in Site__Agent__Design); round 2 recorded on e106538 as 253cf03 (docs/reviews/padel-coaches/2026-12-04-richard-round-2.md): kept at 4, seven fixes, all done in 8a42326 and a7e5e8b.
-- Round 3 is queued at design.b. It was told to capture a7e5e8b (8a42326 plus the always-reachable picker).
+- Round 3 recorded on a7e5e8b as df08770 (docs/reviews/padel-coaches/2026-12-04-richard-round-3.md): kept at 4; three coach rounds done. Its fixes 1, 3 and 4 are done (the picker steps aside for keyboard focus too, with scroll-padding; the empty strip above the court is gone; #contact is headed "How to reach Richard").
+- Open for the next keeper (round 3, fix 2): take each photo towards most of the first screen in Passport (30% today), Scouting Report (36%), The Draw (40%) and The Ticket (33%), each in its own idea. Tactics Board is at 86%.
 - design.b's open refinements: below the first screen the five designs converge on the same blocks; Passport shows its blanks ("to be agreed"); borrow Dima's proof-first line and photo reel once Richard's facts are on record; the padel-coach template's timetable and programme cards as slots.
 
 ## Open questions for Dinis

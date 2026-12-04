@@ -4,7 +4,7 @@
   const fab = document.querySelector('details.fab');
   if (!fab) return;
   const btn = fab.querySelector('summary');
-  const busy = 'a,button,input,select,textarea,label,summary,canvas,video,[data-padel-play],[tabindex]';
+  const busy = ':focus,a,button,input,select,textarea,label,summary,canvas,video,[data-padel-play],[tabindex]';
   let queued = false;
   const check = () => {
     queued = false;
@@ -24,5 +24,7 @@
   addEventListener('scroll', ask, { passive: true });
   addEventListener('resize', ask);
   fab.addEventListener('toggle', ask);
+  // a keyboard user's focus must never sit under the button (WCAG 2.4.11): step aside for it too
+  document.addEventListener('focusin', (e) => { if (!fab.contains(e.target)) ask(); });
   setTimeout(ask, 300);
 })();
