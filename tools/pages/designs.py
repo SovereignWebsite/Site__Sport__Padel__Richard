@@ -20,7 +20,7 @@ BASE_CSS = """footer a,main a{overflow-wrap:anywhere}
 .picker.fab .panel{position:fixed;left:.75rem;right:.75rem;top:auto;bottom:4.75rem;max-height:calc(100vh - 7rem);overflow:auto;border-radius:12px;z-index:44}
 .ptitle{max-width:64rem;margin:0 auto .8rem!important;font:1rem/1.5 system-ui,sans-serif}
 body{padding-bottom:5rem}
-.fab summary{transition:opacity .2s,transform .2s}.fab.fab-away summary{opacity:0;transform:translateY(1.2rem);pointer-events:none}.fab.fab-probe summary{pointer-events:none}
+.fab summary{transition:opacity .2s,transform .2s}.fab.fab-away summary{right:0;width:1.5rem;padding:0;justify-content:center;min-height:52px;border-radius:10px 0 0 10px;border-right:0;font-size:1rem}.fab.fab-away .fl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.fab.fab-away summary::after{display:none}.fab.fab-probe summary{pointer-events:none}
 @media (prefers-reduced-motion:reduce){.fab summary{transition:none}}
 [data-padel-play] .stage.has-toggle{display:flex;flex-direction:column}[data-padel-play] .stage-toggle{position:static!important;inset:auto!important;align-self:flex-start;margin:.5rem 0 0!important}
 .picker summary{cursor:pointer;font-weight:700;list-style:none;display:inline-flex;align-items:center;gap:.35rem;min-height:44px;padding:0 .8rem;border:2px solid currentColor;border-radius:999px}
@@ -69,7 +69,7 @@ def preview(t, slug, lang, home=False, sub=""):
     # (Dinis via b.padel.studio, 4 Dec: "If you just show them one design, they think that's it"; dima.b's 5-designs button).
     return (f'<aside class="preview" aria-label="{t["compare"]}"><p class="dtag" title="{t["draft_short"]}"><span aria-hidden="true">{t["draft_tag"]}</span><span class="sr">{t["draft_short"]}</span></p>'
             f'<details class="picker langpick"><summary><span class="sr">{t["lang"]}: {cur_name}</span><span aria-hidden="true">{lang.upper()}</span></summary><div class="panel"><ul class="plangs">{links}</ul></div></details>'
-            f'<details class="picker fab"><summary>{t["choose"]} · 5</summary><div class="panel"><p class="ptitle"><b>{t["choose"]}.</b> {t["ix_pick"]} {t["draft_short"]}</p><ul class="pcards">{cards}</ul>'
+            f'<details class="picker fab"><summary><span class="fl">{t["choose"]} · </span>5</summary><div class="panel"><p class="ptitle"><b>{t["choose"]}.</b> {t["ix_pick"]} {t["draft_short"]}</p><ul class="pcards">{cards}</ul>'
             f'<p><a href="/{path("", lang)}">{t["all_five"]}</a></p></div></details></aside>')
 
 

@@ -1,5 +1,5 @@
-// The floating "Choose a design" button steps aside while a control, link or court sits under it
-// (design.b round 2: it must never cover a control). No cookies, no storage.
+// The floating "Choose a design" button shrinks to a small "5" tab on the right edge while a control,
+// link or court sits under it (design.b round 2: never cover a control; round 3: always reachable). No cookies, no storage.
 (() => {
   const fab = document.querySelector('details.fab');
   if (!fab) return;
@@ -8,7 +8,8 @@
   let queued = false;
   const check = () => {
     queued = false;
-    if (fab.open || btn.matches(':focus-visible')) { fab.classList.remove('fab-away'); return; }
+    if (fab.open) { fab.classList.remove('fab-away'); return; }
+    fab.classList.remove('fab-away'); // probe where the full button would sit
     const r = btn.getBoundingClientRect();
     fab.classList.add('fab-probe'); // let the probe see through the button
     let covered = false;
@@ -23,6 +24,5 @@
   addEventListener('scroll', ask, { passive: true });
   addEventListener('resize', ask);
   fab.addEventListener('toggle', ask);
-  btn.addEventListener('focus', () => fab.classList.remove('fab-away'));
   setTimeout(ask, 300);
 })();
