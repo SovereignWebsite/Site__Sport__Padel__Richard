@@ -20,6 +20,9 @@ BASE_CSS = """footer a,main a{overflow-wrap:anywhere}
 .picker.fab .panel{position:fixed;left:.75rem;right:.75rem;top:auto;bottom:4.75rem;max-height:calc(100vh - 7rem);overflow:auto;border-radius:12px;z-index:44}
 .ptitle{max-width:64rem;margin:0 auto .8rem!important;font:1rem/1.5 system-ui,sans-serif}
 body{padding-bottom:5rem}
+.fab summary{transition:opacity .2s,transform .2s}.fab.fab-away summary{opacity:0;transform:translateY(1.2rem);pointer-events:none}.fab.fab-probe summary{pointer-events:none}
+@media (prefers-reduced-motion:reduce){.fab summary{transition:none}}
+[data-padel-play] .stage.has-toggle{display:flex;flex-direction:column}[data-padel-play] .stage-toggle{position:static!important;inset:auto!important;align-self:flex-start;margin:.5rem 0 0!important}
 .picker summary{cursor:pointer;font-weight:700;list-style:none;display:inline-flex;align-items:center;gap:.35rem;min-height:44px;padding:0 .8rem;border:2px solid currentColor;border-radius:999px}
 .picker summary::-webkit-details-marker{display:none}.picker summary::after{content:"";width:.4rem;height:.4rem;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px)}
 .picker .panel{position:absolute;left:0;right:0;top:100%;z-index:40;background:#fff;color:#1d1d1b;padding:1rem;box-shadow:0 12px 30px rgba(0,0,0,.3);text-align:left}
@@ -66,7 +69,7 @@ def preview(t, slug, lang, home=False, sub=""):
     # (Dinis via b.padel.studio, 4 Dec: "If you just show them one design, they think that's it"; dima.b's 5-designs button).
     return (f'<aside class="preview" aria-label="{t["compare"]}"><p class="dtag" title="{t["draft_short"]}"><span aria-hidden="true">{t["draft_tag"]}</span><span class="sr">{t["draft_short"]}</span></p>'
             f'<details class="picker langpick"><summary><span class="sr">{t["lang"]}: {cur_name}</span><span aria-hidden="true">{lang.upper()}</span></summary><div class="panel"><ul class="plangs">{links}</ul></div></details>'
-            f'<details class="picker fab"><summary>{t["fab"]}</summary><div class="panel"><p class="ptitle"><b>{t["choose"]}.</b> {t["ix_pick"]} {t["draft_short"]}</p><ul class="pcards">{cards}</ul>'
+            f'<details class="picker fab"><summary>{t["choose"]} · 5</summary><div class="panel"><p class="ptitle"><b>{t["choose"]}.</b> {t["ix_pick"]} {t["draft_short"]}</p><ul class="pcards">{cards}</ul>'
             f'<p><a href="/{path("", lang)}">{t["all_five"]}</a></p></div></details></aside>')
 
 
@@ -131,7 +134,7 @@ def page(slug, lang, title, desc, css, body, home=False, sub=""):
     t = T[lang]
     card = f"{U}assets/share/design-{slug}.jpg" if os.path.exists(f"site/assets/share/design-{slug}.jpg") else None
     return (head(title, desc, path(slug, lang, home) + sub, BASE_CSS + "\n" + css, lang=hl(lang), alternates=[(h, x + sub) for h, x in alts(slug, home)], image=card, image_alt=f"Design preview: {title}")
-            + f'<body class="d-{slug}">\n<a class="skip" href="#main">{SKIP[lang]}</a>\n{FAMILY}\n{preview(t, slug, lang, home, sub)}\n{body}\n{EMBED}\n<script src=\"/assets/vault-media.js\" defer></script>\n</body>\n</html>\n')
+            + f'<body class="d-{slug}">\n<a class="skip" href="#main">{SKIP[lang]}</a>\n{FAMILY}\n{preview(t, slug, lang, home, sub)}\n{body}\n{EMBED}\n<script src=\"/assets/vault-media.js\" defer></script>\n<script src=\"/assets/fab.js\" defer></script>\n</body>\n</html>\n')
 
 
 def court_svg(cls, label):
@@ -152,7 +155,7 @@ a{color:var(--chalk)}.preview{background:#162820;color:var(--muted)}
 .bh-top a{color:#fff;text-decoration:none;border-bottom:2px solid var(--chalk)}
 .bh-text{position:relative;z-index:1;width:100%;max-width:66rem;margin:0 auto;padding:0 1.25rem 2rem}
 .bh-role{margin:0;color:var(--chalk);font-size:1.45rem;font-weight:700}
-.bh-name{font-weight:400;font-size:clamp(4.2rem,17vw,9.5rem);line-height:.88;margin:.1rem 0 .7rem;letter-spacing:-.02em;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+.bh-name{font-weight:400;font-size:clamp(6rem,25vw,10.5rem);line-height:.85;margin:.1rem 0 .7rem;letter-spacing:-.045em;text-shadow:0 2px 24px rgba(0,0,0,.45)}
 .bh-line{margin:0;max-width:32rem;font:600 1.2rem/1.45 system-ui,sans-serif}
 .bh-cta{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center;margin-top:1.1rem}
 .bh-cta a.go{display:inline-block;background:var(--chalk);color:#14241c;font:700 1.05rem system-ui,sans-serif;padding:.75rem 1.3rem;border-radius:999px;text-decoration:none}
@@ -181,9 +184,9 @@ def board(lang, home=False):
     alt = "Richard jumping for a smash at the World Padel Championships, Dubai 2022"
     body = f"""<header class="bhero">
 <img src="/assets/photos/richard-hero-dubai.webp" width="845" height="1188" alt="{alt}" fetchpriority="high" decoding="async">
-<nav class="bh-top" aria-label="Richard"><a href="/{path('board', lang, home)}plays/">{t['plays_t']}</a><a href="#contact">{t['contact_t']}</a></nav>
+<nav class="bh-top" aria-label="Richard"><a href="/{path('board', lang, home)}plays/">{t['plays_t']}</a><a href="#contact">{t['reach']}</a></nav>
 <div class="bh-text"><p class="bh-role hand">{t['coach']}</p><h1 class="bh-name">Richard</h1><p class="bh-line">{t['pz_h1']}</p>
-<p class="bh-cta"><a class="go" href="#contact">{t['contact_t']}</a><span class="credit"><a href="{IG}">{t['photo_credit']}</a></span></p></div>
+<p class="bh-cta"><a class="go" href="#contact">{t['reach']}</a><span class="credit"><a href="{IG}">{t['photo_credit']}</a></span></p></div>
 </header>
 <main id="main">
 <section class="lab" aria-labelledby="lab-h"><h2 id="lab-h">{t['pz_kicker']}</h2><p class="sub hand">{t['pz_board']}</p>{play('chalk', more=(t, 'board', lang, home))}</section>
@@ -211,7 +214,7 @@ main{max-width:64rem;margin:0 auto;padding:2rem 1rem 3rem}
 .pg{padding:1.6rem 1.8rem 2.6rem;position:relative;min-width:0}.idgrid>*{min-width:0}.mrz{word-break:break-all}
 .pg .no{position:absolute;bottom:.8rem;font:12px ui-monospace,Menlo,monospace;color:var(--muted)}.pg:first-child .no{left:1.8rem}.pg:last-child .no{right:1.8rem}
 h2{font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin:0 0 1rem;font-family:system-ui,sans-serif}
-.idgrid{display:grid;grid-template-columns:12rem 1fr;gap:1.4rem}
+.idgrid{display:grid;grid-template-columns:15rem 1fr;gap:1.6rem}
 .photo{border:2px dashed var(--muted);border-radius:6px;aspect-ratio:3/4;display:grid;place-items:center;text-align:center;font-size:.8rem;color:var(--muted);padding:.5rem}
 dl{margin:0;display:grid;gap:.45rem}dt{font:11px/1.2 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}dd{margin:0;font-size:1.15rem}
 .tba{color:var(--muted);font-style:italic;font-size:.95rem}
@@ -225,7 +228,7 @@ dl{margin:0;display:grid;gap:.45rem}dt{font:11px/1.2 system-ui,sans-serif;letter
 .blank{color:#8a7f6c;border-style:dashed;border-width:2px}
 .pg p{color:var(--muted)}.pg .tbaline{color:var(--ink);margin-top:1rem;grid-column:1/-1}
 footer{color:#ecd9dc;font:.85rem/1.6 system-ui,sans-serif;padding-top:1rem}footer a{color:#fff}
-@media (max-width:52rem){.spread{grid-template-columns:1fr;background-image:repeating-radial-gradient(circle at 50% 50%,rgba(29,63,110,.05) 0 2px,transparent 2px 9px)}.pg+.pg{border-top:1px dashed #b9ab8e}.idgrid{grid-template-columns:9rem 1fr;gap:1rem}.pg{padding:1.2rem 1rem 2.4rem}}
+@media (max-width:52rem){.spread{grid-template-columns:1fr;background-image:repeating-radial-gradient(circle at 50% 50%,rgba(29,63,110,.05) 0 2px,transparent 2px 9px)}.pg+.pg{border-top:1px dashed #b9ab8e}.idgrid{grid-template-columns:1fr;gap:1rem}.idgrid .photo{max-width:17rem}.pg{padding:1.2rem 1rem 2.4rem}}
 .photo{margin:0;border:0;padding:0;aspect-ratio:auto;display:block;text-align:left}.photo img{display:block;width:100%;height:auto;border:1px solid #8a7f6c;box-shadow:0 2px 6px rgba(0,0,0,.18);filter:saturate(.9) contrast(1.02)}.photo figcaption{font:1rem/1.3 system-ui,sans-serif;margin-top:.3rem}.photo figcaption a{color:var(--muted)}
 .vid,.vid figcaption,.vid p{color:#f3e6e8}.vid a{color:#fff}.vid h2{color:#f1d98f}"""
 
@@ -285,7 +288,7 @@ fieldset{border:0;padding:0;margin:0 0 1.2rem}legend{font-weight:700;margin-bott
 footer{border-top:2px solid var(--ink);margin-top:2.5rem;padding-top:1rem;font:.85rem/1.6 system-ui,sans-serif;color:var(--muted)}
 @media (max-width:40rem){.lines li{grid-template-columns:1fr;gap:0}.stamp{position:static;display:inline-block;margin-bottom:1rem}}
 .head{display:flex;gap:1.2rem;align-items:flex-start;flex-wrap:wrap;margin-bottom:1rem}.head .meta{margin:0;border:0;padding:0}
-.pic{margin:0;background:#fff;padding:.5rem .5rem .3rem;box-shadow:0 2px 8px rgba(0,0,0,.2);transform:rotate(-2deg);width:min(14rem,44vw)}.pic img{display:block;width:100%;height:auto}.pic figcaption{font:1rem/1.3 system-ui,sans-serif;margin-top:.3rem}.pic figcaption a{color:var(--muted)}"""
+.pic{margin:0;background:#fff;padding:.5rem .5rem .3rem;box-shadow:0 2px 8px rgba(0,0,0,.2);transform:rotate(-2deg);width:min(19rem,78vw)}.pic img{display:block;width:100%;height:auto}.pic figcaption{font:1rem/1.3 system-ui,sans-serif;margin-top:.3rem}.pic figcaption a{color:var(--muted)}"""
 
 
 def scouting(lang):
@@ -345,7 +348,7 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;font-si
 .lt{display:flex;flex-direction:column;align-items:flex-start}.lt-tag{background:var(--acc);color:#11203b;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:.2rem .6rem;font-size:1rem}
 .lt-name{background:#fff;color:#11203b;font-weight:900;font-size:clamp(2.6rem,11vw,5.5rem);line-height:1;padding:.15rem .7rem .25rem;letter-spacing:-.02em}
 .lt-credit{color:#fff;font-size:1rem}
-@media (max-width:40rem){.dhero{margin:-1.5rem -1.25rem 1.5rem;border-radius:0}.dhero img{height:56svh;object-position:44% 50%}}"""
+@media (max-width:40rem){.dhero{margin:-1.5rem -1.25rem 1.2rem;border-radius:0}.dhero img{height:40svh;object-position:44% 50%}}"""
 
 
 def draw(lang):
@@ -400,7 +403,7 @@ h1{font-size:clamp(2.2rem,6vw,3.8rem);line-height:1;margin:.8rem 0 .6rem;letter-
 footer{border-top:2px solid var(--ink);margin-top:3rem;padding-top:1rem;font-size:.85rem;color:var(--muted)}
 @media (max-width:46rem){.ticket{grid-template-columns:1fr}.ticket::before,.ticket::after{display:none}.stub{border-left:0;border-top:3px dashed #bbb}.fields{grid-template-columns:1fr 1fr}.below{grid-template-columns:1fr}.main{padding:1.5rem 1.2rem}}
 .pic{margin:0 auto;width:100%;max-width:15rem}.pic img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:10px;filter:contrast(1.05)}.pic figcaption{margin-top:.4rem}
-@media (max-width:46rem){.stub{order:-1;border-top:0;border-bottom:3px dashed #bbb;flex-direction:row;align-items:center;text-align:left;padding:1.2rem}.stub{flex-wrap:wrap;gap:.8rem 1.2rem}.stub .pic{max-width:9.5rem;flex:0 0 9.5rem}.stub .big{flex:1 1 8rem}.stub .toplays{flex-basis:100%}.stub .pic img{aspect-ratio:3/4}}"""
+@media (max-width:46rem){.stub{order:-1;border-top:0;border-bottom:3px dashed #bbb;padding:0 0 1.2rem;gap:.8rem}.stub .pic{max-width:none}.stub .pic img{aspect-ratio:4/3.4;object-position:50% 30%;border-radius:12px 12px 0 0}.stub .pic figcaption{padding:0 1rem}}"""
 
 
 def ticket(lang):
