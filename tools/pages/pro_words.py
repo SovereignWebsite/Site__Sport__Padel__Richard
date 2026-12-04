@@ -1,0 +1,54 @@
+"""Words for design 6, "The Pro": Richard's old site brought up to date (Dinis, 4 Dec 2026, in keeper gen 3's session).
+Facts cleared by Dinis in that session (full name; the old site's badges and tagline; the record from richardbrooks.es).
+Each fact is as Richard's own sites state it: richardbrooks.es /biography and /results, read 4 Dec 2026, and the old site's
+hero (ATP career high 1036 is only there). Languages are left out: richardbrooks.es does not list them."""
+
+EN = dict(
+    kicker="Tennis and padel",
+    tagline="From Wimbledon Junior to the World Padel Tour: a life in racket sports",
+    badges=["Former top 100, World Padel Tour", "Former top 100, ITF Junior", "ATP career high 1036"],
+    profile="Profile", results="Results", gallery="Gallery", see="See results",
+    profile_h="A life in racket sports",
+    bio=["Richard played the ITF junior circuit, reaching 91 in the world junior ranking, and played Wimbledon Junior in 1998 and 1999.",
+         "In tennis he has coached on the WTA tour: Jelena Janković, a former world number 1, and Tamira Paszek, a former world number 26.",
+         "In padel he played the World Padel Tour, reaching 79 in its professional ranking, and the World Padel Championships in Qatar in 2020 and Dubai in 2022."],
+    results_h="Career record",
+    cards=[("91", "ITF world junior ranking"), ("1998, 1999", "Wimbledon Junior"), ("1036", "ATP career high"),
+           ("79", "World Padel Tour ranking"), ("2020, 2022", "World Padel Championships, Qatar and Dubai"),
+           ("2014", "Champion, Valencian Community Master"), ("WTA", "Coach to Jelena Janković and Tamira Paszek")],
+    name="The Pro", idea="Richard's old site, brought up to date: dark and gold, his name as the logo, his record first.",
+    title="Richard Brooks: tennis and padel",
+)
+ES = dict(
+    kicker="Tenis y pádel",
+    tagline="De Wimbledon Junior al World Padel Tour: una vida en deportes de raqueta",
+    badges=["Ex top 100 del World Padel Tour", "Ex top 100 ITF Junior", "Mejor ranking ATP: 1036"],
+    profile="Perfil", results="Resultados", gallery="Galería", see="Ver resultados",
+    profile_h="Una vida en deportes de raqueta",
+    bio=["Richard jugó el circuito júnior de la ITF, donde llegó al puesto 91 del ranking mundial júnior, y disputó Wimbledon Junior en 1998 y 1999.",
+         "En el tenis ha sido entrenador en el circuito WTA: Jelena Janković, ex número 1 del mundo, y Tamira Paszek, ex número 26 del mundo.",
+         "En el pádel jugó el World Padel Tour, donde llegó al puesto 79 del ranking profesional, y los Mundiales de Pádel de Catar 2020 y Dubái 2022."],
+    results_h="Trayectoria",
+    cards=[("91", "Ranking mundial júnior ITF"), ("1998, 1999", "Wimbledon Junior"), ("1036", "Mejor ranking ATP"),
+           ("79", "Ranking del World Padel Tour"), ("2020, 2022", "Mundiales de Pádel, Catar y Dubái"),
+           ("2014", "Campeón del Máster de la Comunidad Valenciana"), ("WTA", "Entrenador de Jelena Janković y Tamira Paszek")],
+    name="El profesional", idea="La web antigua de Richard, puesta al día: negro y oro, su nombre como logotipo y su trayectoria primero.",
+    title="Richard Brooks: tenis y pádel",
+)
+CA = dict(
+    kicker="Tennis i pàdel",
+    tagline="De Wimbledon Junior al World Padel Tour: una vida en esports de raqueta",
+    badges=["Ex top 100 del World Padel Tour", "Ex top 100 ITF Junior", "Millor rànquing ATP: 1036"],
+    profile="Perfil", results="Resultats", gallery="Galeria", see="Veure resultats",
+    profile_h="Una vida en esports de raqueta",
+    bio=["Richard va jugar el circuit júnior de l'ITF, on va arribar al lloc 91 del rànquing mundial júnior, i va disputar Wimbledon Junior el 1998 i el 1999.",
+         "En el tennis ha estat entrenador al circuit WTA: Jelena Janković, ex número 1 del món, i Tamira Paszek, ex número 26 del món.",
+         "En el pàdel va jugar el World Padel Tour, on va arribar al lloc 79 del rànquing professional, i els Mundials de Pàdel de Qatar 2020 i Dubai 2022."],
+    results_h="Trajectòria",
+    cards=[("91", "Rànquing mundial júnior ITF"), ("1998, 1999", "Wimbledon Junior"), ("1036", "Millor rànquing ATP"),
+           ("79", "Rànquing del World Padel Tour"), ("2020, 2022", "Mundials de Pàdel, Qatar i Dubai"),
+           ("2014", "Campió del Màster de la Comunitat Valenciana"), ("WTA", "Entrenador de Jelena Janković i Tamira Paszek")],
+    name="El professional", idea="El web antic de Richard, posat al dia: negre i or, el seu nom com a logotip i la seva trajectòria primer.",
+    title="Richard Brooks: tennis i pàdel",
+)
+P = {"en": EN, "es": ES, "ca": CA, "es-ar": ES, "es-mx": ES}

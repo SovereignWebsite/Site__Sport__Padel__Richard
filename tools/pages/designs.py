@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate site/designs/: five design previews, each built on a different idea, each in five languages.
+"""Generate site/designs/: six design previews, each built on a different idea, each in five languages.
 Run from the repository root: python3 tools/pages/designs.py
 Placeholder words only (tools/pages/i18n.py): no facts about Richard, no photos or likeness, no web fonts."""
 import sys, os, shutil
@@ -10,7 +10,7 @@ import vault
 
 EMBED = '<script src="https://padel.sport.sovereignweb.site/studio/embed.js" defer></script>'
 SKIP = {"en": "Skip to content", "es": "Saltar al contenido", "ca": "Salta al contingut", "es-ar": "Saltar al contenido", "es-mx": "Saltar al contenido"}
-SLUGS = ["board", "passport", "scouting", "draw", "ticket"]
+SLUGS = ["board", "passport", "scouting", "draw", "ticket", "pro"]
 BASE_CSS = """footer a,main a{overflow-wrap:anywhere}
 .preview{font:1rem/1.4 system-ui,sans-serif;padding:.3rem 12rem .3rem .8rem;display:flex;gap:.6rem;align-items:center;position:relative;min-height:3.2rem}
 .preview p{margin:0}.dtag{font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1px dashed currentColor;border-radius:4px;padding:.05rem .45rem}
@@ -43,7 +43,7 @@ body{padding-bottom:5rem}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}"""
 
 
-HOME = "board"  # the design the home page uses until Richard chooses
+HOME = "pro"  # Richard chose the look of his old site (Dinis, 4 Dec 2026, keeper gen 3's session)
 
 
 def path(slug, lang, home=False):
@@ -69,7 +69,7 @@ def preview(t, slug, lang, home=False, sub=""):
     # (Dinis via b.padel.studio, 4 Dec: "If you just show them one design, they think that's it"; dima.b's 5-designs button).
     return (f'<aside class="preview" aria-label="{t["compare"]}"><p class="dtag" title="{t["draft_short"]}"><span aria-hidden="true">{t["draft_tag"]}</span><span class="sr">{t["draft_short"]}</span></p>'
             f'<details class="picker langpick"><summary><span class="sr">{t["lang"]}: {cur_name}</span><span aria-hidden="true">{lang.upper()}</span></summary><div class="panel"><ul class="plangs">{links}</ul></div></details>'
-            f'<details class="picker fab"><summary><span class="fl">{t["choose"]} · </span>5</summary><div class="panel"><p class="ptitle"><b>{t["choose"]}.</b> {t["ix_pick"]} {t["draft_short"]}</p><ul class="pcards">{cards}</ul>'
+            f'<details class="picker fab"><summary><span class="fl">{t["choose"]} · </span>{len(SLUGS)}</summary><div class="panel"><p class="ptitle"><b>{t["choose"]}.</b> {t["ix_pick"]} {t["draft_short"]}</p><ul class="pcards">{cards}</ul>'
             f'<p><a href="/{path("", lang)}">{t["all_five"]}</a></p></div></details></aside>')
 
 
@@ -428,14 +428,100 @@ def ticket(lang):
     return page("ticket", lang, f"{t['names'][4]}: Richard", t["ideas"][4], TK_CSS, body)
 
 
-THEMES = {"board": "chalk", "passport": "print", "scouting": "print", "draw": "broadcast", "ticket": "studio"}
+# ------------------------------------------------------------------ 6. The Pro: Richard's old site, brought up to date (Dinis, 4 Dec)
+from pro_words import P as PW
+for _c in T:  # design 6 joins the five in the picker and the index
+    if len(T[_c]["names"]) == 5:
+        T[_c]["names"].append(PW[_c]["name"]); T[_c]["ideas"].append(PW[_c]["idea"])
+
+PRO_CSS = """:root{--bg:#0c0c0d;--surface:#151517;--line:rgba(212,178,94,.28);--gold:#d4b25e;--cream:#efe5c8;--fg:#ece8df;--muted:#c4bfb3;--family-fg:#c4bfb3;--family-fg-strong:#fff;--family-bg:#151517;--family-top:2.75rem}
+body{background:var(--bg);color:var(--fg);font:18px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--gold)}.preview{background:#000;color:var(--muted)}
+.serif,.pro-nav .mono,.wm,.sec h2,.card b{font-family:"Cormorant Garamond","Cormorant","Trajan Pro",Garamond,"Iowan Old Style",Georgia,serif}
+.pro-nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:1.5rem;padding:.6rem max(1.25rem,calc((100vw - 72rem)/2));background:rgba(12,12,13,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.pro-nav .mono{font-size:1.7rem;color:var(--cream);text-decoration:none;letter-spacing:-.06em;line-height:1}
+.pro-nav ul{display:flex;flex-wrap:wrap;gap:.2rem 1.4rem;list-style:none;margin:0 auto;padding:0}
+.pro-nav ul a{color:var(--fg);text-decoration:none;font-size:1rem;display:inline-block;padding:.45rem 0}.pro-nav ul a:hover,.pro-nav ul a:focus-visible{color:var(--gold)}
+.phero{position:relative;min-height:min(92svh,52rem);display:grid;place-items:center;text-align:center;overflow:hidden;background:#000;padding:4rem 1.25rem 3rem}
+.phero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;filter:grayscale(.35) brightness(.75)}
+.phero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,.35),rgba(0,0,0,.85) 75%),linear-gradient(180deg,rgba(12,12,13,.2),var(--bg))}
+.ph-in{position:relative;z-index:1;max-width:60rem}
+.kick{margin:0;color:var(--gold);text-transform:uppercase;letter-spacing:.32em;font-size:.95rem;font-weight:600}
+.wm{margin:.6rem 0 1rem;color:var(--cream);font-weight:500;line-height:.86;text-transform:uppercase;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.wm .l1,.wm .l2{display:flex;justify-content:center;align-items:center}
+.wm .l1{font-size:clamp(3.4rem,13vw,7.8rem);letter-spacing:.05em}
+.wm .l2{font-size:clamp(4rem,16vw,9.6rem);font-weight:700;letter-spacing:.02em}
+.wm svg{height:1.18em;width:auto;margin:0 .02em;flex:none;transform:translateY(.12em)}
+.tag{margin:0 auto;max-width:40rem;font-size:clamp(1.1rem,2.6vw,1.35rem);color:var(--fg)}
+.badges{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;list-style:none;margin:1.6rem 0 0;padding:0}
+.badges li{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);background:rgba(12,12,13,.55);border-radius:999px;padding:.45rem 1rem;font-size:1rem}
+.badges svg{width:1rem;height:1rem;color:var(--gold);flex:none}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem;margin-top:1.8rem}
+.cta a{display:inline-block;min-height:48px;padding:.75rem 1.5rem;border-radius:999px;font-weight:700;text-decoration:none;border:1px solid var(--gold);color:var(--gold)}
+.cta a.main{background:var(--gold);color:#16130b}.cta a:hover,.cta a:focus-visible{background:var(--cream);border-color:var(--cream);color:#16130b}
+.pcredit{position:absolute;z-index:1;right:1rem;bottom:.6rem;margin:0;font-size:.85rem;color:var(--muted)}.pcredit a{color:var(--muted)}
+main{max-width:72rem;margin:0 auto;padding:0 1.25rem 3rem}
+.sec{padding:4.5rem 0 1rem;scroll-margin-top:4rem}
+.sec>.kick{font-size:.85rem}.sec h2{font-weight:500;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.05;margin:.4rem 0 1.6rem;color:var(--cream)}
+.sec h2::after{content:"";display:block;width:3.5rem;height:2px;background:var(--gold);margin-top:1rem}
+.prof{display:grid;grid-template-columns:minmax(0,20rem) 1fr;gap:3rem;align-items:start}
+.prof figure{margin:0}.prof img{display:block;width:100%;height:auto;border-radius:4px;border:1px solid var(--line);filter:grayscale(.15)}.prof figcaption{margin-top:.5rem;font-size:.9rem;color:var(--muted)}.prof figcaption a{color:var(--muted)}
+.prof p{margin:0 0 1.1rem;font-size:1.15rem;max-width:38rem}
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1rem}
+.card{background:var(--surface);border:1px solid var(--line);border-top:2px solid var(--gold);padding:1.6rem 1.4rem}.card b{display:block;color:var(--gold);font-size:2.6rem;font-weight:600;line-height:1}.card span{display:block;margin-top:.6rem;color:var(--fg)}
+.sec .vid{margin:0}.sec .vid h2{display:none}.sec .vgrid video,.sec .vgrid img,.sec .prow img{border-radius:4px}
+.illus{color:var(--muted);font-size:1rem}
+.reach p{max-width:38rem;color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:4rem;padding-top:1rem;font-size:.85rem;color:var(--muted)}footer a{color:var(--fg)}
+@media (max-width:48rem){.pro-nav{gap:.8rem}.pro-nav ul{gap:0 1rem;margin:0}.prof{grid-template-columns:1fr}.prof figure{max-width:15rem}.phero{min-height:auto;padding-top:5rem}}"""
+
+TROPHY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3V3zm0 4H6v1a2 2 0 0 0 1.2 1.8L7 7zm10 0v2.8A2 2 0 0 0 18 8V7h-1z"/></svg>'
+
+# The "O" of BROOKS: a tennis racket and a padel bat, crossed (after the old site's wordmark, drawn here from scratch).
+RACKETS = """<svg viewBox="0 0 140 118" aria-hidden="true"><defs><pattern id="str" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 0H5M0 0V5" stroke="#0c0c0d" stroke-width="1.2"/></pattern></defs>
+<g fill="currentColor" stroke="currentColor" stroke-linecap="round"><line x1="58" y1="66" x2="96" y2="114" stroke-width="9"/><line x1="84" y1="64" x2="44" y2="114" stroke-width="10"/><ellipse cx="44" cy="38" rx="27" ry="32" transform="rotate(-18 44 38)" stroke="none"/><ellipse cx="96" cy="37" rx="28" ry="31" transform="rotate(16 96 37)" stroke="none"/></g>
+<ellipse cx="44" cy="38" rx="21" ry="26" transform="rotate(-18 44 38)" fill="url(#str)"/><g fill="#0c0c0d" transform="rotate(16 96 37)"><circle cx="86" cy="24" r="2.4"/><circle cx="95" cy="22" r="2.4"/><circle cx="104" cy="24" r="2.4"/><circle cx="82" cy="33" r="2.4"/><circle cx="91" cy="31" r="2.4"/><circle cx="100" cy="31" r="2.4"/><circle cx="109" cy="33" r="2.4"/><circle cx="84" cy="42" r="2.4"/><circle cx="93" cy="40" r="2.4"/><circle cx="102" cy="40" r="2.4"/><circle cx="108" cy="46" r="2.4"/><circle cx="88" cy="50" r="2.4"/><circle cx="97" cy="49" r="2.4"/><circle cx="104" cy="54" r="2.4"/></g></svg>"""
+
+
+def pro(lang, home=False):
+    t, w = T[lang], PW[lang]
+    me = path("pro", lang, home)
+    badges = "".join(f"<li>{TROPHY}{b}</li>" for b in w["badges"])
+    cards = "".join(f'<li class="card"><b>{n}</b><span>{x}</span></li>' for n, x in w["cards"])
+    bio = "".join(f"<p>{p}</p>" for p in w["bio"])
+    alt = "Richard Brooks, World Padel Tour, Madrid"
+    body = f"""<nav class="pro-nav" aria-label="Richard Brooks"><a class="mono" href="/{me}" aria-label="Richard Brooks">RB</a>
+<ul><li><a href="#profile">{w['profile']}</a></li><li><a href="#results">{w['results']}</a></li><li><a href="#gallery">{w['gallery']}</a></li><li><a href="/{me}plays/">{t['plays_t']}</a></li></ul></nav>
+<header class="phero">
+<img src="/assets/photos/richard-hero-madrid.webp" width="1030" height="680" alt="{alt}" fetchpriority="high" decoding="async">
+<div class="ph-in"><p class="kick">{w['kicker']}</p>
+<h1 class="wm"><span class="sr">Richard Brooks</span><span class="l1" aria-hidden="true">Richard</span><span class="l2" aria-hidden="true">Br{RACKETS}ks</span></h1>
+<p class="tag">{w['tagline']}</p>
+<ul class="badges">{badges}</ul>
+<p class="cta"><a class="main" href="#results">{w['see']}</a><a href="/{me}plays/">{t['plays_t']}</a><a href="#gallery">{w['gallery']}</a></p></div>
+<p class="pcredit"><a href="{IG}">{t['photo_credit']}</a></p>
+</header>
+<main id="main">
+<section class="sec" id="profile" aria-labelledby="profile-h"><p class="kick">{w['profile']}</p><h2 id="profile-h">{w['profile_h']}</h2>
+<div class="prof">{photo(t, 'face', 'portrait', eager=False)}<div>{bio}</div></div></section>
+<section class="sec" id="results" aria-labelledby="results-h"><p class="kick">{w['results']}</p><h2 id="results-h">{w['results_h']}</h2><ul class="cards">{cards}</ul></section>
+<div class="sec" id="gallery"><p class="kick">{w['gallery']}</p><h2>{t['video_t']}</h2>{video_block(t)}</div>
+<section class="sec" id="plays" aria-labelledby="plays-h"><p class="kick">{t['plays_t']}</p><h2 id="plays-h">{t['pz_kicker']}</h2><p class="illus">{t['illus']}</p>{play('broadcast', more=(t, 'pro', lang, home))}</section>
+<section class="sec reach" id="contact" aria-labelledby="contact-h"><h2 id="contact-h">{t['reach']}</h2><p>{t['contact_d']}</p></section>
+{footer()}
+</main>"""
+    title = w["title"] if home else f"{w['name']}: Richard Brooks"
+    return page("pro", lang, title, w["idea"], PRO_CSS, body, home=home)
+
+
+THEMES = {"pro": "broadcast", "board": "chalk", "passport": "print", "scouting": "print", "draw": "broadcast", "ticket": "studio"}
 
 
 def plays_page(slug, lang, home=False):
     """The three plays, dressed in the chosen design, so a visitor who picked a design keeps it (Dinis, 4 Dec)."""
     import home as H
     t, s = T[lang], H.S[lang]
-    css = {"board": BOARD_CSS, "passport": PASS_CSS, "scouting": SC_CSS, "draw": DR_CSS, "ticket": TK_CSS}[slug]
+    css = {"pro": PRO_CSS, "board": BOARD_CSS, "passport": PASS_CSS, "scouting": SC_CSS, "draw": DR_CSS, "ticket": TK_CSS}[slug]
     items = "".join(f'<section class="pp-play"><h2>{i}. {a}</h2><p>{b}</p>{play(THEMES[slug], pid)}</section>'
                     for i, ((a, b), pid) in enumerate(zip(s["pl"], H.PIDS), 1))
     tr = f'<p class="tr">{s["tr"]}</p>' if s["tr"] else ""
@@ -503,7 +589,7 @@ def index(lang):
 def data():
     import json
     t = T["en"]
-    return json.dumps({"about": "Five design previews for Richard's site, each a different idea, in five languages. Placeholder words only.",
+    return json.dumps({"about": "Six design previews for Richard's site, each a different idea, in five languages. Design 6, The Pro, is the home page.",
         "languages": [{"code": h, "path": p} for _, h, p, _ in LANGS],
         "designs": [{"id": s, "name": t["names"][i], "idea": t["ideas"][i], "url": U + path(s, "en"),
                      "languages": {h: U + path(s, c) for c, h, _, _ in LANGS},
@@ -517,8 +603,8 @@ if __name__ == "__main__":
         shutil.rmtree(f"site/designs/{old}", ignore_errors=True)
     for c, _, _, _ in LANGS:
         write(f"site/{path('', c)}index.html", index(c))
-        write(f"site/{path('', c, True)}index.html", board(c, home=True))
-        write(f"site/{path('', c, True)}plays/index.html", plays_page("board", c, home=True))
-        for slug, fn in zip(SLUGS, [board, passport, scouting, draw, ticket]):
+        write(f"site/{path('', c, True)}index.html", pro(c, home=True))
+        write(f"site/{path('', c, True)}plays/index.html", plays_page("pro", c, home=True))
+        for slug, fn in zip(SLUGS, [board, passport, scouting, draw, ticket, pro]):
             write(f"site/{path(slug, c)}index.html", fn(c))
             write(f"site/{path(slug, c)}plays/index.html", plays_page(slug, c))
