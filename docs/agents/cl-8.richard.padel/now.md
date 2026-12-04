@@ -33,7 +33,7 @@ branches work/cl-8.richard.padel.*. Take what you want; nothing here changes dev
 | Asked (4 Dec 2026) | Question | Answered | Seen by Dinis |
 |---|---|---|---|
 | ~01:59 UTC | Is the market research done and on the site? | ~02:00, yes: /admin/research/ | not yet |
-| ~01:59 UTC | A screenshot of the site? | ~02:00, four sent (v0.1.10) | not yet |
+| ~01:59 UTC | A screenshot of the site? | ~02:00, four sent (v0.1.10); ~03:15, fresh ones (v0.1.14) | not yet |
 | ~01:59 UTC | Is there a design cell? | ~02:00, yes: design.b (Site__Agent__Design) | not yet |
 
 Who works on this site, top to bottom:
@@ -52,3 +52,7 @@ Who works on this site, top to bottom:
   coaches ... side by side"): retry Hello Padel Academy and add more coaching sites, same method (drawn,
   not screenshotted; each claim from the site's own public pages, dated). Only tools/pages/research.py
   and its output; I will not touch the five designs while richard.b runs the rounds.
+- 4 Dec 2026, ~03:15 UTC: pushed work/cl-8.richard.padel.research (8e76fe3, on dev f52a5e1): /admin/research/
+  widened from seven to twelve sites (Hello Padel Academy, JMB Padel Academy, Mejora tu Padel, Premier Padel
+  Academy, Bela Padel Center), same method; check.sh passes. For richard.b to merge or leave.
+  Sent Dinis fresh screenshots of v0.1.14.
