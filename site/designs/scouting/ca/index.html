@@ -85,7 +85,7 @@ fieldset{border:0;padding:0;margin:0 0 1.2rem}legend{font-weight:700;margin-bott
 .rec{border:2px dashed var(--ink);padding:1rem 1.2rem;background:#fffbe6}
 .rec p{margin:0}.rec .r{display:none}
 .scout:has(#lv1:checked) .r1,.scout:has(#lv2:checked) .r2,.scout:has(#lv3:checked) .r3,.scout:has(#lv4:checked) .r4{display:block}
-.scout:has(input[name=lv]:checked) .pick{display:none}
+.scout:has(input[name=lv]:checked) .pick{display:none}.scout:has(#who2:checked) .rother{display:block}
 .rec .r b{background:var(--hi)}
 .redact{background:var(--ink);color:var(--paper);padding:0 .4rem;font-size:1rem;letter-spacing:.05em}
 .lines{list-style:none;padding:0;margin:0}.lines li{display:grid;grid-template-columns:12rem 1fr;gap:1rem;padding:.45rem 0;border-bottom:1px dotted #8b8579}
@@ -122,7 +122,8 @@ footer{border-top:2px solid var(--ink);margin-top:2.5rem;padding-top:1rem;font:1
 <h2>1. El teu nivell / Què vols millorar</h2>
 <fieldset><legend>El teu nivell</legend><div class="opts"><label><input type="radio" name="lv" id="lv1"> Començant</label><label><input type="radio" name="lv" id="lv2"> Jugador de club</label><label><input type="radio" name="lv" id="lv3"> Competint</label><label><input type="radio" name="lv" id="lv4"> Professional</label></div></fieldset>
 <fieldset><legend>Què vols millorar</legend><div class="opts"><label><input type="radio" name="goal"> Tècnica</label><label><input type="radio" name="goal"> Tàctica</label><label><input type="radio" name="goal"> Competir sota pressió</label></div></fieldset>
-<div class="rec" aria-live="polite"><p><b>Per on començar</b></p><p class="pick">Tria el teu nivell per veure un suggeriment.</p><p class="r r1"><b>Començant:</b> Classes particulars: el bàsic, ben fet.</p><p class="r r2"><b>Jugador de club:</b> Sessions en grup reduït i les jugades de sota.</p><p class="r r3"><b>Competint:</b> Anàlisi de partits i preparació per competir.</p><p class="r r4"><b>Professional:</b> Alt rendiment: detalls un cop acordats.</p></div>
+<fieldset><legend>Per a qui és?</legend><div class="opts"><label><input type="radio" name="who"> Per a mi</label><label><input type="radio" name="who" id="who2"> Per a una altra persona, per exemple un adolescent</label></div></fieldset>
+<div class="rec" aria-live="polite"><p><b>Per on començar</b></p><p class="pick">Tria el teu nivell per veure un suggeriment.</p><p class="r r1"><b>Començant:</b> Classes particulars: el bàsic, ben fet.</p><p class="r r2"><b>Jugador de club:</b> Sessions en grup reduït i les jugades de sota.</p><p class="r r3"><b>Competint:</b> Anàlisi de partits i preparació per competir.</p><p class="r r4"><b>Professional:</b> Alt rendiment: detalls un cop acordats.</p><p class="r rother">Per a una altra persona: explica a Richard per a qui són les classes quan contactis. El que s'ofereix als jugadors joves està per acordar.</p></div>
 <p class="note">Res del que triïs s'envia enlloc: la pàgina no té formularis que s'enviïn, ni galetes, ni seguiment.</p>
 <p class="note">Una manera pública de contactar amb Richard, quan Richard en triï una. Cap dada privada en aquest web.</p>
 <h2>2. Prova A: una jugada</h2>

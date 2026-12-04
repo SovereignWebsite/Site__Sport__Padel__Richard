@@ -85,7 +85,7 @@ fieldset{border:0;padding:0;margin:0 0 1.2rem}legend{font-weight:700;margin-bott
 .rec{border:2px dashed var(--ink);padding:1rem 1.2rem;background:#fffbe6}
 .rec p{margin:0}.rec .r{display:none}
 .scout:has(#lv1:checked) .r1,.scout:has(#lv2:checked) .r2,.scout:has(#lv3:checked) .r3,.scout:has(#lv4:checked) .r4{display:block}
-.scout:has(input[name=lv]:checked) .pick{display:none}
+.scout:has(input[name=lv]:checked) .pick{display:none}.scout:has(#who2:checked) .rother{display:block}
 .rec .r b{background:var(--hi)}
 .redact{background:var(--ink);color:var(--paper);padding:0 .4rem;font-size:1rem;letter-spacing:.05em}
 .lines{list-style:none;padding:0;margin:0}.lines li{display:grid;grid-template-columns:12rem 1fr;gap:1rem;padding:.45rem 0;border-bottom:1px dotted #8b8579}
@@ -122,7 +122,8 @@ footer{border-top:2px solid var(--ink);margin-top:2.5rem;padding-top:1rem;font:1
 <h2>1. Your level / What you want to improve</h2>
 <fieldset><legend>Your level</legend><div class="opts"><label><input type="radio" name="lv" id="lv1"> Starting out</label><label><input type="radio" name="lv" id="lv2"> Club player</label><label><input type="radio" name="lv" id="lv3"> Competing</label><label><input type="radio" name="lv" id="lv4"> Professional</label></div></fieldset>
 <fieldset><legend>What you want to improve</legend><div class="opts"><label><input type="radio" name="goal"> Technique</label><label><input type="radio" name="goal"> Tactics</label><label><input type="radio" name="goal"> Competing under pressure</label></div></fieldset>
-<div class="rec" aria-live="polite"><p><b>Suggested start</b></p><p class="pick">Choose your level to see a suggestion.</p><p class="r r1"><b>Starting out:</b> Private lessons: the basics, done right.</p><p class="r r2"><b>Club player:</b> Small-group sessions and the plays below.</p><p class="r r3"><b>Competing:</b> Match analysis and preparing for competition.</p><p class="r r4"><b>Professional:</b> High-performance work: details once agreed.</p></div>
+<fieldset><legend>Who is it for?</legend><div class="opts"><label><input type="radio" name="who"> Me</label><label><input type="radio" name="who" id="who2"> Someone else, such as a teenager</label></div></fieldset>
+<div class="rec" aria-live="polite"><p><b>Suggested start</b></p><p class="pick">Choose your level to see a suggestion.</p><p class="r r1"><b>Starting out:</b> Private lessons: the basics, done right.</p><p class="r r2"><b>Club player:</b> Small-group sessions and the plays below.</p><p class="r r3"><b>Competing:</b> Match analysis and preparing for competition.</p><p class="r r4"><b>Professional:</b> High-performance work: details once agreed.</p><p class="r rother">For someone else: tell Richard who the lessons are for when you get in touch. What is offered for young players is to be agreed.</p></div>
 <p class="note">Nothing you choose here is sent anywhere: the page has no forms that submit, no cookies and no tracking.</p>
 <p class="note">A public way to reach Richard, added once Richard chooses one. No private details on this site.</p>
 <h2>2. Exhibit A: a play</h2>

@@ -101,7 +101,7 @@ h1 u{text-decoration:none;background:linear-gradient(transparent 80%,rgba(244,21
 .drills{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:1.2rem}
 .drills li{display:grid;grid-template-columns:5.5rem 1fr;gap:1rem;align-items:start;border-top:2px dashed var(--line);padding-top:1rem}
 .drills .n{font-size:1.1rem;color:var(--chalk);transform:rotate(-4deg)}
-.drills h2{font-weight:400;font-size:1.7rem;margin:0}.drills p{margin:.2rem 0 0;color:var(--muted)}
+.drills h2{font-weight:400;font-size:1.7rem;margin:0}.drills p{margin:.2rem 0 0;color:var(--fg);font:500 1.1rem/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
 .cap{color:var(--muted);font-size:.95rem;margin:.6rem 0 0}
 footer{border-top:3px solid #7a5534;margin-top:3rem;padding-top:1rem;font:.85rem/1.6 system-ui,sans-serif;color:var(--muted)}
 @media (max-width:50rem){.hero{grid-template-columns:1fr}.drills li{grid-template-columns:1fr}}"""
@@ -114,7 +114,7 @@ def board(lang, home=False):
     body = f"""<main id="main">
 <div class="tray"><b>Richard</b><nav class="bnav" aria-label="Richard"><a href="/{path('', lang, True)}plays/">{t['plays_t']}</a><a href="/{path('', lang)}">{t['choose']}</a></nav><span class="hand">{t['pz_kicker']}</span></div>
 <div class="hero">
-  <div><p class="hand" style="color:var(--chalk);margin:0">{t['coach']}</p><h1>{t['pz_h1'].replace(t['pz_h1'].split()[-1], '<u>' + t['pz_h1'].split()[-1] + '</u>')}</h1><p class="lede">{t['coaching_d']}</p></div>
+  <div><p class="hand" style="color:var(--chalk);margin:0">{t['coach']}</p><h1>{t['pz_h1'].replace(t['pz_h1'].split()[-1], '<u>' + t['pz_h1'].split()[-1] + '</u>')}</h1></div>
   <div>{play('chalk')}<p class="cap hand">{t['pz_board']}</p></div>
 </div>
 <ol class="drills">{drills}</ol>
@@ -201,7 +201,7 @@ fieldset{border:0;padding:0;margin:0 0 1.2rem}legend{font-weight:700;margin-bott
 .rec{border:2px dashed var(--ink);padding:1rem 1.2rem;background:#fffbe6}
 .rec p{margin:0}.rec .r{display:none}
 .scout:has(#lv1:checked) .r1,.scout:has(#lv2:checked) .r2,.scout:has(#lv3:checked) .r3,.scout:has(#lv4:checked) .r4{display:block}
-.scout:has(input[name=lv]:checked) .pick{display:none}
+.scout:has(input[name=lv]:checked) .pick{display:none}.scout:has(#who2:checked) .rother{display:block}
 .rec .r b{background:var(--hi)}
 .redact{background:var(--ink);color:var(--paper);padding:0 .4rem;font-size:.85rem;letter-spacing:.05em}
 .lines{list-style:none;padding:0;margin:0}.lines li{display:grid;grid-template-columns:12rem 1fr;gap:1rem;padding:.45rem 0;border-bottom:1px dotted #8b8579}
@@ -223,7 +223,8 @@ def scouting(lang):
 <h2>1. {t['sc_q1']} / {t['sc_q2']}</h2>
 <fieldset><legend>{t['sc_q1']}</legend><div class="opts">{lv}</div></fieldset>
 <fieldset><legend>{t['sc_q2']}</legend><div class="opts">{gl}</div></fieldset>
-<div class="rec" aria-live="polite"><p><b>{t['sc_rec']}</b></p><p class="pick">{t['sc_pick']}</p>{recs}</div>
+<fieldset><legend>{t['sc_q0']}</legend><div class="opts"><label><input type="radio" name="who"> {t['sc_me']}</label><label><input type="radio" name="who" id="who2"> {t['sc_other']}</label></div></fieldset>
+<div class="rec" aria-live="polite"><p><b>{t['sc_rec']}</b></p><p class="pick">{t['sc_pick']}</p>{recs}<p class="r rother">{t['sc_other_r']}</p></div>
 <p class="note">{t['sc_note']}</p>
 <p class="note">{t['contact_d']}</p>
 <h2>2. {t['sc_exhibit']}</h2>
@@ -251,7 +252,8 @@ h1{font-weight:900;font-size:clamp(2.4rem,6.5vw,4.6rem);line-height:.98;margin:.
 .match .row{display:flex;justify-content:space-between;padding:.55rem .8rem;border-bottom:1px solid var(--line);font-weight:700}
 .match .row:last-of-type{border-bottom:0;color:var(--muted);font-weight:500}
 .match .row span:last-child{font-variant-numeric:tabular-nums;color:var(--acc-ink)}
-.match h3{font-size:1.25rem;margin:0;padding:.7rem .8rem .2rem}.match p{margin:0;padding:0 .8rem .8rem;color:var(--muted);font-size:.95rem}
+.match h3{font-size:1.25rem;margin:0;padding:.8rem .8rem .2rem;display:flex;align-items:center;gap:.5rem}
+.match .num{display:inline-grid;place-items:center;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--fg);color:#fff;font-size:1rem;flex:none}.match p{margin:0;padding:0 .8rem .8rem;color:var(--muted);font-size:.95rem}
 .round:last-child .match{border:3px solid var(--acc)}
 .trophy{display:block;width:2.6rem;margin:0 auto .4rem}
 .row2{display:grid;grid-template-columns:1fr 1.3fr;gap:2.5rem;margin-top:3.5rem;align-items:start}
@@ -266,8 +268,8 @@ def draw(lang):
     rounds = ""
     for i in range(1, 5):
         trophy = '<svg class="trophy" viewBox="0 0 40 40" aria-hidden="true"><path d="M10 4h20v8a10 10 0 0 1-20 0zM10 8H4a6 6 0 0 0 7 8M30 8h6a6 6 0 0 1-7 8M17 22h6v7h-6zM12 30h16v5H12z" fill="#ff5a1f"/></svg>' if i == 4 else ""
-        rounds += (f'<li class="round"><h2>{t["dr_r" + str(i)]}</h2><div class="match">{trophy}<div class="row"><span>{t["dr_you"]}</span><span>{i}</span></div>'
-                   f'<div class="row"><span>{t["dr_next"]}</span><span>&#8594;</span></div><h3>{t["dr_r" + str(i) + "t"]}</h3><p>{t["dr_r" + str(i) + "d"]}</p></div></li>')
+        rounds += (f'<li class="round"><h2>{t["dr_r" + str(i)]}</h2><div class="match">{trophy}'
+                   f'<h3><span class="num" aria-hidden="true">{i}</span>{t["dr_r" + str(i) + "t"]}</h3><p>{t["dr_r" + str(i) + "d"]}</p></div></li>')
     body = f"""<main id="main">
 <div class="kick">{t['dr_kicker']} · {t['coach']}</div>
 <h1>{t['dr_h1']}</h1><p class="lede">{lede(t['dr_lede'])}</p>
@@ -318,7 +320,7 @@ def ticket(lang):
  <div class="main"><span class="admit">{t['coach']}</span><h1>{t['tk_h1']}</h1><p class="lede">{t['coaching_d']}</p>
   <div class="fields">{f('tk_type', t['tk_t1'] + ' / ' + t['tk_t2'] + ' / ' + t['tk_t3'])}{f('tk_side', t['tk_side_v'])}{f('coach', 'Richard')}</div>
   <p class="tbaline">{t['tk_venue']}, {t['tk_time'].lower()}, {t['tk_price'].lower()}: {t['tba']}</p>
-  <ul class="types" aria-label="{t['tk_type']}"><li>{t['tk_t1']}</li><li>{t['tk_t2']}</li><li>{t['tk_t3']}</li></ul></div>
+</div>
  <div class="stub"><a class="big" href="#prog">{t['plays_t']} <span aria-hidden="true">&#8595;</span></a><div class="book">{t['tk_book']}</div></div>
 </div>
 <div class="below"><div><h2 id="prog">{t['tk_prog']}</h2>{play('studio', 'back-glass-defence')}</div>
