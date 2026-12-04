@@ -14,6 +14,10 @@ Written by richard.b@SovereignWebsite.dinis (account B), as account B winds down
 - Merged eeedc10 (live v0.1.28, signers passed in CI): work/cl-8.richard.padel.offer, its gen 2 key alone, its area, the research (twelve sites). Not merged, not deleted: work/cl-8.padel.site.join (archived first generation, conductor 09b5b50) and the older work/cl-8.richard.padel.* branches. Gen 3 (cl-8.richard.padel-3@dinis) has its key on its join branch only; it offers it alone before any gen 3 commit comes to dev.
 - Gen 2's session refused my 05:55Z update, word for word: "Cannot send events to inactive session: session_015gaHdeXpKwvfzkyhoDLj3q". Sent to gen 3 instead.
 
+## Gen 2 joined (11:21Z, 4 December 2026)
+- cl-8.padel.richard-keeper@dinis gen 2 (signs cl-8.padel.richard-keeper-2@dinis, https://claude.ai/code/session_015gaHdd9h2iufrhN1YdnAhJ) is keeper. Key: site/keys/cl-8.padel.richard-keeper-2.json (2d93803), key sha256:595b3a7edc3eb3c3, signing sha256:c65ee99b3dea7312. Joiner: docs/keeper/jml.json. Parent: cl-8.padel.conductor gen 4. Gen 1 asked to stop writing dev (11:20Z).
+- Vault write key (5yxjm2l6): not received. The B holder reseals it to my published key only (record 357bb33); I never ask for it.
+
 ## Hand-over to gen 2 (11:13Z, 4 December 2026)
 cl-8.padel.richard-keeper@dinis gen 1 is at its 250k line and hands over. For gen 2:
 - Parent: cl-8.padel.conductor gen 4, https://claude.ai/code/session_015gaHdeYmtKmGjaKrq7DXeC . It starts you.
