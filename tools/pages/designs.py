@@ -69,6 +69,21 @@ def lede(x):
     return x[0].upper() + x[1:]
 
 
+IG = "https://www.instagram.com/richardbrooks_/"
+
+
+def photo(t, cls, kind="profile", eager=True):
+    """Richard's photo (consent: Dinis posted it in richard.b's session, 4 Dec 2026; see docs/keeper/media.md), with its credit."""
+    alt = "Richard, " + t["coach"][0].lower() + t["coach"][1:]
+    load = "eager" if eager else "lazy"
+    if kind == "portrait":
+        img = f'<img src="/assets/photos/richard-portrait-450x600.webp" width="450" height="600" alt="{alt}" loading="{load}" decoding="async">'
+    else:
+        img = (f'<img src="/assets/photos/richard-profile-800.webp" srcset="/assets/photos/richard-profile-400.webp 400w, /assets/photos/richard-profile-800.webp 800w" '
+               f'sizes="(max-width: 40rem) 60vw, 22rem" width="800" height="800" alt="{alt}" loading="{load}" decoding="async">')
+    return f'<figure class="{cls}">{img}<figcaption><a href="{IG}">{t["photo_credit"]}</a></figcaption></figure>'
+
+
 def play(theme, pid="serve-and-move-in"):
     return f'<div data-padel-play="{pid}" data-theme="{theme}" data-view="top"></div>'
 
@@ -104,7 +119,9 @@ h1 u{text-decoration:none;background:linear-gradient(transparent 80%,rgba(244,21
 .drills h2{font-weight:400;font-size:1.7rem;margin:0}.drills p{margin:.2rem 0 0;color:var(--fg);font:500 1.1rem/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
 .cap{color:var(--muted);font-size:.95rem;margin:.6rem 0 0}
 footer{border-top:3px solid #7a5534;margin-top:3rem;padding-top:1rem;font:.85rem/1.6 system-ui,sans-serif;color:var(--muted)}
-@media (max-width:50rem){.hero{grid-template-columns:1fr}.drills li{grid-template-columns:1fr}}"""
+@media (max-width:50rem){.hero{grid-template-columns:1fr}.drills li{grid-template-columns:1fr}}
+.pic{margin:0 0 1rem}.pic img{display:block;width:min(15rem,60vw);height:auto;aspect-ratio:1;border-radius:50%;border:4px dashed var(--chalk);padding:6px;object-fit:cover}
+.pic figcaption,.photo figcaption{margin-top:.4rem}.pic figcaption a{color:var(--muted)}"""
 
 
 def board(lang, home=False):
@@ -114,7 +131,7 @@ def board(lang, home=False):
     body = f"""<main id="main">
 <div class="tray"><b>Richard</b><nav class="bnav" aria-label="Richard"><a href="/{path('', lang, True)}plays/">{t['plays_t']}</a><a href="/{path('', lang)}">{t['choose']}</a></nav><span class="hand">{t['pz_kicker']}</span></div>
 <div class="hero">
-  <div><p class="hand" style="color:var(--chalk);margin:0">{t['coach']}</p><h1>{t['pz_h1'].replace(t['pz_h1'].split()[-1], '<u>' + t['pz_h1'].split()[-1] + '</u>')}</h1></div>
+  <div>{photo(t, 'pic')}<p class="hand" style="color:var(--chalk);margin:0">{t['coach']}</p><h1>{t['pz_h1'].replace(t['pz_h1'].split()[-1], '<u>' + t['pz_h1'].split()[-1] + '</u>')}</h1></div>
   <div>{play('chalk')}<p class="cap hand">{t['pz_board']}</p></div>
 </div>
 <ol class="drills">{drills}</ol>
@@ -153,7 +170,8 @@ dl{margin:0;display:grid;gap:.45rem}dt{font:11px/1.2 system-ui,sans-serif;letter
 .blank{color:#8a7f6c;border-style:dashed;border-width:2px}
 .pg p{color:var(--muted)}.pg .tbaline{color:var(--ink);margin-top:1rem;grid-column:1/-1}
 footer{color:#ecd9dc;font:.85rem/1.6 system-ui,sans-serif;padding-top:1rem}footer a{color:#fff}
-@media (max-width:52rem){.spread{grid-template-columns:1fr;background-image:repeating-radial-gradient(circle at 50% 50%,rgba(29,63,110,.05) 0 2px,transparent 2px 9px)}.pg+.pg{border-top:1px dashed #b9ab8e}.idgrid{grid-template-columns:6.5rem 1fr}.pg{padding:1.2rem 1rem 2.4rem}}"""
+@media (max-width:52rem){.spread{grid-template-columns:1fr;background-image:repeating-radial-gradient(circle at 50% 50%,rgba(29,63,110,.05) 0 2px,transparent 2px 9px)}.pg+.pg{border-top:1px dashed #b9ab8e}.idgrid{grid-template-columns:6.5rem 1fr}.pg{padding:1.2rem 1rem 2.4rem}}
+.photo{margin:0}.photo img{display:block;width:100%;height:auto;border:1px solid #8a7f6c;filter:saturate(.9) contrast(1.02)}.photo figcaption{font:1rem/1.3 system-ui,sans-serif;margin-top:.3rem}.photo figcaption a{color:var(--muted)}"""
 
 
 def passport(lang):
@@ -163,7 +181,7 @@ def passport(lang):
 <div class="cover">{court_svg("emb", t["pp_cover"])}<h1>{t['pp_cover']}</h1><div>Richard</div></div>
 <div class="spread">
  <section class="pg"><h2>{t['pp_id']}</h2>
-  <div class="idgrid"><div class="photo">{t['pp_photo']}</div>
+  <div class="idgrid">{photo(t, 'photo', 'portrait')}
   <dl><dt>{t['pp_given']}</dt><dd>Richard</dd><dt>{t['pp_prof']}</dt><dd>{t['coach']}</dd></dl>
   <p class="tbaline">{t['pp_surname']}, {t['pp_langs'].lower()}, {t['pp_base'].lower()}: {t['tba']}</p>
   <p class="mrz" aria-hidden="true">P&lt;&lt;RICHARD&lt;&lt;PADEL&lt;COACH&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</p></div>
@@ -208,7 +226,9 @@ fieldset{border:0;padding:0;margin:0 0 1.2rem}legend{font-weight:700;margin-bott
 .lines span{color:var(--muted)}.lines .redact{color:var(--paper)}
 .note{font-size:.85rem;color:var(--muted);margin-top:1rem}
 footer{border-top:2px solid var(--ink);margin-top:2.5rem;padding-top:1rem;font:.85rem/1.6 system-ui,sans-serif;color:var(--muted)}
-@media (max-width:40rem){.lines li{grid-template-columns:1fr;gap:0}.stamp{position:static;display:inline-block;margin-bottom:1rem}}"""
+@media (max-width:40rem){.lines li{grid-template-columns:1fr;gap:0}.stamp{position:static;display:inline-block;margin-bottom:1rem}}
+.head{display:flex;gap:1.2rem;align-items:flex-start;flex-wrap:wrap;margin-bottom:1rem}.head .meta{margin:0;border:0;padding:0}
+.pic{margin:0;background:#fff;padding:.5rem .5rem .3rem;box-shadow:0 2px 8px rgba(0,0,0,.2);transform:rotate(-2deg);width:9.5rem}.pic img{display:block;width:100%;height:auto}.pic figcaption{font:1rem/1.3 system-ui,sans-serif;margin-top:.3rem}.pic figcaption a{color:var(--muted)}"""
 
 
 def scouting(lang):
@@ -218,7 +238,7 @@ def scouting(lang):
     recs = "".join(f'<p class="r r{i}"><b>{t["sc_l" + str(i)]}:</b> {t["sc_r" + str(i)]}</p>' for i in range(1, 5))
     body = f"""<main id="main" class="scout">
 <div class="stamp" aria-hidden="true">{t['sc_stamp']}</div>
-<div class="meta"><b>{t['sc_stamp']}</b><span>No. 001</span><b>{t['coach']}</b><span>Richard</span></div>
+<div class="head">{photo(t, 'pic', 'portrait')}<div class="meta"><b>{t['sc_stamp']}</b><span>No. 001</span><b>{t['coach']}</b><span>Richard</span></div></div>
 <h1>{t['sc_h1']}</h1><p class="lede">{lede(t['sc_lede'])}</p>
 <h2>1. {t['sc_q1']} / {t['sc_q2']}</h2>
 <fieldset><legend>{t['sc_q1']}</legend><div class="opts">{lv}</div></fieldset>
@@ -243,7 +263,7 @@ main{max-width:76rem;margin:0 auto;padding:2.5rem 1.25rem 3rem}
 h1{font-weight:900;font-size:clamp(2.4rem,6.5vw,4.6rem);line-height:.98;margin:.4rem 0 .8rem;letter-spacing:-.02em;max-width:16ch}
 .lede{color:var(--muted);max-width:40rem}
 .seed{display:inline-block;background:var(--fg);color:#fff;padding:.35rem .8rem;font-weight:700;font-size:.9rem;margin:.6rem 0 2rem}
-.bracket{display:grid;grid-template-columns:repeat(4,1fr);gap:0;list-style:none;padding:0;margin:0}
+.bracket{clear:both;display:grid;grid-template-columns:repeat(4,1fr);gap:0;list-style:none;padding:0;margin:0}
 .round{position:relative;padding:0 1.4rem}
 .round::after{content:"";position:absolute;right:0;top:50%;width:1.4rem;border-top:3px solid var(--acc)}
 .round:last-child::after{display:none}
@@ -260,7 +280,9 @@ h1{font-weight:900;font-size:clamp(2.4rem,6.5vw,4.6rem);line-height:.98;margin:.
 .row2 h2{font-size:1.8rem;margin:0 0 .5rem;font-weight:900}
 .row2 p{color:var(--muted)}
 footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;font-size:.85rem;color:var(--muted)}
-@media (max-width:56rem){.bracket{grid-template-columns:1fr;gap:1.4rem}.round{padding:0 0 0 1.4rem;border-left:3px solid var(--acc)}.round::after{display:none}.row2{grid-template-columns:1fr}}"""
+@media (max-width:56rem){.bracket{grid-template-columns:1fr;gap:1.4rem}.round{padding:0 0 0 1.4rem;border-left:3px solid var(--acc)}.round::after{display:none}.row2{grid-template-columns:1fr}}
+.pic{float:right;margin:0 0 1rem 1.5rem;text-align:center}.pic img{display:block;width:min(17rem,42vw);height:auto;aspect-ratio:1;border-radius:50%;border:6px solid var(--acc);box-shadow:0 10px 30px rgba(17,32,59,.25)}.pic figcaption{margin-top:.5rem}
+@media (max-width:40rem){.pic{float:none;margin:0 auto 1rem;width:max-content}.pic img{width:60vw}}"""
 
 
 def draw(lang):
@@ -271,7 +293,7 @@ def draw(lang):
         rounds += (f'<li class="round"><h2>{t["dr_r" + str(i)]}</h2><div class="match">{trophy}'
                    f'<h3><span class="num" aria-hidden="true">{i}</span>{t["dr_r" + str(i) + "t"]}</h3><p>{t["dr_r" + str(i) + "d"]}</p></div></li>')
     body = f"""<main id="main">
-<div class="kick">{t['dr_kicker']} · {t['coach']}</div>
+{photo(t, 'pic')}<div class="kick">{t['dr_kicker']} · {t['coach']}</div>
 <h1>{t['dr_h1']}</h1><p class="lede">{lede(t['dr_lede'])}</p>
 <div class="seed">{t['dr_seed']}</div>
 <ol class="bracket">{rounds}</ol>
@@ -309,7 +331,8 @@ h1{font-size:clamp(2.2rem,6vw,3.8rem);line-height:1;margin:.8rem 0 .6rem;letter-
 .below h2{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;margin:0 0 .6rem}
 .below p{color:var(--muted)}
 footer{border-top:2px solid var(--ink);margin-top:3rem;padding-top:1rem;font-size:.85rem;color:var(--muted)}
-@media (max-width:46rem){.ticket{grid-template-columns:1fr}.ticket::before,.ticket::after{display:none}.stub{border-left:0;border-top:3px dashed #bbb}.fields{grid-template-columns:1fr 1fr}.below{grid-template-columns:1fr}.main{padding:1.5rem 1.2rem}}"""
+@media (max-width:46rem){.ticket{grid-template-columns:1fr}.ticket::before,.ticket::after{display:none}.stub{border-left:0;border-top:3px dashed #bbb}.fields{grid-template-columns:1fr 1fr}.below{grid-template-columns:1fr}.main{padding:1.5rem 1.2rem}}
+.pic{margin:0 auto}.pic img{display:block;width:9rem;height:9rem;border-radius:50%;object-fit:cover;border:3px solid var(--ink);margin:0 auto}.pic figcaption{margin-top:.4rem}"""
 
 
 def ticket(lang):
@@ -321,7 +344,7 @@ def ticket(lang):
   <div class="fields">{f('tk_type', t['tk_t1'] + ' / ' + t['tk_t2'] + ' / ' + t['tk_t3'])}{f('tk_side', t['tk_side_v'])}{f('coach', 'Richard')}</div>
   <p class="tbaline">{t['tk_venue']}, {t['tk_time'].lower()}, {t['tk_price'].lower()}: {t['tba']}</p>
 </div>
- <div class="stub"><a class="big" href="#prog">{t['plays_t']} <span aria-hidden="true">&#8595;</span></a><div class="book">{t['tk_book']}</div></div>
+ <div class="stub">{photo(t, 'pic')}<a class="big" href="#prog">{t['plays_t']} <span aria-hidden="true">&#8595;</span></a><div class="book">{t['tk_book']}</div></div>
 </div>
 <div class="below"><div><h2 id="prog">{t['tk_prog']}</h2>{play('studio', 'back-glass-defence')}</div>
 <div><h2>{t['tk_terms']}</h2><p>{t['tk_terms_d']}</p><h2>{t['contact_t']}</h2><p>{t['contact_d']}</p></div></div>

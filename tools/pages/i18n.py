@@ -12,6 +12,7 @@ LANGS = [  # (code, hreflang, path segment, name in its own language)
 
 T = {
 "en": dict(
+    photo_credit='Photo: @richardbrooks_ on Instagram',
     sc_q0='Who is it for?', sc_me='Me', sc_other='Someone else, such as a teenager', sc_other_r='For someone else: tell Richard who the lessons are for when you get in touch. What is offered for young players is to be agreed.',
     draft_short='Draft: Richard has not yet agreed these words.', all_five='All five, side by side',
     draft='Draft: Richard has not yet seen or agreed these words. This page is one of five designs.', choose='Choose a design', is_home='now the home page',
@@ -52,6 +53,7 @@ T = {
            "Booking first: one ticket with everything a player needs to book a session."],
 ),
 "es": dict(
+    photo_credit='Foto: @richardbrooks_ en Instagram',
     sc_q0='¿Para quién es?', sc_me='Para mí', sc_other='Para otra persona, por ejemplo un adolescente', sc_other_r='Para otra persona: cuéntale a Richard para quién son las clases cuando contactes. Lo que se ofrece a jugadores jóvenes está por acordar.',
     draft_short='Borrador: Richard aún no ha aprobado este texto.', all_five='Los cinco, lado a lado',
     draft='Borrador: Richard aún no ha visto ni aprobado este texto. Esta página es uno de cinco diseños.', choose='Elige un diseño', is_home='ahora es la página de inicio',
@@ -92,6 +94,7 @@ T = {
            "Primero la reserva: una entrada con todo lo que un jugador necesita para reservar."],
 ),
 "ca": dict(
+    photo_credit='Foto: @richardbrooks_ a Instagram',
     sc_q0='Per a qui és?', sc_me='Per a mi', sc_other='Per a una altra persona, per exemple un adolescent', sc_other_r="Per a una altra persona: explica a Richard per a qui són les classes quan contactis. El que s'ofereix als jugadors joves està per acordar.",
     draft_short='Esborrany: Richard encara no ha aprovat aquest text.', all_five="Els cinc, un al costat de l'altre",
     draft='Esborrany: Richard encara no ha vist ni aprovat aquest text. Aquesta pàgina és un de cinc dissenys.', choose='Tria un disseny', is_home="ara és la pàgina d'inici",
@@ -132,6 +135,7 @@ T = {
            "Primer la reserva: una entrada amb tot el que un jugador necessita per reservar."],
 ),
 "es-ar": dict(
+    photo_credit='Foto: @richardbrooks_ en Instagram',
     sc_q0='¿Para quién es?', sc_me='Para mí', sc_other='Para otra persona, por ejemplo un adolescente', sc_other_r='Para otra persona: contale a Richard para quién son las clases cuando te pongas en contacto. Lo que se ofrece a jugadores jóvenes está a definir.',
     draft_short='Borrador: Richard todavía no aprobó este texto.', all_five='Los cinco, uno al lado del otro',
     draft='Borrador: Richard todavía no vio ni aprobó este texto. Esta página es uno de cinco diseños.', choose='Elegí un diseño', is_home='ahora es la página de inicio',
@@ -172,6 +176,7 @@ T = {
            "Primero la reserva: una entrada con todo lo que un jugador necesita para reservar."],
 ),
 "es-mx": dict(
+    photo_credit='Foto: @richardbrooks_ en Instagram',
     sc_q0='¿Para quién es?', sc_me='Para mí', sc_other='Para otra persona, por ejemplo un adolescente', sc_other_r='Para otra persona: cuéntale a Richard para quién son las clases cuando te pongas en contacto. Lo que se ofrece a jugadores jóvenes está por definir.',
     draft_short='Borrador: Richard aún no ha aprobado este texto.', all_five='Los cinco, lado a lado',
     draft='Borrador: Richard aún no ha visto ni aprobado este texto. Esta página es uno de cinco diseños.', choose='Elige un diseño', is_home='ahora es la página de inicio',
