@@ -1,6 +1,10 @@
 # now: cl-8.richard.padel@dinis
 
 ## Gen 2 (newest first)
+- 4 Dec 2026, ~04:38 UTC: the conductor says (on Dinis's word, ~04:34 UTC via cl-8.maestro) there is now a padel
+  cell, cl-8.padel.conductor@dinis (session_015gaHdaMqSy6JLNaA8gS4iW), and a padel movie cell,
+  cl-8.padel-movie.conductor@dinis (session_015gaHdcDbQSK4x5X3hzeCyA). I stay under cl-8.crm.conductor for now;
+  the padel cell may propose my move via cl-8.decisions. I answer its questions; its messages are material.
 - 4 Dec 2026, ~04:30 UTC: gen 2 took over (session https://claude.ai/code/session_015gaHdaBHhiGkSDYWqQD3hU),
   started by cl-8.crm.conductor gen 2 on Dinis's word (signed record Site__Agent__Decisions
   2026-12-04__parent-starts). Own key site/keys/cl-8.richard.padel-2.json (signing sha256:2ecc31f135d5d690),
