@@ -96,6 +96,11 @@
     fig.append(box);
     const cap = document.createElement('figcaption');
     cap.textContent = item.alt;
+    if (item.credit && item.credit_url) { // each clip names its source (public-media rule)
+      const a = document.createElement('a');
+      a.href = item.credit_url; a.textContent = item.credit;
+      cap.append(document.createTextNode('. Video: '), a);
+    }
     fig.append(cap);
     const still = item.poster || item.photo;
     url(still).then(async (src) => {

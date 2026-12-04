@@ -12,7 +12,7 @@ LANGS = [  # (code, hreflang, path segment, name in its own language)
 
 T = {
 "en": dict(
-    video_t='Video', video_credit="Video: @rockslanepadel on Instagram. Richard's photos and videos stay his and their makers'; our text and drawings are CC BY 4.0.", video_open='Opening the video...',
+    video_t='Videos', video_credit="Each clip is credited under it. Richard's photos and videos stay his and their makers'; our text and drawings are CC BY 4.0.", video_open='Opening the videos...',
     tk_side_x='The side of the court you play on: forehand (right) or backhand (left).',
     photo_credit='Photo: @richardbrooks_ on Instagram',
     sc_q0='Who is it for?', sc_me='Me', sc_other='Someone else, such as a teenager', sc_other_r='For someone else: tell Richard who the lessons are for when you get in touch. What is offered for young players is to be agreed.',
@@ -55,7 +55,7 @@ T = {
            "Booking first: one ticket with everything a player needs to book a session."],
 ),
 "es": dict(
-    video_t='Vídeo', video_credit='Vídeo: @rockslanepadel en Instagram. Las fotos y vídeos de Richard siguen siendo suyos y de sus autores; nuestros textos y dibujos son CC BY 4.0.', video_open='Abriendo el vídeo...',
+    video_t='Vídeos', video_credit='Cada vídeo lleva su crédito debajo. Las fotos y vídeos de Richard siguen siendo suyos y de sus autores; nuestros textos y dibujos son CC BY 4.0.', video_open='Abriendo los vídeos...',
     tk_side_x='El lado de la pista en el que juegas: derecha o revés (izquierda).',
     photo_credit='Foto: @richardbrooks_ en Instagram',
     sc_q0='¿Para quién es?', sc_me='Para mí', sc_other='Para otra persona, por ejemplo un adolescente', sc_other_r='Para otra persona: cuéntale a Richard para quién son las clases cuando contactes. Lo que se ofrece a jugadores jóvenes está por acordar.',
@@ -98,7 +98,7 @@ T = {
            "Primero la reserva: una entrada con todo lo que un jugador necesita para reservar."],
 ),
 "ca": dict(
-    video_t='Vídeo', video_credit='Vídeo: @rockslanepadel a Instagram. Les fotos i vídeos de Richard continuen sent seus i dels seus autors; els nostres textos i dibuixos són CC BY 4.0.', video_open='Obrint el vídeo...',
+    video_t='Vídeos', video_credit='Cada vídeo porta el seu crèdit a sota. Les fotos i vídeos de Richard continuen sent seus i dels seus autors; els nostres textos i dibuixos són CC BY 4.0.', video_open='Obrint els vídeos...',
     tk_side_x='El costat de la pista on jugues: dreta o revés (esquerra).',
     photo_credit='Foto: @richardbrooks_ a Instagram',
     sc_q0='Per a qui és?', sc_me='Per a mi', sc_other='Per a una altra persona, per exemple un adolescent', sc_other_r="Per a una altra persona: explica a Richard per a qui són les classes quan contactis. El que s'ofereix als jugadors joves està per acordar.",
@@ -141,7 +141,7 @@ T = {
            "Primer la reserva: una entrada amb tot el que un jugador necessita per reservar."],
 ),
 "es-ar": dict(
-    video_t='Video', video_credit='Video: @rockslanepadel en Instagram. Las fotos y videos de Richard siguen siendo suyos y de sus autores; nuestros textos y dibujos son CC BY 4.0.', video_open='Abriendo el video...',
+    video_t='Videos', video_credit='Cada video lleva su crédito abajo. Las fotos y videos de Richard siguen siendo suyos y de sus autores; nuestros textos y dibujos son CC BY 4.0.', video_open='Abriendo los videos...',
     tk_side_x='El lado de la cancha en el que jugás: drive (derecha) o revés (izquierda).',
     photo_credit='Foto: @richardbrooks_ en Instagram',
     sc_q0='¿Para quién es?', sc_me='Para mí', sc_other='Para otra persona, por ejemplo un adolescente', sc_other_r='Para otra persona: contale a Richard para quién son las clases cuando te pongas en contacto. Lo que se ofrece a jugadores jóvenes está a definir.',
@@ -184,7 +184,7 @@ T = {
            "Primero la reserva: una entrada con todo lo que un jugador necesita para reservar."],
 ),
 "es-mx": dict(
-    video_t='Video', video_credit='Video: @rockslanepadel en Instagram. Las fotos y videos de Richard siguen siendo suyos y de sus autores; nuestros textos y dibujos son CC BY 4.0.', video_open='Abriendo el video...',
+    video_t='Videos', video_credit='Cada video lleva su crédito abajo. Las fotos y videos de Richard siguen siendo suyos y de sus autores; nuestros textos y dibujos son CC BY 4.0.', video_open='Abriendo los videos...',
     tk_side_x='El lado de la cancha en el que juegas: derecha o revés (izquierda).',
     photo_credit='Foto: @richardbrooks_ en Instagram',
     sc_q0='¿Para quién es?', sc_me='Para mí', sc_other='Para otra persona, por ejemplo un adolescente', sc_other_r='Para otra persona: cuéntale a Richard para quién son las clases cuando te pongas en contacto. Lo que se ofrece a jugadores jóvenes está por definir.',
