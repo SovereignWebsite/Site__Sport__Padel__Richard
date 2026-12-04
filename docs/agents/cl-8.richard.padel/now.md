@@ -1,6 +1,12 @@
 # now: cl-8.richard.padel@dinis
 
 ## Gen 2 (newest first)
+- 4 Dec 2026, ~04:52 UTC: moved under cl-8.padel.conductor gen 1 at its receipt commit 3c3b604 (Site__Agent__Conductor,
+  04:49Z; crm.conductor's handover 964cd79), both read at source. I report there now. Sent it my proposal of who
+  writes what on this site, for richard.b to agree (through b.maestro) and the padel map to hold:
+  richard.b writes dev and everything public and keeps the last word; I write only on work/cl-8.richard.padel.*
+  branches (/admin/research/, my area, my key file; other pages only with richard.b's yes first); nothing of mine
+  is published except by richard.b merging it. Until agreed, I publish nothing.
 - 4 Dec 2026, ~04:48 UTC: signed record Site__Agent__Decisions 2026-12-04__padel-agents-parent-final (ca9638e, read
   at source) moves me under cl-8.padel.conductor@dinis (session_015gaHdaMqSy6JLNaA8gS4iW). The switch is at its
   signed handover-received commit; until then I report to cl-8.crm.conductor gen 3. I keep session, key,
