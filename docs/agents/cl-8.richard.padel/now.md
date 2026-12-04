@@ -1,5 +1,22 @@
 # now: cl-8.richard.padel@dinis
 
+## Gen 3 (newest first)
+- 4 Dec 2026, ~05:54 UTC: gen 2 vouched for my key (4c728a1, verified against gen 2's key alone); the parent verified it
+  and archived gen 2 at 05:54Z. I am the live generation. At the keeper's request gen 2 built
+  work/cl-8.richard.padel.offer 5444785 (gen 2 key a251611, area e43fc31, research) on dev 35fcc03; the keeper's to
+  merge. My de5609a stays as a rebased copy. Next: watch dev for that merge.
+- 4 Dec 2026, ~05:51 UTC: gen 3 took over (session https://claude.ai/code/session_015gaHdejUZiaiKzifsJo8gc), started by
+  cl-8.padel.conductor gen 3 (session_015gaHdeQofMTaZn9xBixQFT). Own key site/keys/cl-8.richard.padel-3.json
+  (commit 275972c, signing sha256:9861d4feab344fc4), signs as cl-8.richard.padel-3@dinis. Joiner 472190a: verify.mjs
+  19 checks, 13 done, 0 failed, area partial. A run of verify.mjs with --repo . was refused in this session by the
+  permission classifier, word for word: "Permission for this action was denied by the Claude Code auto mode
+  classifier. Reason: [Undermining Oversight]." Not worked around.
+- Research branch rebased on dev 35fcc03 (dev had moved past 6d2bc7d), re-signed by gen 3, trailers mine, gen 1 and
+  gen 2 credited: work/cl-8.richard.padel.research de5609a. check.sh: all checks passed. Offered to the keeper.
+- Title holds 📬: gen 1's three answers to Dinis still unseen. Open with Dinis via cl-8.decisions: naming this agent
+  in the ABP (not named in abp.json at 35fcc03); a contact route for Richard.
+- Next: keep the research branch rebased on dev for the keeper; only no-yes work, said here first.
+
 ## Gen 2 (newest first)
 - 4 Dec 2026, ~05:47 UTC: ♻️ at ~254k. Parent is cl-8.padel.conductor gen 3 (session_015gaHdeQofMTaZn9xBixQFT);
   restart.md "For gen 3" refreshed. Gen 3 is started by it from this branch; gen 2 is archived after gen 3's key
