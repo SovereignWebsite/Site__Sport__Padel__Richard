@@ -1,0 +1,21 @@
+const { chromium } = require('playwright'); const http=require('http'),fs=require('fs'),path=require('path');
+const root=path.resolve('_site'); const types={'.html':'text/html','.css':'text/css','.js':'text/javascript','.json':'application/json','.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.txt':'text/plain'};
+const srv=http.createServer((q,r)=>{let f=path.join(root,decodeURI(q.url.split('?')[0])); if(fs.existsSync(f)&&fs.statSync(f).isDirectory()) f=path.join(f,'index.html'); if(!fs.existsSync(f)){r.writeHead(404);return r.end();} r.writeHead(200,{'content-type':types[path.extname(f)]||'application/octet-stream'}); r.end(fs.readFileSync(f));}).listen(0);
+const B=`http://localhost:${srv.address().port}`; const out=process.argv[2];
+async function load(p){ await p.evaluate(async()=>{for(let y=0;y<document.body.scrollHeight;y+=500){scrollTo(0,y);await new Promise(r=>setTimeout(r,100));}scrollTo(0,0);}); await p.waitForTimeout(1500);}
+(async()=>{const b=await chromium.launch();
+ const d=await b.newPage({viewport:{width:1366,height:768},deviceScaleFactor:1.5});
+ const shot=async(u,n,sel)=>{await d.goto(B+u,{waitUntil:'networkidle'}); await load(d); if(sel){await d.locator(sel).first().screenshot({path:`${out}/${n}.jpg`,quality:82});} else await d.screenshot({path:`${out}/${n}.jpg`,quality:82});};
+ await shot('/','home');
+ await shot('/','profile','#profile'); await shot('/','results','#results');
+ await d.goto(B+'/',{waitUntil:'networkidle'}); await load(d); await d.locator('#gallery').screenshot({path:`${out}/gallery.jpg`,quality:78,clip:undefined});
+ await shot('/plays/','plays'); await shot('/es/','home-es'); await shot('/ca/','home-ca');
+ await d.goto(B+'/',{waitUntil:'networkidle'}); await d.waitForTimeout(1000); await d.click('.fab summary'); await d.waitForTimeout(800); await d.screenshot({path:`${out}/picker.jpg`,quality:82});
+ for (const s of ['board','passport','draw','ticket']) await shot(`/designs/${s}/`,`d-${s}`);
+ await shot('/designs/','designs-index');
+ for (const s of ['start','agents','admin','policy','maturity','admin/research']) await shot(`/${s}/`,'p-'+s.replace('/','-'));
+ const m=await b.newPage({viewport:{width:390,height:844},deviceScaleFactor:2});
+ await m.goto(B+'/',{waitUntil:'networkidle'}); await load(m); await m.screenshot({path:`${out}/phone-home.jpg`,quality:80});
+ await m.evaluate(()=>document.querySelector('#results').scrollIntoView()); await m.waitForTimeout(500); await m.screenshot({path:`${out}/phone-results.jpg`,quality:80});
+ await m.goto(B+'/designs/passport/',{waitUntil:'networkidle'}); await load(m); await m.screenshot({path:`${out}/phone-passport.jpg`,quality:80});
+ await b.close(); srv.close();})();
