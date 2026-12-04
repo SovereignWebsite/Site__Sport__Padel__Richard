@@ -12,9 +12,14 @@ EMBED = '<script src="https://padel.sport.sovereignweb.site/studio/embed.js" def
 SKIP = {"en": "Skip to content", "es": "Saltar al contenido", "ca": "Salta al contingut", "es-ar": "Saltar al contenido", "es-mx": "Saltar al contenido"}
 SLUGS = ["board", "passport", "scouting", "draw", "ticket"]
 BASE_CSS = """footer a,main a{overflow-wrap:anywhere}
-.preview{font:14px/1.5 system-ui,sans-serif;padding:.55rem 1rem;display:flex;flex-wrap:wrap;gap:.3rem 1rem;justify-content:center;align-items:center;text-align:center}
-.preview{padding-right:11rem;position:relative}@media (max-width:40rem){.preview{padding:2.6rem .8rem .5rem;gap:.3rem .6rem}}
-.preview p{margin:0}
+.preview{font:1rem/1.4 system-ui,sans-serif;padding:.3rem 12rem .3rem .8rem;display:flex;gap:.6rem;align-items:center;position:relative;min-height:3.2rem}
+.preview p{margin:0}.dtag{font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1px dashed currentColor;border-radius:4px;padding:.05rem .45rem}
+.langpick summary{min-height:40px;padding:0 .7rem;white-space:nowrap}
+.fab summary{position:fixed;right:1rem;bottom:1rem;z-index:45;background:#c2410c;color:#fff;border-color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.35);min-height:48px;padding:0 1.1rem;font:700 1rem/1 system-ui,sans-serif}
+.fab summary::after{transform:rotate(-135deg) translateY(-2px)}.fab[open] summary::after{transform:rotate(45deg) translateY(-2px)}
+.picker.fab .panel{position:fixed;left:.75rem;right:.75rem;top:auto;bottom:4.75rem;max-height:calc(100vh - 7rem);overflow:auto;border-radius:12px;z-index:44}
+.ptitle{max-width:64rem;margin:0 auto .8rem!important;font:1rem/1.5 system-ui,sans-serif}
+body{padding-bottom:5rem}
 .picker summary{cursor:pointer;font-weight:700;list-style:none;display:inline-flex;align-items:center;gap:.35rem;min-height:44px;padding:0 .8rem;border:2px solid currentColor;border-radius:999px}
 .picker summary::-webkit-details-marker{display:none}.picker summary::after{content:"";width:.4rem;height:.4rem;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px)}
 .picker .panel{position:absolute;left:0;right:0;top:100%;z-index:40;background:#fff;color:#1d1d1b;padding:1rem;box-shadow:0 12px 30px rgba(0,0,0,.3);text-align:left}
@@ -57,10 +62,12 @@ def preview(t, slug, lang, home=False):
         for i, d in enumerate(SLUGS))
     links = "".join(f'<li><a href="/{path(slug, c, home)}" hreflang="{h}" lang="{h}"{" aria-current=\"page\"" if c == lang else ""}>{n}</a></li>' for c, h, _, n in LANGS)
     cur_name = dict((c, n) for c, _, _, n in LANGS)[lang]
-    return (f'<aside class="preview" aria-label="{t["compare"]}"><p>{t["draft_short"]}</p>'
-            f'<details class="picker"><summary>{t["choose"]}</summary><div class="panel"><ul class="pcards">{cards}</ul>'
-            f'<p><a href="/{path("", lang)}">{t["all_five"]}</a></p></div></details>'
-            f'<details class="picker langpick"><summary><span class="sr">{t["lang"]}: </span>{cur_name}</summary><div class="panel"><ul class="plangs">{links}</ul></div></details></aside>')
+    # One compact bar (draft tag, language), and the five designs on a floating button that stays on screen
+    # (Dinis via b.padel.studio, 4 Dec: "If you just show them one design, they think that's it"; dima.b's 5-designs button).
+    return (f'<aside class="preview" aria-label="{t["compare"]}"><p class="dtag" title="{t["draft_short"]}"><span aria-hidden="true">{t["draft_tag"]}</span><span class="sr">{t["draft_short"]}</span></p>'
+            f'<details class="picker langpick"><summary><span class="sr">{t["lang"]}: {cur_name}</span><span aria-hidden="true">{lang.upper()}</span></summary><div class="panel"><ul class="plangs">{links}</ul></div></details>'
+            f'<details class="picker fab"><summary>{t["fab"]}</summary><div class="panel"><p class="ptitle"><b>{t["choose"]}.</b> {t["ix_pick"]} {t["draft_short"]}</p><ul class="pcards">{cards}</ul>'
+            f'<p><a href="/{path("", lang)}">{t["all_five"]}</a></p></div></details></aside>')
 
 
 def alts(slug, home=False):
@@ -129,40 +136,53 @@ def court_svg(cls, label):
 
 
 # ------------------------------------------------------------------ 1. Tactics board: the method leads
-BOARD_CSS = """:root{--bg:#20362c;--fg:#f6f3ea;--muted:#ebeee5;--chalk:#f4d56a;--line:rgba(242,239,229,.28);--family-fg:#d7dbcf;--family-fg-strong:#fff;--family-bg:#20362c;--family-top:2.2rem}
+BOARD_CSS = """:root{--bg:#20362c;--fg:#f6f3ea;--muted:#ebeee5;--chalk:#f4d56a;--line:rgba(242,239,229,.28);--family-fg:#d7dbcf;--family-fg-strong:#fff;--family-bg:#162820;--family-top:2.75rem}
 body{color:var(--fg);font:18px/1.65 Georgia,"Iowan Old Style",serif;background:radial-gradient(ellipse at 20% 0%,#2b4a3d,transparent 55%),radial-gradient(ellipse at 90% 100%,#284437,transparent 50%),var(--bg)}
 a{color:var(--chalk)}.preview{background:#162820;color:var(--muted)}
 .hand{font-family:"Chalkboard SE","Bradley Hand","Segoe Print","Comic Sans MS",cursive}
-.cap{font:500 1rem/1.5 system-ui,-apple-system,"Segoe UI",sans-serif!important;color:var(--fg)}.tray .hand,.drills .n{font-weight:700}
+.bhero{position:relative;min-height:min(86svh,50rem);display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:#0d1a14;overflow:hidden}
+.bhero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 28%}
+.bhero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,18,13,.7) 0,rgba(8,18,13,0) 5.5rem,rgba(8,18,13,0) 42%,rgba(8,18,13,.92) 100%)}
+.bh-top{position:absolute;top:0;left:0;right:0;z-index:1;display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;align-items:center;padding:.8rem 1.25rem;font:600 1rem system-ui,sans-serif}
+.bh-top a{color:#fff;text-decoration:none;border-bottom:2px solid var(--chalk)}
+.bh-text{position:relative;z-index:1;width:100%;max-width:66rem;margin:0 auto;padding:0 1.25rem 2rem}
+.bh-role{margin:0;color:var(--chalk);font-size:1.45rem;font-weight:700}
+.bh-name{font-weight:400;font-size:clamp(4.2rem,17vw,9.5rem);line-height:.88;margin:.1rem 0 .7rem;letter-spacing:-.02em;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+.bh-line{margin:0;max-width:32rem;font:600 1.2rem/1.45 system-ui,sans-serif}
+.bh-cta{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center;margin-top:1.1rem}
+.bh-cta a.go{display:inline-block;background:var(--chalk);color:#14241c;font:700 1.05rem system-ui,sans-serif;padding:.75rem 1.3rem;border-radius:999px;text-decoration:none}
+.bh-cta .credit{color:#eef0ea;font:1rem system-ui,sans-serif}.bh-cta .credit a{color:#fff}
 main{max-width:66rem;margin:0 auto;padding:2.5rem 1.25rem 3rem}
-.tray{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.5rem;border-bottom:3px solid #7a5534;padding-bottom:.6rem}
-.tray b{font-weight:400;font-size:1.25rem}.bnav{display:flex;gap:1.2rem;margin-right:auto;margin-left:1.5rem;font-family:system-ui,sans-serif;font-size:.95rem}.tray span{color:var(--chalk)}
-.hero{display:grid;grid-template-columns:1fr 1.35fr;gap:2.5rem;align-items:start;padding:2.5rem 0}
-h1{font-weight:400;font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.05;margin:.2rem 0 1rem}
-h1 u{text-decoration:none;background:linear-gradient(transparent 80%,rgba(244,213,106,.6) 80%,rgba(244,213,106,.6) 90%,transparent 90%)}
-.lede{color:var(--muted);font-size:1.1rem}
-.drills{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:1.2rem}
-.drills li{display:grid;grid-template-columns:5.5rem 1fr;gap:1rem;align-items:start;border-top:2px dashed var(--line);padding-top:1rem}
-.drills .n{font-size:1.1rem;color:var(--chalk);transform:rotate(-4deg)}
+.lab h2{font-weight:400;font-size:clamp(2.1rem,5vw,3.2rem);line-height:1.1;margin:0 0 .3rem}
+.lab .sub{margin:0 0 1.2rem;color:var(--chalk);font-size:1.2rem}
+.lab{border-bottom:3px solid #7a5534;padding-bottom:2rem}
+.meet{display:grid;grid-template-columns:minmax(0,18rem) 1fr;gap:2.5rem;align-items:start;padding-top:2.5rem}
+.face{margin:0}.face img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35)}.face figcaption{margin-top:.5rem;font:1rem system-ui,sans-serif}.face figcaption a{color:var(--muted)}
+.drills{list-style:none;padding:0;margin:0;display:grid;gap:1.2rem}
+.drills li{display:grid;grid-template-columns:5.5rem 1fr;gap:1rem;align-items:start;border-top:2px dashed var(--line);padding-top:1rem}.drills li:first-child{border-top:0;padding-top:0}
+.drills .n{font-size:1.1rem;font-weight:700;color:var(--chalk);transform:rotate(-4deg)}
 .drills h2{font-weight:400;font-size:1.7rem;margin:0}.drills p{margin:.2rem 0 0;color:var(--fg);font:500 1.1rem/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
-.cap{color:var(--muted);font-size:.95rem;margin:.6rem 0 0}
+.cap{font:500 1rem/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted);margin:.6rem 0 0}
 footer{border-top:3px solid #7a5534;margin-top:3rem;padding-top:1rem;font:.85rem/1.6 system-ui,sans-serif;color:var(--muted)}
-@media (max-width:50rem){.hero{grid-template-columns:1fr}.drills li{grid-template-columns:1fr}}
-.pic{margin:0 0 1rem}.pic img{display:block;width:min(15rem,60vw);height:auto;aspect-ratio:1;border-radius:50%;border:4px dashed var(--chalk);padding:6px;object-fit:cover}
-.pic figcaption,.photo figcaption{margin-top:.4rem}.pic figcaption a{color:var(--muted)}"""
+@media (min-width:56rem){.bhero{min-height:min(84svh,46rem)}.bhero>img{left:auto;width:58%;object-position:50% 25%}.bhero::after{background:linear-gradient(0deg,rgba(8,18,13,.9) 0,rgba(8,18,13,0) 25%),linear-gradient(90deg,#0d1a14 0,#0d1a14 42%,rgba(13,26,20,0) 60%),linear-gradient(180deg,rgba(8,18,13,.7) 0,rgba(8,18,13,0) 5.5rem)}.bh-text{margin:0;padding:0 1.25rem 3.5rem max(1.25rem,calc((100vw - 66rem)/2 + 1.25rem));max-width:none;width:52%}.bh-top{padding-left:max(1.25rem,calc((100vw - 66rem)/2 + 1.25rem))}}
+@media (max-width:50rem){.meet{grid-template-columns:1fr}.face{max-width:16rem}.drills li{grid-template-columns:1fr;gap:.2rem}}"""
 
 
 def board(lang, home=False):
+    """design.b round 5 / Dinis, 4 Dec: lead with a big photo of Richard and his name; the court lab under it."""
     t = T[lang]
-    drills = "".join(f'<li><div class="n hand">{t["pz_drill"]} {i}</div><div><h2>{t[k + "_t"]}</h2><p>{t[k + "_d"]}</p></div></li>'
+    drills = "".join(f'<li{" id=\"contact\"" if k == "contact" else ""}><div class="n hand">{t["pz_drill"]} {i}</div><div><h2>{t[k + "_t"]}</h2><p>{t[k + "_d"]}</p></div></li>'
                      for i, k in enumerate(["coaching", "plays", "contact"], 1))
-    body = f"""<main id="main">
-<div class="tray"><b>Richard</b><nav class="bnav" aria-label="Richard"><a href="/{path('', lang, True)}plays/">{t['plays_t']}</a><a href="/{path('', lang)}">{t['choose']}</a></nav><span class="hand">{t['pz_kicker']}</span></div>
-<div class="hero">
-  <div>{photo(t, 'pic')}<p class="hand" style="color:var(--chalk);margin:0">{t['coach']}</p><h1>{t['pz_h1'].replace(t['pz_h1'].split()[-1], '<u>' + t['pz_h1'].split()[-1] + '</u>')}</h1></div>
-  <div>{play('chalk')}<p class="cap hand">{t['pz_board']}</p></div>
-</div>
-<ol class="drills">{drills}</ol>
+    alt = "Richard jumping for a smash at the World Padel Championships, Dubai 2022"
+    body = f"""<header class="bhero">
+<img src="/assets/photos/richard-hero-dubai.webp" width="845" height="1188" alt="{alt}" fetchpriority="high" decoding="async">
+<nav class="bh-top" aria-label="Richard"><a href="/{path('', lang, True)}plays/">{t['plays_t']}</a><a href="#contact">{t['contact_t']}</a></nav>
+<div class="bh-text"><p class="bh-role hand">{t['coach']}</p><h1 class="bh-name">Richard</h1><p class="bh-line">{t['pz_h1']}</p>
+<p class="bh-cta"><a class="go" href="#contact">{t['contact_t']}</a><span class="credit"><a href="{IG}">{t['photo_credit']}</a></span></p></div>
+</header>
+<main id="main">
+<section class="lab" aria-labelledby="lab-h"><h2 id="lab-h">{t['pz_kicker']}</h2><p class="sub hand">{t['pz_board']}</p>{play('chalk')}</section>
+<div class="meet">{photo(t, 'face', 'portrait', eager=False)}<ol class="drills">{drills}</ol></div>
 {video_block(t)}
 {footer()}
 </main>"""
@@ -172,7 +192,7 @@ def board(lang, home=False):
 
 
 # ------------------------------------------------------------------ 2. Passport: the international coach
-PASS_CSS = """:root{--bg:#4a1620;--paper:#f3ecd9;--ink:#1f1b16;--muted:#2e2820;--red:#8c2232;--blue:#1d3f6e;--family-fg:#ecd9dc;--family-fg-strong:#fff;--family-bg:#4a1620;--family-top:2.2rem}
+PASS_CSS = """:root{--bg:#4a1620;--paper:#f3ecd9;--ink:#1f1b16;--muted:#2e2820;--red:#8c2232;--blue:#1d3f6e;--family-fg:#ecd9dc;--family-fg-strong:#fff;--family-bg:#4a1620;--family-top:2.75rem}
 body{background:var(--bg);color:#ecd9dc;font:17px/1.55 "Iowan Old Style",Georgia,serif}
 .spread{color:var(--ink)}
 .preview{background:#36101a;color:#ecd9dc}.preview a{color:#fff}
@@ -232,7 +252,7 @@ def passport(lang):
 
 
 # ------------------------------------------------------------------ 3. Scouting report: the visitor first
-SC_CSS = """:root{--bg:#e9e6df;--paper:#fdfcf7;--ink:#1d1d1b;--muted:#4f4c45;--red:#b3261e;--hi:#fff2a8;--family-top:2.2rem}
+SC_CSS = """:root{--bg:#e9e6df;--paper:#fdfcf7;--ink:#1d1d1b;--muted:#4f4c45;--red:#b3261e;--hi:#fff2a8;--family-top:2.75rem}
 body{background:var(--bg);color:var(--ink);font:18px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
 .meta,.stamp,.opts label{font-family:"Courier New",Courier,ui-monospace,monospace}
 .preview{background:#d9d5cc;color:#2b2a27;font-family:system-ui,sans-serif}.preview a{color:#1d1d1b}
@@ -288,7 +308,7 @@ def scouting(lang):
 
 
 # ------------------------------------------------------------------ 4. The draw: progress, round by round
-DR_CSS = """:root{--bg:#f1f3f6;--fg:#11203b;--muted:#46536a;--card:#fff;--acc:#ff5a1f;--acc-ink:#b23500;--line:#c7cfdb;--family-top:2.2rem;--family-fg:#d9e0ea;--family-fg-strong:#fff;--family-bg:#11203b}
+DR_CSS = """:root{--bg:#f1f3f6;--fg:#11203b;--muted:#46536a;--card:#fff;--acc:#ff5a1f;--acc-ink:#b23500;--line:#c7cfdb;--family-top:2.75rem;--family-fg:#d9e0ea;--family-fg-strong:#fff;--family-bg:#11203b}
 body{background:var(--bg);color:var(--fg);font:17px/1.55 "Avenir Next","Segoe UI",system-ui,sans-serif}
 a{color:var(--acc-ink)}.preview{background:#11203b;color:#d9e0ea}.preview a{color:#fff}
 main{max-width:76rem;margin:0 auto;padding:2.5rem 1.25rem 3rem}
@@ -339,7 +359,7 @@ def draw(lang):
 
 
 # ------------------------------------------------------------------ 5. The ticket: booking first
-TK_CSS = """:root{--bg:#e3ee4d;--ink:#111;--muted:#3b3b36;--card:#fff;--family-fg:#eee;--family-fg-strong:#fff;--family-bg:#111;--family-top:2.2rem}
+TK_CSS = """:root{--bg:#e3ee4d;--ink:#111;--muted:#3b3b36;--card:#fff;--family-fg:#eee;--family-fg-strong:#fff;--family-bg:#111;--family-top:2.75rem}
 body{background:var(--bg);color:var(--ink);font:17px/1.5 "Helvetica Neue",Arial,system-ui,sans-serif}
 a{color:var(--ink)}.preview{background:#111;color:#eee}.preview a{color:#fff}
 main{max-width:60rem;margin:0 auto;padding:3rem 1rem}
@@ -391,7 +411,7 @@ def ticket(lang):
 
 
 # ------------------------------------------------------------------ index
-IX_CSS = """:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#5d5c57;--accent:#2f6b4f;--line:#e4e1d8;--family-top:2.2rem}
+IX_CSS = """:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#5d5c57;--accent:#2f6b4f;--line:#e4e1d8;--family-top:2.75rem}
 @media (prefers-color-scheme:dark){:root{--bg:#141513;--fg:#ecebe6;--muted:#a8a69e;--accent:#7fc3a0;--line:#2c2d29;--family-bg:#1c1c1c;--family-fg:#b5b5b5;--family-fg-strong:#fff}}
 body{background:var(--bg);color:var(--fg);font:18px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
 a{color:var(--accent)}.preview{border-bottom:1px solid var(--line);color:var(--muted)}
