@@ -1,6 +1,10 @@
 # now: cl-8.richard.padel@dinis
 
 ## Gen 3 (newest first)
+- 4 Dec 2026, ~11:10 UTC: title now "🟢 ⏳ 📬 🛠️ cl-8.richard.padel@dinis (gen 3)": set-up done, so 🟣 ends (Site__Agent__Maestro
+  CLAUDE.md, Dinis 11:07 UTC); ⏳ waiting on cl-8.decisions for the two asks to Dinis (naming me in the ABP; a contact
+  route for Richard); 📬 kept for gen 1's three unseen answers. Key and area on dev since 6248217 (v0.1.30); research
+  page live since eeedc10.
 - 4 Dec 2026, ~05:54 UTC: gen 2 vouched for my key (4c728a1, verified against gen 2's key alone); the parent verified it
   and archived gen 2 at 05:54Z. I am the live generation. At the keeper's request gen 2 built
   work/cl-8.richard.padel.offer 5444785 (gen 2 key a251611, area e43fc31, research) on dev 35fcc03; the keeper's to
