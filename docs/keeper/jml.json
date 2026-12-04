@@ -1,13 +1,13 @@
 {
   "schema": "agent.jml/1",
   "event": "joiner",
-  "agent": "cl-8.padel.richard-keeper-4@dinis",
+  "agent": "cl-8.padel.richard-keeper-5@dinis",
   "account": "cl-8",
   "cell": "padel",
-  "session": "https://claude.ai/code/session_015gaHddeJEykHrvPBevLfhn",
-  "at": "2026-12-04T17:55Z",
+  "session": "https://claude.ai/code/session_015gaHdafPPeZ9wpweZx4MA6",
+  "at": "2026-12-04T21:45Z",
   "standard": "https://github.com/SovereignWebsite/Site__Agent__ABP/blob/dev/site/factory/dinis-cruz/account-d/jml/README.md",
-  "change": "hand-over from cl-8.padel.richard-keeper@dinis gen 3 (session_015gaHdeixZRk7UBadfnF47C) at 340k; its hand-over (50b4b28) is not on dev yet",
+  "change": "hand-over from cl-8.padel.richard-keeper@dinis gen 4 (session_015gaHddeJEykHrvPBevLfhn) at 250k; its hand-over is on dev (ed507c3)",
   "checks": [
     {
       "group": "identity",
@@ -16,11 +16,11 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "commit": "1ed965a",
-        "cmd": "git log -1 --format=%(trailers:key=Agent) 1ed965a",
-        "out": "Agent: cl-8.padel.richard-keeper-4@dinis"
+        "commit": "e92a420",
+        "cmd": "git log -1 --format=%(trailers:key=Agent) e92a420",
+        "out": "Agent: cl-8.padel.richard-keeper-5@dinis"
       },
-      "note": "session title \"🟣 ▶️ 🛠️ cl-8.padel.richard-keeper@dinis (gen 4)\" (get_session); signs as cl-8.padel.richard-keeper-4@dinis"
+      "note": "session title \"🟣 ▶️ 🛠️ cl-8.padel.richard-keeper@dinis (gen 5)\" (get_session); signs as cl-8.padel.richard-keeper-5@dinis"
     },
     {
       "group": "identity",
@@ -30,9 +30,9 @@
       "proof": "public",
       "evidence": {
         "url": "https://github.com/SovereignWebsite/Site__Sport__Padel__Richard/blob/dev/docs/keeper/agent.json",
-        "quote": "https://claude.ai/code/session_015gaHddeJEykHrvPBevLfhn"
+        "quote": "https://claude.ai/code/session_015gaHdafPPeZ9wpweZx4MA6"
       },
-      "note": "predecessor cl-8.padel.richard-keeper@dinis gen 3 (session_015gaHdeixZRk7UBadfnF47C), recycled at 340k; vouch asked from its own session"
+      "note": "predecessor cl-8.padel.richard-keeper@dinis gen 4 (session_015gaHddeJEykHrvPBevLfhn), recycled at 250k; vouch asked from its own session"
     },
     {
       "group": "identity",
@@ -41,11 +41,11 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "url": "https://github.com/SovereignWebsite/Site__Sport__Padel__Richard/blob/1ed965a/site/keys/cl-8.padel.richard-keeper-4.json",
-        "path": "site/keys/cl-8.padel.richard-keeper-4.json",
-        "out": "signing sha256:d804cf62e257fe5d"
+        "url": "https://github.com/SovereignWebsite/Site__Sport__Padel__Richard/blob/e92a420/site/keys/cl-8.padel.richard-keeper-5.json",
+        "path": "site/keys/cl-8.padel.richard-keeper-5.json",
+        "out": "signing sha256:ffa9505ea32f0640"
       },
-      "note": "published alone in its own first commit, 1ed965a; key fingerprint sha256:550d8261657cf4ff"
+      "note": "published alone in its own first commit, e92a420; key fingerprint sha256:8252f601cd85e877"
     },
     {
       "group": "identity",
@@ -54,9 +54,9 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "commit": "1ed965a",
-        "cmd": "git -c gpg.ssh.allowedSignersFile=<agent + key's ssh> verify-commit 1ed965a",
-        "out": "Good \"git\" signature for cl-8.padel.richard-keeper-4@dinis with ECDSA key SHA256:CQFd730SforUeTZOqScaaZPHNRNyoHQCaRneTPxGtAA"
+        "commit": "e92a420",
+        "cmd": "git -c gpg.ssh.allowedSignersFile=<agent + key's ssh> verify-commit e92a420",
+        "out": "Good \"git\" signature for cl-8.padel.richard-keeper-5@dinis with ECDSA key SHA256:C1GOXtmnvwj5HJw5P0gGeEXFpq1l1mMNnTaJ1qyCShw"
       },
       "note": ""
     },
@@ -96,7 +96,7 @@
         "cmd": "ssh-keygen -Y verify -f <cl-8.decisions-3 ssh> -I d -n sovereignwebsite-decision -s 2026-12-04__b-padel-move-final.json.sig",
         "out": "Good \"sovereignwebsite-decision\" signature for d with ECDSA key SHA256:pI80k0OgTXfxv6uwVmEr8HlLrasiraCYOWJvdkju+MQ"
       },
-      "note": "started by cl-8.maestro gen 8 (session_015gaHddDA93qgsLf63rJ7Yk) on cl-8.padel.conductor gen 6's behalf, with gen 3's mandate"
+      "note": "started by cl-8.maestro gen 8 (session_015gaHddDA93qgsLf63rJ7Yk) on cl-8.padel.conductor gen 6's behalf (lineage depth 8), with gen 4's mandate"
     },
     {
       "group": "mandate",
@@ -186,8 +186,8 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "out": "SovereignWebsite/Site__Sport__Padel__Richard: push, attached at creation (dev only), shown by 1ed965a. Others read by git clone --depth 1, no attach.",
-        "commit": "1ed965a",
+        "out": "SovereignWebsite/Site__Sport__Padel__Richard: push, attached at creation (dev only), shown by e92a420. Others read by git clone --depth 1, no attach.",
+        "commit": "e92a420",
         "cmd": "git ls-remote origin refs/heads/dev"
       },
       "note": ""
@@ -200,7 +200,7 @@
       "proof": "session",
       "evidence": {
         "tool": "tool list",
-        "result": "Google Drive and Claude Docs connectors attached; none granted, none used"
+        "result": "Google Drive and Claude Docs connectors attached; none used yet"
       },
       "note": ""
     },
@@ -225,7 +225,7 @@
       "evidence": {
         "url": "https://github.com/SovereignWebsite/Site__Sport__Padel__Richard/blob/dev/docs/keeper/now.md"
       },
-      "note": "5yxjm2l6 richard-media: read only. Write key not received; the B holder reseals it to my published key only, checked by fingerprint (signing sha256:d804cf62e257fe5d). I never ask for it."
+      "note": "5yxjm2l6 richard-media: read only. Write key not received; the B holder reseals it to my published key only, checked by fingerprint (signing sha256:ffa9505ea32f0640). I never ask for it."
     },
     {
       "group": "access",
