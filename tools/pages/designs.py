@@ -106,6 +106,7 @@ BOARD_CSS = """:root{--bg:#20362c;--fg:#f6f3ea;--muted:#ebeee5;--chalk:#f4d56a;-
 body{color:var(--fg);font:18px/1.65 Georgia,"Iowan Old Style",serif;background:radial-gradient(ellipse at 20% 0%,#2b4a3d,transparent 55%),radial-gradient(ellipse at 90% 100%,#284437,transparent 50%),var(--bg)}
 a{color:var(--chalk)}.preview{background:#162820;color:var(--muted)}
 .hand{font-family:"Chalkboard SE","Bradley Hand","Segoe Print","Comic Sans MS",cursive}
+.cap{font:500 1rem/1.5 system-ui,-apple-system,"Segoe UI",sans-serif!important;color:var(--fg)}.tray .hand,.drills .n{font-weight:700}
 main{max-width:66rem;margin:0 auto;padding:2.5rem 1.25rem 3rem}
 .tray{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.5rem;border-bottom:3px solid #7a5534;padding-bottom:.6rem}
 .tray b{font-weight:400;font-size:1.25rem}.bnav{display:flex;gap:1.2rem;margin-right:auto;margin-left:1.5rem;font-family:system-ui,sans-serif;font-size:.95rem}.tray span{color:var(--chalk)}
@@ -143,7 +144,7 @@ def board(lang, home=False):
 
 
 # ------------------------------------------------------------------ 2. Passport: the international coach
-PASS_CSS = """:root{--bg:#4a1620;--paper:#f3ecd9;--ink:#1f1b16;--muted:#4f4638;--red:#8c2232;--blue:#1d3f6e;--family-fg:#ecd9dc;--family-fg-strong:#fff;--family-bg:#4a1620;--family-top:2.2rem}
+PASS_CSS = """:root{--bg:#4a1620;--paper:#f3ecd9;--ink:#1f1b16;--muted:#2e2820;--red:#8c2232;--blue:#1d3f6e;--family-fg:#ecd9dc;--family-fg-strong:#fff;--family-bg:#4a1620;--family-top:2.2rem}
 body{background:var(--bg);color:#ecd9dc;font:17px/1.55 "Iowan Old Style",Georgia,serif}
 .spread{color:var(--ink)}
 .preview{background:#36101a;color:#ecd9dc}.preview a{color:#fff}
@@ -161,7 +162,8 @@ h2{font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--red
 .photo{border:2px dashed var(--muted);border-radius:6px;aspect-ratio:3/4;display:grid;place-items:center;text-align:center;font-size:.8rem;color:var(--muted);padding:.5rem}
 dl{margin:0;display:grid;gap:.45rem}dt{font:11px/1.2 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}dd{margin:0;font-size:1.15rem}
 .tba{color:var(--muted);font-style:italic;font-size:.95rem}
-.mrz{grid-column:1/-1;font:15px/1.5 ui-monospace,"Courier New",monospace;letter-spacing:.12em;margin-top:1.2rem;color:var(--ink);overflow-wrap:anywhere}
+.mrz{grid-column:1/-1;font:15px/1.5 ui-monospace,"Courier New",monospace;letter-spacing:.02em;margin-top:1.2rem;color:var(--ink);overflow-wrap:anywhere}
+.pg p,.pg dd{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.05rem}
 .stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:1rem}
 @media (max-width:40rem){.stamps{display:flex;flex-wrap:wrap;gap:.6rem}.stamps .stamp{aspect-ratio:auto;border-radius:999px;padding:.45rem .9rem;letter-spacing:0;font-size:1rem;transform:none}.cover{padding:.6rem 0 1rem}.cover svg{width:3rem}.photo{aspect-ratio:auto;min-height:6rem}}
 .stamp{aspect-ratio:1;border-radius:50%;border:3px double currentColor;display:grid;place-items:center;text-align:center;padding:1rem;font:700 .85rem/1.25 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em}
@@ -185,14 +187,14 @@ def passport(lang):
   <dl><dt>{t['pp_given']}</dt><dd>Richard</dd><dt>{t['pp_prof']}</dt><dd>{t['coach']}</dd></dl>
   <p class="tbaline">{t['pp_surname']}, {t['pp_langs'].lower()}, {t['pp_base'].lower()}: {t['tba']}</p>
   <p class="mrz" aria-hidden="true">P&lt;&lt;RICHARD&lt;&lt;PADEL&lt;COACH&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</p></div>
-  <span class="no">{t['pp_page']} 2</span></section>
+  <span class="no">{t['pp_page']} 1</span></section>
  <section class="pg"><h2>{t['pp_visas']}</h2>
   <div class="stamps"><div class="stamp s1">{t['pp_v1']}</div><div class="stamp s2">{t['pp_v2']}</div><div class="stamp s3">{t['pp_v3']}</div></div>
-  <p>{t['coaching_d']}</p><span class="no">{t['pp_page']} 3</span></section>
+  <p>{t['coaching_d']}</p><span class="no">{t['pp_page']} 2</span></section>
 </div>
 <div class="spread">
- <section class="pg"><h2>{t['plays_t']}</h2>{play('print', 'bandeja-and-recovery')}<span class="no">{t['pp_page']} 4</span></section>
- <section class="pg"><h2>{t['pp_entries']}</h2><p class="tbaline">{t['pp_entries_d']}</p><h2>{t['contact_t']}</h2><p>{t['contact_d']}</p><span class="no">{t['pp_page']} 5</span></section>
+ <section class="pg"><h2>{t['plays_t']}</h2>{play('print', 'bandeja-and-recovery')}<span class="no">{t['pp_page']} 3</span></section>
+ <section class="pg"><h2>{t['pp_entries']}</h2><p class="tbaline">{t['pp_entries_d']}</p><h2>{t['contact_t']}</h2><p>{t['contact_d']}</p><span class="no">{t['pp_page']} 4</span></section>
 </div>
 {footer()}
 </main>"""
@@ -276,7 +278,7 @@ h1{font-weight:900;font-size:clamp(2.4rem,6.5vw,4.6rem);line-height:.98;margin:.
 .match .num{display:inline-grid;place-items:center;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--fg);color:#fff;font-size:1rem;flex:none}.match p{margin:0;padding:0 .8rem .8rem;color:var(--muted);font-size:.95rem}
 .round:last-child .match{border:3px solid var(--acc)}
 .trophy{display:block;width:2.6rem;margin:0 auto .4rem}
-.row2{display:grid;grid-template-columns:1fr 1.3fr;gap:2.5rem;margin-top:3.5rem;align-items:start}
+.row2{margin-top:3.5rem;max-width:52rem}.contact{margin-top:2.5rem}.contact h2{font-size:1.8rem;margin:0 0 .5rem;font-weight:900}.contact p{color:var(--muted)}
 .row2 h2{font-size:1.8rem;margin:0 0 .5rem;font-weight:900}
 .row2 p{color:var(--muted)}
 footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;font-size:.85rem;color:var(--muted)}
@@ -297,7 +299,8 @@ def draw(lang):
 <h1>{t['dr_h1']}</h1><p class="lede">{lede(t['dr_lede'])}</p>
 <div class="seed">{t['dr_seed']}</div>
 <ol class="bracket">{rounds}</ol>
-<div class="row2"><div><h2>{t['plays_t']}</h2><p>{t['plays_d']}</p><h2>{t['contact_t']}</h2><p>{t['contact_d']}</p></div><div>{play('broadcast', 'through-the-middle')}</div></div>
+<section class="row2"><h2>{t['plays_t']}</h2>{play('broadcast', 'through-the-middle')}</section>
+<section class="contact"><h2>{t['contact_t']}</h2><p>{t['contact_d']}</p></section>
 {footer()}
 </main>"""
     return page("draw", lang, f"{t['names'][3]}: Richard", t["ideas"][3], DR_CSS, body)
@@ -324,7 +327,7 @@ h1{font-size:clamp(2.2rem,6vw,3.8rem);line-height:1;margin:.8rem 0 .6rem;letter-
 .types li{border:2px solid var(--ink);border-radius:8px;padding:.35rem .9rem;font-weight:700}
 .types li:first-child{background:var(--ink);color:#fff}
 .stub{border-left:3px dashed #bbb;padding:2rem 1.2rem;display:flex;flex-direction:column;justify-content:space-between;gap:1rem;text-align:center}
-.stub .big{font-size:1.6rem;font-weight:900;line-height:1.1;text-decoration:none;color:var(--ink);border:3px solid var(--ink);border-radius:12px;padding:.7rem}
+.stub .big{font-size:1.4rem;font-weight:900;line-height:1.15;color:var(--ink);border:3px solid var(--ink);border-radius:12px;padding:.7rem}.toplays{font-weight:700}
 .bar{height:4.5rem;background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 4px,#111 4px 7px,transparent 7px 9px,#111 9px 10px,transparent 10px 13px)}
 .book{font-weight:700}
 .below{display:grid;grid-template-columns:1.3fr 1fr;gap:2rem;margin-top:2.5rem}
@@ -342,9 +345,10 @@ def ticket(lang):
 <div class="ticket">
  <div class="main"><span class="admit">{t['coach']}</span><h1>{t['tk_h1']}</h1><p class="lede">{t['coaching_d']}</p>
   <div class="fields">{f('tk_type', t['tk_t1'] + ' / ' + t['tk_t2'] + ' / ' + t['tk_t3'])}{f('tk_side', t['tk_side_v'])}{f('coach', 'Richard')}</div>
+  <p class="tbaline">{t['tk_side']}: {t['tk_side_x']}</p>
   <p class="tbaline">{t['tk_venue']}, {t['tk_time'].lower()}, {t['tk_price'].lower()}: {t['tba']}</p>
 </div>
- <div class="stub">{photo(t, 'pic')}<a class="big" href="#prog">{t['plays_t']} <span aria-hidden="true">&#8595;</span></a><div class="book">{t['tk_book']}</div></div>
+ <div class="stub">{photo(t, 'pic')}<div class="big">{t['tk_book']}</div><a class="toplays" href="#prog">{t['plays_t']} <span aria-hidden="true">&#8595;</span></a></div>
 </div>
 <div class="below"><div><h2 id="prog">{t['tk_prog']}</h2>{play('studio', 'back-glass-defence')}</div>
 <div><h2>{t['tk_terms']}</h2><p>{t['tk_terms_d']}</p><h2>{t['contact_t']}</h2><p>{t['contact_d']}</p></div></div>

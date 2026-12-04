@@ -87,7 +87,7 @@ h1{font-weight:900;font-size:clamp(2.4rem,6.5vw,4.6rem);line-height:.98;margin:.
 .match .num{display:inline-grid;place-items:center;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--fg);color:#fff;font-size:1rem;flex:none}.match p{margin:0;padding:0 .8rem .8rem;color:var(--muted);font-size:1rem}
 .round:last-child .match{border:3px solid var(--acc)}
 .trophy{display:block;width:2.6rem;margin:0 auto .4rem}
-.row2{display:grid;grid-template-columns:1fr 1.3fr;gap:2.5rem;margin-top:3.5rem;align-items:start}
+.row2{margin-top:3.5rem;max-width:52rem}.contact{margin-top:2.5rem}.contact h2{font-size:1.8rem;margin:0 0 .5rem;font-weight:900}.contact p{color:var(--muted)}
 .row2 h2{font-size:1.8rem;margin:0 0 .5rem;font-weight:900}
 .row2 p{color:var(--muted)}
 footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;font-size:1rem;color:var(--muted)}
@@ -121,7 +121,8 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;font-si
 <h1>El teu camí, ronda a ronda</h1><p class="lede">Cada ronda és un pas de l'entrenament, de la primera classe a competir.</p>
 <div class="seed">Entrenador: Richard. Detalls un cop acordats.</div>
 <ol class="bracket"><li class="round"><h2>Primera ronda</h2><div class="match"><h3><span class="num" aria-hidden="true">1</span>Primera classe</h3><p>Empunyadura, posició d'espera, les parets.</p></div></li><li class="round"><h2>Quarts de final</h2><div class="match"><h3><span class="num" aria-hidden="true">2</span>Tècnica</h3><p>Volees, la bandeja, jugar amb el vidre.</p></div></li><li class="round"><h2>Semifinal</h2><div class="match"><h3><span class="num" aria-hidden="true">3</span>Tàctica</h3><p>Pujar a la xarxa en parella; les jugades de sota.</p></div></li><li class="round"><h2>Final</h2><div class="match"><svg class="trophy" viewBox="0 0 40 40" aria-hidden="true"><path d="M10 4h20v8a10 10 0 0 1-20 0zM10 8H4a6 6 0 0 0 7 8M30 8h6a6 6 0 0 1-7 8M17 22h6v7h-6zM12 30h16v5H12z" fill="#ff5a1f"/></svg><h3><span class="num" aria-hidden="true">4</span>Competició</h3><p>Joc de partit i preparació de tornejos.</p></div></li></ol>
-<div class="row2"><div><h2>Jugades</h2><p>Jugades animades per veure pas a pas. De moment, exemples de la biblioteca de Padel Studio, no jugades de Richard.</p><h2>Contacte</h2><p>Una manera pública de contactar amb Richard, quan Richard en triï una. Cap dada privada en aquest web.</p></div><div><div data-padel-play="through-the-middle" data-theme="broadcast" data-view="top"></div></div></div>
+<section class="row2"><h2>Jugades</h2><div data-padel-play="through-the-middle" data-theme="broadcast" data-view="top"></div></section>
+<section class="contact"><h2>Contacte</h2><p>Una manera pública de contactar amb Richard, quan Richard en triï una. Cap dada privada en aquest web.</p></section>
 <footer>
 <nav class="site-links" aria-label="About this site">
   <a href="/start/">Start here</a>

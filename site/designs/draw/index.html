@@ -87,7 +87,7 @@ h1{font-weight:900;font-size:clamp(2.4rem,6.5vw,4.6rem);line-height:.98;margin:.
 .match .num{display:inline-grid;place-items:center;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--fg);color:#fff;font-size:1rem;flex:none}.match p{margin:0;padding:0 .8rem .8rem;color:var(--muted);font-size:1rem}
 .round:last-child .match{border:3px solid var(--acc)}
 .trophy{display:block;width:2.6rem;margin:0 auto .4rem}
-.row2{display:grid;grid-template-columns:1fr 1.3fr;gap:2.5rem;margin-top:3.5rem;align-items:start}
+.row2{margin-top:3.5rem;max-width:52rem}.contact{margin-top:2.5rem}.contact h2{font-size:1.8rem;margin:0 0 .5rem;font-weight:900}.contact p{color:var(--muted)}
 .row2 h2{font-size:1.8rem;margin:0 0 .5rem;font-weight:900}
 .row2 p{color:var(--muted)}
 footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;font-size:1rem;color:var(--muted)}
@@ -121,7 +121,8 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;font-si
 <h1>Your path, round by round</h1><p class="lede">Each round is one step of coaching, from first lesson to competing.</p>
 <div class="seed">Coach: Richard. Details once agreed.</div>
 <ol class="bracket"><li class="round"><h2>Round 1</h2><div class="match"><h3><span class="num" aria-hidden="true">1</span>First lesson</h3><p>Grip, ready position, the walls.</p></div></li><li class="round"><h2>Quarter-final</h2><div class="match"><h3><span class="num" aria-hidden="true">2</span>Technique</h3><p>Volleys, the bandeja, playing off the glass.</p></div></li><li class="round"><h2>Semi-final</h2><div class="match"><h3><span class="num" aria-hidden="true">3</span>Tactics</h3><p>Taking the net as a pair; the plays below.</p></div></li><li class="round"><h2>Final</h2><div class="match"><svg class="trophy" viewBox="0 0 40 40" aria-hidden="true"><path d="M10 4h20v8a10 10 0 0 1-20 0zM10 8H4a6 6 0 0 0 7 8M30 8h6a6 6 0 0 1-7 8M17 22h6v7h-6zM12 30h16v5H12z" fill="#ff5a1f"/></svg><h3><span class="num" aria-hidden="true">4</span>Competition</h3><p>Match play and preparing for tournaments.</p></div></li></ol>
-<div class="row2"><div><h2>Plays</h2><p>Animated plays to step through. For now, examples from the Padel Studio library, not Richard's own.</p><h2>Get in touch</h2><p>A public way to reach Richard, added once Richard chooses one. No private details on this site.</p></div><div><div data-padel-play="through-the-middle" data-theme="broadcast" data-view="top"></div></div></div>
+<section class="row2"><h2>Plays</h2><div data-padel-play="through-the-middle" data-theme="broadcast" data-view="top"></div></section>
+<section class="contact"><h2>Get in touch</h2><p>A public way to reach Richard, added once Richard chooses one. No private details on this site.</p></section>
 <footer>
 <nav class="site-links" aria-label="About this site">
   <a href="/start/">Start here</a>
