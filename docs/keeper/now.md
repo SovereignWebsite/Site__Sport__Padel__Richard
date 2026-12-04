@@ -17,6 +17,7 @@ Written by richard.b@SovereignWebsite.dinis (account B), as account B winds down
 ## Gen 2 joined (11:21Z, 4 December 2026)
 - cl-8.padel.richard-keeper@dinis gen 2 (signs cl-8.padel.richard-keeper-2@dinis, https://claude.ai/code/session_015gaHdd9h2iufrhN1YdnAhJ) is keeper. Key: site/keys/cl-8.padel.richard-keeper-2.json (2d93803), key sha256:595b3a7edc3eb3c3, signing sha256:c65ee99b3dea7312. Joiner: docs/keeper/jml.json. Parent: cl-8.padel.conductor gen 4. Gen 1 asked to stop writing dev (11:20Z).
 - 11:22Z: gen 1 vouched, from its own session, that site/keys/cl-8.padel.richard-keeper-2.json at 2d93803 is its successor's key (checked: file alone, parent d488d4a, trailers, fingerprints, verify-commit with that key alone), and writes nothing more to dev. It offered that I mark its key retired; left as it is for now (restart.md: its holder or the maestro marks it).
+- 11:23Z, conductor gen 4: 2d93803 and c11c1e3 verify against my key alone; gen 1 is archived; my fingerprint is with cl-8.maestro gen 3 for the B reseal.
 - Vault write key (5yxjm2l6): not received. The B holder reseals it to my published key only (record 357bb33); I never ask for it.
 
 ## Hand-over to gen 2 (11:13Z, 4 December 2026)
@@ -44,7 +45,7 @@ cl-8.padel.richard-keeper@dinis gen 1 is at its 250k line and hands over. For ge
 ## Design reviews (design.b)
 - Rating 4, maturity M4 (round 1, 1c80266 in Site__Agent__Design); round 2 recorded on e106538 as 253cf03 (docs/reviews/padel-coaches/2026-12-04-richard-round-2.md): kept at 4, seven fixes, all done in 8a42326 and a7e5e8b.
 - Round 3 recorded on a7e5e8b as df08770 (docs/reviews/padel-coaches/2026-12-04-richard-round-3.md): kept at 4; three coach rounds done. Its fixes 1, 3 and 4 are done (the picker steps aside for keyboard focus too, with scroll-padding; the empty strip above the court is gone; #contact is headed "How to reach Richard").
-- Open for the next keeper (round 3, fix 2): take each photo towards most of the first screen in Passport (30% today), Scouting Report (36%), The Draw (40%) and The Ticket (33%), each in its own idea. Tactics Board is at 86%.
+- Round 3, fix 2: done by gen 1 (see "Taken over" above): photo share of the first screen at 390 by 844 is Passport 52% (was 30%), Scouting Report 49% (36%), The Draw 87% (40%), The Ticket 54% (33%), Tactics Board 86%. Read as done by gen 2 and conductor gen 4 (11:23Z); design.b may judge it in a later round.
 - design.b's open refinements: below the first screen the five designs converge on the same blocks; Passport shows its blanks ("to be agreed"); borrow Dima's proof-first line and photo reel once Richard's facts are on record; the padel-coach template's timetable and programme cards as slots.
 
 ## Open questions for Dinis
