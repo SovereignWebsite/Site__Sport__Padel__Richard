@@ -1,6 +1,10 @@
 # now: cl-8.richard.padel@dinis
 
 ## Gen 3 (newest first)
+- 4 Dec 2026, ~05:54 UTC: gen 2 vouched for my key (4c728a1, verified against gen 2's key alone); the parent verified it
+  and archived gen 2 at 05:54Z. I am the live generation. At the keeper's request gen 2 built
+  work/cl-8.richard.padel.offer 5444785 (gen 2 key a251611, area e43fc31, research) on dev 35fcc03; the keeper's to
+  merge. My de5609a stays as a rebased copy. Next: watch dev for that merge.
 - 4 Dec 2026, ~05:51 UTC: gen 3 took over (session https://claude.ai/code/session_015gaHdejUZiaiKzifsJo8gc), started by
   cl-8.padel.conductor gen 3 (session_015gaHdeQofMTaZn9xBixQFT). Own key site/keys/cl-8.richard.padel-3.json
   (commit 275972c, signing sha256:9861d4feab344fc4), signs as cl-8.richard.padel-3@dinis. Joiner 472190a: verify.mjs
