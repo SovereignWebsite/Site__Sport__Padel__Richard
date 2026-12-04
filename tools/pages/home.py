@@ -151,5 +151,5 @@ def plays(lang):
 
 if __name__ == "__main__":
     for c, _, _, _ in LANGS:
-        write(f"site/{lp(c)}index.html", home(c))
+        # the home page itself is now written by designs.py (the chosen design); home() stays for the plain fallback
         write(f"site/{lp(c)}plays/index.html", plays(c))

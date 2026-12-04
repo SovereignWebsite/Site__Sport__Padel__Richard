@@ -12,6 +12,7 @@ LANGS = [  # (code, hreflang, path segment, name in its own language)
 
 T = {
 "en": dict(
+    draft='Draft: Richard has not yet seen or agreed these words. This page is one of five designs.', choose='Choose a design', is_home='now the home page',
     note="Design preview. The words are placeholder: nothing here is a claim about Richard.", compare="All five designs", lang="Language",
     tba="to be agreed", coach="Padel coach",
     coaching_t="Coaching", coaching_d="What Richard offers, for whom and where, in Richard's own words once agreed.",
@@ -49,6 +50,7 @@ T = {
            "Booking first: one ticket with everything a player needs to book a session."],
 ),
 "es": dict(
+    draft='Borrador: Richard aún no ha visto ni aprobado este texto. Esta página es uno de cinco diseños.', choose='Elige un diseño', is_home='ahora es la página de inicio',
     note="Vista previa de diseño. El texto es provisional: nada de lo que aparece aquí es una afirmación sobre Richard.", compare="Los cinco diseños", lang="Idioma",
     tba="por acordar", coach="Entrenador de pádel",
     coaching_t="Entrenamientos", coaching_d="Qué ofrece Richard, para quién y dónde, con sus propias palabras una vez acordado.",
@@ -86,6 +88,7 @@ T = {
            "Primero la reserva: una entrada con todo lo que un jugador necesita para reservar."],
 ),
 "ca": dict(
+    draft='Esborrany: Richard encara no ha vist ni aprovat aquest text. Aquesta pàgina és un de cinc dissenys.', choose='Tria un disseny', is_home="ara és la pàgina d'inici",
     note="Previsualització del disseny. El text és provisional: res del que hi ha aquí és una afirmació sobre Richard.", compare="Els cinc dissenys", lang="Idioma",
     tba="per acordar", coach="Entrenador de pàdel",
     coaching_t="Entrenaments", coaching_d="Què ofereix Richard, per a qui i on, amb les seves pròpies paraules un cop acordat.",
@@ -123,6 +126,7 @@ T = {
            "Primer la reserva: una entrada amb tot el que un jugador necessita per reservar."],
 ),
 "es-ar": dict(
+    draft='Borrador: Richard todavía no vio ni aprobó este texto. Esta página es uno de cinco diseños.', choose='Elegí un diseño', is_home='ahora es la página de inicio',
     note="Vista previa de diseño. El texto es provisorio: nada de lo que aparece acá es una afirmación sobre Richard.", compare="Los cinco diseños", lang="Idioma",
     tba="a definir", coach="Entrenador de pádel",
     coaching_t="Entrenamientos", coaching_d="Qué ofrece Richard, para quién y dónde, con sus propias palabras cuando esté acordado.",
@@ -160,6 +164,7 @@ T = {
            "Primero la reserva: una entrada con todo lo que un jugador necesita para reservar."],
 ),
 "es-mx": dict(
+    draft='Borrador: Richard aún no ha visto ni aprobado este texto. Esta página es uno de cinco diseños.', choose='Elige un diseño', is_home='ahora es la página de inicio',
     note="Vista previa del diseño. El texto es provisional: nada de lo que aparece aquí es una afirmación sobre Richard.", compare="Los cinco diseños", lang="Idioma",
     tba="por definir", coach="Entrenador de pádel",
     coaching_t="Entrenamiento", coaching_d="Qué ofrece Richard, para quién y dónde, en sus propias palabras una vez acordado.",

@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La pizarra: Richard</title>
 <meta name="description" content="Primero el método: las jugadas encabezan la página, a tiza, y cada sección es un ejercicio.">
-<meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Richard, padel coach">
 <meta property="og:locale" content="es_ES">
@@ -49,7 +48,7 @@ footer a,main a{overflow-wrap:anywhere}
 footer a,main a{overflow-wrap:anywhere}
 .preview{font:14px/1.5 system-ui,sans-serif;padding:.55rem 1rem;display:flex;flex-wrap:wrap;gap:.3rem 1rem;justify-content:center;align-items:center;text-align:center}
 .preview{padding-right:10rem}@media (max-width:40rem){.preview{padding:2.7rem 1rem .6rem}}
-.preview p{margin:0}.langs{display:flex;flex-wrap:wrap;gap:.2rem .7rem;justify-content:center}.langs a[aria-current]{font-weight:700;text-decoration:none}
+.preview p{margin:0}.preview .choose{font-weight:700;white-space:nowrap}.langs{display:flex;flex-wrap:wrap;gap:.2rem .7rem;justify-content:center}.langs a[aria-current]{font-weight:700;text-decoration:none}
 .site-links{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin-bottom:.8rem;font-size:.95rem}.site-links a{font-weight:600}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 :root{--bg:#20362c;--fg:#f2efe5;--muted:#d0d4c8;--chalk:#f4d56a;--line:rgba(242,239,229,.28);--family-fg:#d7dbcf;--family-fg-strong:#fff;--family-bg:#20362c;--family-top:2.2rem}
@@ -58,7 +57,7 @@ a{color:var(--chalk)}.preview{background:#162820;color:var(--muted)}
 .hand{font-family:"Chalkboard SE","Bradley Hand","Segoe Print","Comic Sans MS",cursive}
 main{max-width:66rem;margin:0 auto;padding:2.5rem 1.25rem 3rem}
 .tray{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.5rem;border-bottom:3px solid #7a5534;padding-bottom:.6rem}
-.tray b{font-weight:400;font-size:1.25rem}.tray span{color:var(--chalk)}
+.tray b{font-weight:400;font-size:1.25rem}.bnav{display:flex;gap:1.2rem;margin-right:auto;margin-left:1.5rem;font-family:system-ui,sans-serif;font-size:.95rem}.tray span{color:var(--chalk)}
 .hero{display:grid;grid-template-columns:1fr 1.35fr;gap:2.5rem;align-items:center;padding:2.5rem 0}
 h1{font-weight:400;font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.05;margin:.2rem 0 1rem}
 h1 u{text-decoration:none;background:linear-gradient(transparent 80%,rgba(244,213,106,.6) 80%,rgba(244,213,106,.6) 90%,transparent 90%)}
@@ -91,9 +90,9 @@ footer{border-top:3px solid #7a5534;margin-top:3rem;padding-top:1rem;font:.85rem
     <li><a href="https://newsroom.sgit.ai/">Newsroom</a></li>
   </ul>
 </details>
-<aside class="preview" aria-label="Los cinco diseños"><p>Vista previa de diseño. El texto es provisional: nada de lo que aparece aquí es una afirmación sobre Richard. <a href="/designs/es/">Los cinco diseños</a></p><nav class="langs" aria-label="Idioma"><a href="/designs/board/" hreflang="en-GB" lang="en-GB">English</a> <a href="/designs/board/es/" hreflang="es-ES" lang="es-ES" aria-current="page">Español</a> <a href="/designs/board/ca/" hreflang="ca" lang="ca">Català</a> <a href="/designs/board/es-ar/" hreflang="es-AR" lang="es-AR">Español (Argentina)</a> <a href="/designs/board/es-mx/" hreflang="es-MX" lang="es-MX">Español (México)</a></nav></aside>
+<aside class="preview" aria-label="Los cinco diseños"><p>Borrador: Richard aún no ha visto ni aprobado este texto. Esta página es uno de cinco diseños. <a class="choose" href="/designs/es/">Elige un diseño</a></p><nav class="langs" aria-label="Idioma"><a href="/designs/board/" hreflang="en-GB" lang="en-GB">English</a> <a href="/designs/board/es/" hreflang="es-ES" lang="es-ES" aria-current="page">Español</a> <a href="/designs/board/ca/" hreflang="ca" lang="ca">Català</a> <a href="/designs/board/es-ar/" hreflang="es-AR" lang="es-AR">Español (Argentina)</a> <a href="/designs/board/es-mx/" hreflang="es-MX" lang="es-MX">Español (México)</a></nav></aside>
 <main id="main">
-<div class="tray"><b>Richard</b><span class="hand">La sesión de hoy</span></div>
+<div class="tray"><b>Richard</b><nav class="bnav" aria-label="Richard"><a href="/es/plays/">Jugadas</a><a href="/designs/es/">Elige un diseño</a></nav><span class="hand">La sesión de hoy</span></div>
 <div class="hero">
   <div><p class="hand" style="color:var(--chalk);margin:0">Entrenador de pádel</p><h1>Cada punto empieza en la <u>pizarra</u></h1><p class="lede">Este diseño es la pizarra táctica del entrenador. Primero las jugadas; las palabras, después, a tiza.</p></div>
   <div><h2 class="sr">En la pizarra: sacar y subir a la red</h2><div data-padel-play="serve-and-move-in" data-theme="chalk" data-view="top"></div><p class="cap hand">En la pizarra: sacar y subir a la red. Una jugada de ejemplo de la biblioteca de Padel Studio, no una de Richard.</p></div>

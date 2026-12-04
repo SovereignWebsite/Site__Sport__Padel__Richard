@@ -13,12 +13,17 @@ SLUGS = ["board", "passport", "scouting", "draw", "ticket"]
 BASE_CSS = """footer a,main a{overflow-wrap:anywhere}
 .preview{font:14px/1.5 system-ui,sans-serif;padding:.55rem 1rem;display:flex;flex-wrap:wrap;gap:.3rem 1rem;justify-content:center;align-items:center;text-align:center}
 .preview{padding-right:10rem}@media (max-width:40rem){.preview{padding:2.7rem 1rem .6rem}}
-.preview p{margin:0}.langs{display:flex;flex-wrap:wrap;gap:.2rem .7rem;justify-content:center}.langs a[aria-current]{font-weight:700;text-decoration:none}
+.preview p{margin:0}.preview .choose{font-weight:700;white-space:nowrap}.langs{display:flex;flex-wrap:wrap;gap:.2rem .7rem;justify-content:center}.langs a[aria-current]{font-weight:700;text-decoration:none}
 .site-links{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin-bottom:.8rem;font-size:.95rem}.site-links a{font-weight:600}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}"""
 
 
-def path(slug, lang):
+HOME = "board"  # the design the home page uses until Richard chooses
+
+
+def path(slug, lang, home=False):
+    if home:
+        return dict((c, p) for c, _, p, _ in LANGS)[lang]
     lp = dict((c, p) for c, _, p, _ in LANGS)[lang]
     return f"designs/{slug}/{lp}" if slug else f"designs/{lp}"
 
@@ -27,25 +32,25 @@ def hl(lang):
     return dict((c, h) for c, h, _, _ in LANGS)[lang]
 
 
-def preview(t, slug, lang):
-    links = " ".join(f'<a href="/{path(slug, c)}" hreflang="{h}" lang="{h}"{" aria-current=\"page\"" if c == lang else ""}>{n}</a>' for c, h, _, n in LANGS)
-    return (f'<aside class="preview" aria-label="{t["compare"]}"><p>{t["note"]} <a href="/{path("", lang)}">{t["compare"]}</a></p>'
+def preview(t, slug, lang, home=False):
+    links = " ".join(f'<a href="/{path(slug, c, home)}" hreflang="{h}" lang="{h}"{" aria-current=\"page\"" if c == lang else ""}>{n}</a>' for c, h, _, n in LANGS)
+    return (f'<aside class="preview" aria-label="{t["compare"]}"><p>{t["draft"]} <a class="choose" href="/{path("", lang)}">{t["choose"]}</a></p>'
             f'<nav class="langs" aria-label="{t["lang"]}">{links}</nav></aside>')
 
 
-def alts(slug):
-    return [(h, path(slug, c)) for c, h, _, _ in LANGS]
+def alts(slug, home=False):
+    return [(h, path(slug, c, home)) for c, h, _, _ in LANGS]
 
 
 def play(theme, pid="serve-and-move-in"):
     return f'<div data-padel-play="{pid}" data-theme="{theme}" data-view="top"></div>'
 
 
-def page(slug, lang, title, desc, css, body):
+def page(slug, lang, title, desc, css, body, home=False):
     t = T[lang]
     card = f"{U}assets/share/design-{slug}.jpg" if os.path.exists(f"site/assets/share/design-{slug}.jpg") else None
-    return (head(title, desc, path(slug, lang), BASE_CSS + "\n" + css, lang=hl(lang), noindex=True, alternates=alts(slug), image=card, image_alt=f"Design preview: {title}")
-            + f'<body class="d-{slug}">\n<a class="skip" href="#main">{SKIP[lang]}</a>\n{FAMILY}\n{preview(t, slug, lang)}\n{body}\n{EMBED}\n</body>\n</html>\n')
+    return (head(title, desc, path(slug, lang, home), BASE_CSS + "\n" + css, lang=hl(lang), alternates=alts(slug, home), image=card, image_alt=f"Design preview: {title}")
+            + f'<body class="d-{slug}">\n<a class="skip" href="#main">{SKIP[lang]}</a>\n{FAMILY}\n{preview(t, slug, lang, home)}\n{body}\n{EMBED}\n</body>\n</html>\n')
 
 
 def court_svg(cls, label):
@@ -61,7 +66,7 @@ a{color:var(--chalk)}.preview{background:#162820;color:var(--muted)}
 .hand{font-family:"Chalkboard SE","Bradley Hand","Segoe Print","Comic Sans MS",cursive}
 main{max-width:66rem;margin:0 auto;padding:2.5rem 1.25rem 3rem}
 .tray{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.5rem;border-bottom:3px solid #7a5534;padding-bottom:.6rem}
-.tray b{font-weight:400;font-size:1.25rem}.tray span{color:var(--chalk)}
+.tray b{font-weight:400;font-size:1.25rem}.bnav{display:flex;gap:1.2rem;margin-right:auto;margin-left:1.5rem;font-family:system-ui,sans-serif;font-size:.95rem}.tray span{color:var(--chalk)}
 .hero{display:grid;grid-template-columns:1fr 1.35fr;gap:2.5rem;align-items:center;padding:2.5rem 0}
 h1{font-weight:400;font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.05;margin:.2rem 0 1rem}
 h1 u{text-decoration:none;background:linear-gradient(transparent 80%,rgba(244,213,106,.6) 80%,rgba(244,213,106,.6) 90%,transparent 90%)}
@@ -75,12 +80,12 @@ footer{border-top:3px solid #7a5534;margin-top:3rem;padding-top:1rem;font:.85rem
 @media (max-width:50rem){.hero{grid-template-columns:1fr}.drills li{grid-template-columns:1fr}}"""
 
 
-def board(lang):
+def board(lang, home=False):
     t = T[lang]
     drills = "".join(f'<li><div class="n hand">{t["pz_drill"]} {i}</div><div><h2>{t[k + "_t"]}</h2><p>{t[k + "_d"]}</p></div></li>'
                      for i, k in enumerate(["coaching", "plays", "contact"], 1))
     body = f"""<main id="main">
-<div class="tray"><b>Richard</b><span class="hand">{t['pz_kicker']}</span></div>
+<div class="tray"><b>Richard</b><nav class="bnav" aria-label="Richard"><a href="/{path('', lang, True)}plays/">{t['plays_t']}</a><a href="/{path('', lang)}">{t['choose']}</a></nav><span class="hand">{t['pz_kicker']}</span></div>
 <div class="hero">
   <div><p class="hand" style="color:var(--chalk);margin:0">{t['coach']}</p><h1>{t['pz_h1'].replace(t['pz_h1'].split()[-1], '<u>' + t['pz_h1'].split()[-1] + '</u>')}</h1><p class="lede">{t['pz_lede']}</p></div>
   <div><h2 class="sr">{t['pz_board']}</h2>{play('chalk')}<p class="cap hand">{t['pz_board']}. {t['illus']}</p></div>
@@ -88,6 +93,8 @@ def board(lang):
 <ol class="drills">{drills}</ol>
 {footer()}
 </main>"""
+    if home:
+        return page("board", lang, f"Richard, {t['coach'][0].lower() + t['coach'][1:]}", t["ideas"][0], BOARD_CSS, body, home=True)
     return page("board", lang, f"{T[lang]['names'][0]}: Richard", t["ideas"][0], BOARD_CSS, body)
 
 
@@ -326,7 +333,7 @@ def thumb(s, lang, i, t):
 def index(lang):
     t = T[lang]
     cards = "".join(f'<li><a class="card" href="/{path(s, lang)}">{thumb(s, lang, i, t)}'
-                    f'<span class="txt"><strong>{i + 1}. {t["names"][i]}</strong><span class="d">{t["ideas"][i]}</span></span></a></li>' for i, s in enumerate(SLUGS))
+                    f'<span class="txt"><strong>{i + 1}. {t["names"][i]}{" (" + t["is_home"] + ")" if s == HOME else ""}</strong><span class="d">{t["ideas"][i]}</span></span></a></li>' for i, s in enumerate(SLUGS))
     body = f"""<main id="main">
 <div class="mark">{t['ix_mark']}</div><h1>{t['ix_h1']}</h1>
 <p>{t['ix_lede']}</p><p>{t['ix_pick']}</p>
@@ -335,7 +342,7 @@ def index(lang):
 <p>As data: <a href="/designs/designs.json">designs.json</a>. Each design has its own link preview card.</p>
 {footer()}
 </main>"""
-    html = head(t["ix_h1"], t["ix_lede"][:150], path("", lang), BASE_CSS + "\n" + IX_CSS, lang=hl(lang), noindex=True, alternates=alts(""))
+    html = head(t["ix_h1"], t["ix_lede"][:150], path("", lang), BASE_CSS + "\n" + IX_CSS, lang=hl(lang), alternates=alts(""))
     return html + f'<body>\n<a class="skip" href="#main">{SKIP[lang]}</a>\n{FAMILY}\n{preview(t, "", lang)}\n{body}\n</body>\n</html>\n'
 
 
@@ -356,5 +363,6 @@ if __name__ == "__main__":
         shutil.rmtree(f"site/designs/{old}", ignore_errors=True)
     for c, _, _, _ in LANGS:
         write(f"site/{path('', c)}index.html", index(c))
+        write(f"site/{path('', c, True)}index.html", board(c, home=True))
         for slug, fn in zip(SLUGS, [board, passport, scouting, draw, ticket]):
             write(f"site/{path(slug, c)}index.html", fn(c))
