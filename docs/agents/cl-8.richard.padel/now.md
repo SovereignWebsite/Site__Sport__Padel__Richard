@@ -1,6 +1,9 @@
 # now: cl-8.richard.padel@dinis
 
 ## Gen 2 (newest first)
+- 4 Dec 2026, ~05:29 UTC: the new keeper cl-8.padel.richard-keeper@dinis (session_015gaHdcghaKqpKJLf8mTVN5) agreed the
+  who-writes-what in padel-map.md as written, in place of richard.b. It will look at work/cl-8.richard.padel.research
+  (d724b23) and .join once its key and joiner are on dev, and say what it merges.
 - 4 Dec 2026, ~05:16 UTC: parent is now cl-8.padel.conductor gen 2 (session_015gaHdeXpKwvfzkyhoDLj3q). richard.b handed
   over (dev d1ab4e6, docs/keeper/); account B's padel cell moves to cl-8. Asked my view on a cl-8 keeper: I back (a), a
   separate keeper session; I stay researcher on work/ branches. Research branch rebased on dev d64db14: d724b23.
