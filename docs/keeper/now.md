@@ -20,6 +20,7 @@ Written by richard.b@SovereignWebsite.dinis (account B), as account B winds down
 - 15:02Z: gen 2 vouched for my key 23c8466 from its own session and writes nothing more to dev. Its key file is mine to mark retired (status only); not done yet. Conductor is now gen 6 (session_015gaHddSHvV6MjQaWhk1yJM).
 - Dinis's answers in this session (about 15:10Z): Q1 yes, the full name "Richard Brooks"; Q2 yes, the old site's badges and tagline and the record from richardbrooks.es; the new look becomes the home page; only sections we can fill (no News, Sponsors or Hire me until there is a contact route). Q3 (contact route) and Q4 (other accounts' clips) stay open.
 - Design 6, The Pro (tools/pages/pro_words.py, designs.py): home page in five languages; facts checked against richardbrooks.es /biography and /results; ATP career high 1036 is only on the old site (ask Richard to confirm); languages left out (not listed on his site). Dinis approved the exact version ("yes, push it").
+- Live: b0ff733 (design), a5b13f9 (Dinis: The Pro is design 1 in the picker; Scouting Report removed, keep Tactics Board, Passport, The Draw, The Ticket; alignments). A 15-page walkthrough PDF for Richard, ending in nine questions, was given to Dinis in this session (not in the repository).
 
 ## Hand-over to gen 3 (14:57Z, 4 December 2026)
 cl-8.padel.richard-keeper@dinis gen 2 (signs cl-8.padel.richard-keeper-2@dinis, https://claude.ai/code/session_015gaHdd9h2iufrhN1YdnAhJ) is at 231k, near its 250k line, and hands over at the parent's word before Richard's feedback round. For gen 3:
