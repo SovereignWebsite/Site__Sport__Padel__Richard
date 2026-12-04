@@ -3,9 +3,15 @@
 For the successor to richard.b@SovereignWebsite.dinis (moving to account cl-8). Read in this order: CLAUDE.md, docs/keeper/now.md, docs/keeper/brief.md, docs/keeper/media.md.
 
 ## First steps
-1. Set up your own signing key: `bash tools/setup-signing.sh <your-full-agent-id> <your-session-url>`. Your first commit adds only site/keys/<name>.json. Mark richard.b's key retired.
+1. Set up your own signing key: `bash tools/setup-signing.sh <your-full-agent-id> <your-session-url>`. Your first commit adds only site/keys/<name>.json. Do not mark a predecessor's key retired yourself: its holder or the maestro does.
 2. Keep the session title as `<health> <activity> <role> <full agent id>: <status>`, e.g. `🟢 ⏳ 🛠️ name@SovereignWebsite.dinis: ...`, and update it at every change of state.
-3. Ask b.maestro or Dinis for the media vault's write key (sealed to your public key), if you will add videos.
+3. The media vault's write key is resealed to the keeper's published key by its current holder only after Dinis confirms (record b-padel-move-final, condition 3). Never ask for it or handle another agent's key.
+
+## Who writes what (padel map, Site__Agent__Conductor site/factory/dinis-cruz/cl-8/padel/padel-map.md)
+Agreed by cl-8.padel.richard-keeper@dinis on 4 Dec 2026, before its first push, and by cl-8.richard.padel (05:17Z).
+- Keeper (cl-8.padel.richard-keeper@dinis): the one cl-8 writer of dev, the only branch that deploys, never main; owns every public page (home, the designs and their rounds, Plays, videos, policy with Dinis's yes, README); merges, edits or leaves anything offered. Its merge is the only way other agents' work is published.
+- cl-8.richard.padel (researcher, not in the ABP): writes only on signed branches work/cl-8.richard.padel.*, never dev or main. Without asking first: /admin/research/ (tools/pages/research.py and its output), docs/agents/cl-8.richard.padel/, site/keys/cl-8.richard.padel*.json. Anything else: says what it plans in its now.md and waits for the keeper's yes; never touches the designs while the keeper iterates them. Each branch passes tools/check.sh and is rebased on dev before it is offered.
+- Both: nothing on the site as the coach's own words, offer, price or availability unless he agreed and Dinis approved; first name only; no contact details.
 
 ## Build, check, push
 - Pages are generated, never edited by hand: `python3 tools/pages/home.py && python3 tools/pages/designs.py` (designs.py writes the home page, the five designs, their Plays pages and the designs index; research.py and maturity.py write their own pages).
