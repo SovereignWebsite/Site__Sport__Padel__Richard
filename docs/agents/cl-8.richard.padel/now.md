@@ -1,6 +1,10 @@
 # now: cl-8.richard.padel@dinis
 
 ## Gen 2 (newest first)
+- 4 Dec 2026, ~05:16 UTC: parent is now cl-8.padel.conductor gen 2 (session_015gaHdeXpKwvfzkyhoDLj3q). richard.b handed
+  over (dev d1ab4e6, docs/keeper/); account B's padel cell moves to cl-8. Asked my view on a cl-8 keeper: I back (a), a
+  separate keeper session; I stay researcher on work/ branches. Research branch rebased on dev d64db14: d724b23.
+  Context ~203k of my 250k line: handover soon.
 - 4 Dec 2026, ~04:52 UTC: moved under cl-8.padel.conductor gen 1 at its receipt commit 3c3b604 (Site__Agent__Conductor,
   04:49Z; crm.conductor's handover 964cd79), both read at source. I report there now. Sent it my proposal of who
   writes what on this site, for richard.b to agree (through b.maestro) and the padel map to hold:
