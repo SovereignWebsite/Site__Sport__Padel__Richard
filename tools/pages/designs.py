@@ -49,7 +49,7 @@ def preview(t, slug, lang, home=False):
     cur = slug if slug else None
     cards = "".join(
         f'<li><a href="/{path(d, lang, home and d == HOME)}"{" aria-current=\"page\"" if d == cur else ""}>'
-        f'<img src="/assets/designs/{d}-{lang}.jpg" width="960" height="600" alt="" loading="lazy" decoding="async"><span>{t["names"][i]}</span></a></li>'
+        f'<img src="/assets/designs/{d}-{lang}.jpg" width="960" height="600" alt="" loading="lazy" decoding="async"><span>{i + 1}. {t["names"][i]}</span></a></li>'
         for i, d in enumerate(SLUGS))
     links = "".join(f'<li><a href="/{path(slug, c, home)}" hreflang="{h}" lang="{h}"{" aria-current=\"page\"" if c == lang else ""}>{n}</a></li>' for c, h, _, n in LANGS)
     cur_name = dict((c, n) for c, _, _, n in LANGS)[lang]
@@ -61,6 +61,12 @@ def preview(t, slug, lang, home=False):
 
 def alts(slug, home=False):
     return [(h, path(slug, c, home)) for c, h, _, _ in LANGS]
+
+
+def lede(x):
+    """design.b round 2: no "This design is a..." framing; keep what follows the colon."""
+    x = x.split(": ", 1)[1] if ": " in x else x
+    return x[0].upper() + x[1:]
 
 
 def play(theme, pid="serve-and-move-in"):
@@ -81,7 +87,7 @@ def court_svg(cls, label):
 
 
 # ------------------------------------------------------------------ 1. Tactics board: the method leads
-BOARD_CSS = """:root{--bg:#20362c;--fg:#f2efe5;--muted:#d0d4c8;--chalk:#f4d56a;--line:rgba(242,239,229,.28);--family-fg:#d7dbcf;--family-fg-strong:#fff;--family-bg:#20362c;--family-top:2.2rem}
+BOARD_CSS = """:root{--bg:#20362c;--fg:#f6f3ea;--muted:#ebeee5;--chalk:#f4d56a;--line:rgba(242,239,229,.28);--family-fg:#d7dbcf;--family-fg-strong:#fff;--family-bg:#20362c;--family-top:2.2rem}
 body{color:var(--fg);font:18px/1.65 Georgia,"Iowan Old Style",serif;background:radial-gradient(ellipse at 20% 0%,#2b4a3d,transparent 55%),radial-gradient(ellipse at 90% 100%,#284437,transparent 50%),var(--bg)}
 a{color:var(--chalk)}.preview{background:#162820;color:var(--muted)}
 .hand{font-family:"Chalkboard SE","Bradley Hand","Segoe Print","Comic Sans MS",cursive}
@@ -108,8 +114,8 @@ def board(lang, home=False):
     body = f"""<main id="main">
 <div class="tray"><b>Richard</b><nav class="bnav" aria-label="Richard"><a href="/{path('', lang, True)}plays/">{t['plays_t']}</a><a href="/{path('', lang)}">{t['choose']}</a></nav><span class="hand">{t['pz_kicker']}</span></div>
 <div class="hero">
-  <div><p class="hand" style="color:var(--chalk);margin:0">{t['coach']}</p><h1>{t['pz_h1'].replace(t['pz_h1'].split()[-1], '<u>' + t['pz_h1'].split()[-1] + '</u>')}</h1><p class="lede">{t['pz_lede']}</p></div>
-  <div>{play('chalk')}<p class="cap hand">{t['pz_board']}. {t['illus']}</p></div>
+  <div><p class="hand" style="color:var(--chalk);margin:0">{t['coach']}</p><h1>{t['pz_h1'].replace(t['pz_h1'].split()[-1], '<u>' + t['pz_h1'].split()[-1] + '</u>')}</h1><p class="lede">{t['coaching_d']}</p></div>
+  <div>{play('chalk')}<p class="cap hand">{t['pz_board']}</p></div>
 </div>
 <ol class="drills">{drills}</ol>
 {footer()}
@@ -131,7 +137,7 @@ main{max-width:64rem;margin:0 auto;padding:2rem 1rem 3rem}
 .cover svg{width:5rem;height:auto}.cover .cs{fill:none}.cover .cl{fill:none;stroke:#e9c97a;stroke-width:2}.cover .cn{stroke:#e9c97a;stroke-width:3}
 .spread{display:grid;grid-template-columns:1fr 1fr;background:var(--paper);border-radius:10px;box-shadow:0 20px 50px rgba(0,0,0,.45);margin:0 0 2rem;position:relative;
   background-image:repeating-radial-gradient(circle at 50% 50%,rgba(29,63,110,.05) 0 2px,transparent 2px 9px),linear-gradient(90deg,transparent 49.6%,rgba(0,0,0,.18) 50%,transparent 50.4%)}
-.pg{padding:1.6rem 1.8rem 2.6rem;position:relative}
+.pg{padding:1.6rem 1.8rem 2.6rem;position:relative;min-width:0}.idgrid>*{min-width:0}.mrz{word-break:break-all}
 .pg .no{position:absolute;bottom:.8rem;font:12px ui-monospace,Menlo,monospace;color:var(--muted)}.pg:first-child .no{left:1.8rem}.pg:last-child .no{right:1.8rem}
 h2{font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin:0 0 1rem;font-family:system-ui,sans-serif}
 .idgrid{display:grid;grid-template-columns:8.5rem 1fr;gap:1.2rem}
@@ -140,20 +146,21 @@ dl{margin:0;display:grid;gap:.45rem}dt{font:11px/1.2 system-ui,sans-serif;letter
 .tba{color:var(--muted);font-style:italic;font-size:.95rem}
 .mrz{grid-column:1/-1;font:15px/1.5 ui-monospace,"Courier New",monospace;letter-spacing:.12em;margin-top:1.2rem;color:var(--ink);overflow-wrap:anywhere}
 .stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:1rem}
+@media (max-width:40rem){.stamps{display:flex;flex-wrap:wrap;gap:.6rem}.stamps .stamp{aspect-ratio:auto;border-radius:999px;padding:.45rem .9rem;letter-spacing:0;font-size:1rem;transform:none}.cover{padding:.6rem 0 1rem}.cover svg{width:3rem}.photo{aspect-ratio:auto;min-height:6rem}}
 .stamp{aspect-ratio:1;border-radius:50%;border:3px double currentColor;display:grid;place-items:center;text-align:center;padding:1rem;font:700 .85rem/1.25 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em}
 .stamp small{display:block;font-weight:400;text-transform:none;letter-spacing:0;margin-top:.3rem}
 .s1{color:var(--blue);transform:rotate(-8deg)}.s2{color:var(--red);transform:rotate(6deg);border-radius:14px}.s3{color:#2e6b3f;transform:rotate(-3deg)}
 .blank{color:#8a7f6c;border-style:dashed;border-width:2px}
-.pg p{color:var(--muted)}.tbaline{font-style:italic;margin-top:1rem;grid-column:1/-1}
+.pg p{color:var(--muted)}.pg .tbaline{color:var(--ink);margin-top:1rem;grid-column:1/-1}
 footer{color:#ecd9dc;font:.85rem/1.6 system-ui,sans-serif;padding-top:1rem}footer a{color:#fff}
-@media (max-width:52rem){.spread{grid-template-columns:1fr;background-image:repeating-radial-gradient(circle at 50% 50%,rgba(29,63,110,.05) 0 2px,transparent 2px 9px)}.pg+.pg{border-top:1px dashed #b9ab8e}.idgrid{grid-template-columns:6.5rem 1fr}}"""
+@media (max-width:52rem){.spread{grid-template-columns:1fr;background-image:repeating-radial-gradient(circle at 50% 50%,rgba(29,63,110,.05) 0 2px,transparent 2px 9px)}.pg+.pg{border-top:1px dashed #b9ab8e}.idgrid{grid-template-columns:6.5rem 1fr}.pg{padding:1.2rem 1rem 2.4rem}}"""
 
 
 def passport(lang):
     t = T[lang]
     tba = f'<span class="tba">{t["tba"]}</span>'
     body = f"""<main id="main">
-<div class="cover">{court_svg("emb", t["pp_cover"])}<h1>{t['pp_cover']}</h1><div>Richard</div><p>{t['pp_lede']}</p></div>
+<div class="cover">{court_svg("emb", t["pp_cover"])}<h1>{t['pp_cover']}</h1><div>Richard</div></div>
 <div class="spread">
  <section class="pg"><h2>{t['pp_id']}</h2>
   <div class="idgrid"><div class="photo">{t['pp_photo']}</div>
@@ -166,7 +173,7 @@ def passport(lang):
   <p>{t['coaching_d']}</p><span class="no">{t['pp_page']} 3</span></section>
 </div>
 <div class="spread">
- <section class="pg"><h2>{t['plays_t']}</h2>{play('print', 'bandeja-and-recovery')}<p>{t['illus']}</p><span class="no">{t['pp_page']} 4</span></section>
+ <section class="pg"><h2>{t['plays_t']}</h2>{play('print', 'bandeja-and-recovery')}<span class="no">{t['pp_page']} 4</span></section>
  <section class="pg"><h2>{t['pp_entries']}</h2><p class="tbaline">{t['pp_entries_d']}</p><h2>{t['contact_t']}</h2><p>{t['contact_d']}</p><span class="no">{t['pp_page']} 5</span></section>
 </div>
 {footer()}
@@ -176,7 +183,8 @@ def passport(lang):
 
 # ------------------------------------------------------------------ 3. Scouting report: the visitor first
 SC_CSS = """:root{--bg:#e9e6df;--paper:#fdfcf7;--ink:#1d1d1b;--muted:#4f4c45;--red:#b3261e;--hi:#fff2a8;--family-top:2.2rem}
-body{background:var(--bg);color:var(--ink);font:17px/1.6 "Courier New",Courier,ui-monospace,monospace}
+body{background:var(--bg);color:var(--ink);font:18px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.meta,.stamp,.opts label{font-family:"Courier New",Courier,ui-monospace,monospace}
 .preview{background:#d9d5cc;color:#2b2a27;font-family:system-ui,sans-serif}.preview a{color:#1d1d1b}
 main{max-width:56rem;margin:2rem auto 3rem;background:var(--paper);box-shadow:0 2px 0 #cfcab9,0 14px 40px rgba(0,0,0,.18);padding:2.5rem clamp(1.2rem,4vw,3.2rem) 2rem;position:relative}
 .stamp{position:absolute;top:1.6rem;right:1.6rem;border:3px solid var(--red);color:var(--red);padding:.2rem .7rem;font:700 1rem system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;transform:rotate(6deg)}
@@ -211,16 +219,15 @@ def scouting(lang):
     body = f"""<main id="main" class="scout">
 <div class="stamp" aria-hidden="true">{t['sc_stamp']}</div>
 <div class="meta"><b>{t['sc_stamp']}</b><span>No. 001</span><b>{t['coach']}</b><span>Richard</span></div>
-<h1>{t['sc_h1']}</h1><p class="lede">{t['sc_lede']}</p>
+<h1>{t['sc_h1']}</h1><p class="lede">{lede(t['sc_lede'])}</p>
 <h2>1. {t['sc_q1']} / {t['sc_q2']}</h2>
 <fieldset><legend>{t['sc_q1']}</legend><div class="opts">{lv}</div></fieldset>
 <fieldset><legend>{t['sc_q2']}</legend><div class="opts">{gl}</div></fieldset>
 <div class="rec" aria-live="polite"><p><b>{t['sc_rec']}</b></p><p class="pick">{t['sc_pick']}</p>{recs}</div>
 <p class="note">{t['sc_note']}</p>
-<h2>2. {t['sc_subject']}</h2>
-<ul class="lines"><li><b>{t['coaching_t']}</b><span>{t['coaching_d']}</span></li><li><b>{t['pp_base']}, {t['pp_langs'].lower()}</b><span>{t['tba']}</span></li><li><b>{t['contact_t']}</b><span>{t['contact_d']}</span></li></ul>
-<h2>3. {t['sc_exhibit']}</h2>
-{play('print', 'lob-to-take-net')}<p class="note">{t['illus']}</p>
+<p class="note">{t['contact_d']}</p>
+<h2>2. {t['sc_exhibit']}</h2>
+{play('print', 'lob-to-take-net')}
 {footer()}
 </main>"""
     return page("scouting", lang, f"{t['names'][2]}: Richard", t["ideas"][2], SC_CSS, body)
@@ -263,10 +270,10 @@ def draw(lang):
                    f'<div class="row"><span>{t["dr_next"]}</span><span>&#8594;</span></div><h3>{t["dr_r" + str(i) + "t"]}</h3><p>{t["dr_r" + str(i) + "d"]}</p></div></li>')
     body = f"""<main id="main">
 <div class="kick">{t['dr_kicker']} · {t['coach']}</div>
-<h1>{t['dr_h1']}</h1><p class="lede">{t['dr_lede']}</p>
+<h1>{t['dr_h1']}</h1><p class="lede">{lede(t['dr_lede'])}</p>
 <div class="seed">{t['dr_seed']}</div>
 <ol class="bracket">{rounds}</ol>
-<div class="row2"><div><h2>{t['plays_t']}</h2><p>{t['plays_d']}</p><h2>{t['contact_t']}</h2><p>{t['contact_d']}</p></div><div>{play('broadcast', 'through-the-middle')}<p class="lede">{t['illus']}</p></div></div>
+<div class="row2"><div><h2>{t['plays_t']}</h2><p>{t['plays_d']}</p><h2>{t['contact_t']}</h2><p>{t['contact_d']}</p></div><div>{play('broadcast', 'through-the-middle')}</div></div>
 {footer()}
 </main>"""
     return page("draw", lang, f"{t['names'][3]}: Richard", t["ideas"][3], DR_CSS, body)
@@ -293,7 +300,7 @@ h1{font-size:clamp(2.2rem,6vw,3.8rem);line-height:1;margin:.8rem 0 .6rem;letter-
 .types li{border:2px solid var(--ink);border-radius:8px;padding:.35rem .9rem;font-weight:700}
 .types li:first-child{background:var(--ink);color:#fff}
 .stub{border-left:3px dashed #bbb;padding:2rem 1.2rem;display:flex;flex-direction:column;justify-content:space-between;gap:1rem;text-align:center}
-.stub .big{font-size:2.4rem;font-weight:900;line-height:1}
+.stub .big{font-size:1.6rem;font-weight:900;line-height:1.1;text-decoration:none;color:var(--ink);border:3px solid var(--ink);border-radius:12px;padding:.7rem}
 .bar{height:4.5rem;background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 4px,#111 4px 7px,transparent 7px 9px,#111 9px 10px,transparent 10px 13px)}
 .book{font-weight:700}
 .below{display:grid;grid-template-columns:1.3fr 1fr;gap:2rem;margin-top:2.5rem}
@@ -308,13 +315,13 @@ def ticket(lang):
     f = lambda k, v: f'<div><b>{t[k]}</b><span>{v}</span></div>'
     body = f"""<main id="main">
 <div class="ticket">
- <div class="main"><span class="admit">{t['tk_admit']}</span><h1>{t['tk_h1']}</h1><p class="lede">{t['tk_lede']}</p>
+ <div class="main"><span class="admit">{t['coach']}</span><h1>{t['tk_h1']}</h1><p class="lede">{t['coaching_d']}</p>
   <div class="fields">{f('tk_type', t['tk_t1'] + ' / ' + t['tk_t2'] + ' / ' + t['tk_t3'])}{f('tk_side', t['tk_side_v'])}{f('coach', 'Richard')}</div>
   <p class="tbaline">{t['tk_venue']}, {t['tk_time'].lower()}, {t['tk_price'].lower()}: {t['tba']}</p>
   <ul class="types" aria-label="{t['tk_type']}"><li>{t['tk_t1']}</li><li>{t['tk_t2']}</li><li>{t['tk_t3']}</li></ul></div>
- <div class="stub"><div><div class="big">1</div><div>{t['tk_admit']}</div></div><div class="bar" aria-hidden="true"></div><div class="book">{t['tk_book']}</div></div>
+ <div class="stub"><a class="big" href="#prog">{t['plays_t']} <span aria-hidden="true">&#8595;</span></a><div class="book">{t['tk_book']}</div></div>
 </div>
-<div class="below"><div><h2>{t['tk_prog']}</h2>{play('studio', 'back-glass-defence')}<p>{t['illus']}</p></div>
+<div class="below"><div><h2 id="prog">{t['tk_prog']}</h2>{play('studio', 'back-glass-defence')}</div>
 <div><h2>{t['tk_terms']}</h2><p>{t['tk_terms_d']}</p><h2>{t['contact_t']}</h2><p>{t['contact_d']}</p></div></div>
 {footer()}
 </main>"""

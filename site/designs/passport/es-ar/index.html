@@ -77,7 +77,7 @@ main{max-width:64rem;margin:0 auto;padding:2rem 1rem 3rem}
 .cover svg{width:5rem;height:auto}.cover .cs{fill:none}.cover .cl{fill:none;stroke:#e9c97a;stroke-width:2}.cover .cn{stroke:#e9c97a;stroke-width:3}
 .spread{display:grid;grid-template-columns:1fr 1fr;background:var(--paper);border-radius:10px;box-shadow:0 20px 50px rgba(0,0,0,.45);margin:0 0 2rem;position:relative;
   background-image:repeating-radial-gradient(circle at 50% 50%,rgba(29,63,110,.05) 0 2px,transparent 2px 9px),linear-gradient(90deg,transparent 49.6%,rgba(0,0,0,.18) 50%,transparent 50.4%)}
-.pg{padding:1.6rem 1.8rem 2.6rem;position:relative}
+.pg{padding:1.6rem 1.8rem 2.6rem;position:relative;min-width:0}.idgrid>*{min-width:0}.mrz{word-break:break-all}
 .pg .no{position:absolute;bottom:.8rem;font:1rem ui-monospace,Menlo,monospace;color:var(--muted)}.pg:first-child .no{left:1.8rem}.pg:last-child .no{right:1.8rem}
 h2{font-size:1rem;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin:0 0 1rem;font-family:system-ui,sans-serif}
 .idgrid{display:grid;grid-template-columns:8.5rem 1fr;gap:1.2rem}
@@ -86,13 +86,14 @@ dl{margin:0;display:grid;gap:.45rem}dt{font:1rem/1.2 system-ui,sans-serif;letter
 .tba{color:var(--muted);font-style:italic;font-size:1rem}
 .mrz{grid-column:1/-1;font:1rem/1.5 ui-monospace,"Courier New",monospace;letter-spacing:.12em;margin-top:1.2rem;color:var(--ink);overflow-wrap:anywhere}
 .stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:1rem}
+@media (max-width:40rem){.stamps{display:flex;flex-wrap:wrap;gap:.6rem}.stamps .stamp{aspect-ratio:auto;border-radius:999px;padding:.45rem .9rem;letter-spacing:0;font-size:1rem;transform:none}.cover{padding:.6rem 0 1rem}.cover svg{width:3rem}.photo{aspect-ratio:auto;min-height:6rem}}
 .stamp{aspect-ratio:1;border-radius:50%;border:3px double currentColor;display:grid;place-items:center;text-align:center;padding:1rem;font:700 1rem/1.25 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em}
 .stamp small{display:block;font-weight:400;text-transform:none;letter-spacing:0;margin-top:.3rem}
 .s1{color:var(--blue);transform:rotate(-8deg)}.s2{color:var(--red);transform:rotate(6deg);border-radius:14px}.s3{color:#2e6b3f;transform:rotate(-3deg)}
 .blank{color:#8a7f6c;border-style:dashed;border-width:2px}
-.pg p{color:var(--muted)}.tbaline{font-style:italic;margin-top:1rem;grid-column:1/-1}
+.pg p{color:var(--muted)}.pg .tbaline{color:var(--ink);margin-top:1rem;grid-column:1/-1}
 footer{color:#ecd9dc;font:1rem/1.6 system-ui,sans-serif;padding-top:1rem}footer a{color:#fff}
-@media (max-width:52rem){.spread{grid-template-columns:1fr;background-image:repeating-radial-gradient(circle at 50% 50%,rgba(29,63,110,.05) 0 2px,transparent 2px 9px)}.pg+.pg{border-top:1px dashed #b9ab8e}.idgrid{grid-template-columns:6.5rem 1fr}}
+@media (max-width:52rem){.spread{grid-template-columns:1fr;background-image:repeating-radial-gradient(circle at 50% 50%,rgba(29,63,110,.05) 0 2px,transparent 2px 9px)}.pg+.pg{border-top:1px dashed #b9ab8e}.idgrid{grid-template-columns:6.5rem 1fr}.pg{padding:1.2rem 1rem 2.4rem}}
 </style>
 </head>
 <body class="d-passport">
@@ -114,9 +115,9 @@ footer{color:#ecd9dc;font:1rem/1.6 system-ui,sans-serif;padding-top:1rem}footer 
     <li><a href="https://newsroom.sgit.ai/">Newsroom</a></li>
   </ul>
 </details>
-<aside class="preview" aria-label="Los cinco diseños"><p>Borrador: Richard todavía no aprobó este texto.</p><details class="picker"><summary>Elegí un diseño</summary><div class="panel"><ul class="pcards"><li><a href="/designs/board/es-ar/"><img src="/assets/designs/board-es-ar.jpg" width="960" height="600" alt="" loading="lazy" decoding="async"><span>El pizarrón</span></a></li><li><a href="/designs/passport/es-ar/" aria-current="page"><img src="/assets/designs/passport-es-ar.jpg" width="960" height="600" alt="" loading="lazy" decoding="async"><span>El pasaporte</span></a></li><li><a href="/designs/scouting/es-ar/"><img src="/assets/designs/scouting-es-ar.jpg" width="960" height="600" alt="" loading="lazy" decoding="async"><span>El informe de scouting</span></a></li><li><a href="/designs/draw/es-ar/"><img src="/assets/designs/draw-es-ar.jpg" width="960" height="600" alt="" loading="lazy" decoding="async"><span>El cuadro</span></a></li><li><a href="/designs/ticket/es-ar/"><img src="/assets/designs/ticket-es-ar.jpg" width="960" height="600" alt="" loading="lazy" decoding="async"><span>La entrada</span></a></li></ul><p><a href="/designs/es-ar/">Los cinco, uno al lado del otro</a></p></div></details><details class="picker langpick"><summary><span class="sr">Idioma: </span>Español (Argentina)</summary><div class="panel"><ul class="plangs"><li><a href="/designs/passport/" hreflang="en-GB" lang="en-GB">English</a></li><li><a href="/designs/passport/es/" hreflang="es-ES" lang="es-ES">Español</a></li><li><a href="/designs/passport/ca/" hreflang="ca" lang="ca">Català</a></li><li><a href="/designs/passport/es-ar/" hreflang="es-AR" lang="es-AR" aria-current="page">Español (Argentina)</a></li><li><a href="/designs/passport/es-mx/" hreflang="es-MX" lang="es-MX">Español (México)</a></li></ul></div></details></aside>
+<aside class="preview" aria-label="Los cinco diseños"><p>Borrador: Richard todavía no aprobó este texto.</p><details class="picker"><summary>Elegí un diseño</summary><div class="panel"><ul class="pcards"><li><a href="/designs/board/es-ar/"><img src="/assets/designs/board-es-ar.jpg" width="960" height="600" alt="" loading="lazy" decoding="async"><span>1. El pizarrón</span></a></li><li><a href="/designs/passport/es-ar/" aria-current="page"><img src="/assets/designs/passport-es-ar.jpg" width="960" height="600" alt="" loading="lazy" decoding="async"><span>2. El pasaporte</span></a></li><li><a href="/designs/scouting/es-ar/"><img src="/assets/designs/scouting-es-ar.jpg" width="960" height="600" alt="" loading="lazy" decoding="async"><span>3. El informe de scouting</span></a></li><li><a href="/designs/draw/es-ar/"><img src="/assets/designs/draw-es-ar.jpg" width="960" height="600" alt="" loading="lazy" decoding="async"><span>4. El cuadro</span></a></li><li><a href="/designs/ticket/es-ar/"><img src="/assets/designs/ticket-es-ar.jpg" width="960" height="600" alt="" loading="lazy" decoding="async"><span>5. La entrada</span></a></li></ul><p><a href="/designs/es-ar/">Los cinco, uno al lado del otro</a></p></div></details><details class="picker langpick"><summary><span class="sr">Idioma: </span>Español (Argentina)</summary><div class="panel"><ul class="plangs"><li><a href="/designs/passport/" hreflang="en-GB" lang="en-GB">English</a></li><li><a href="/designs/passport/es/" hreflang="es-ES" lang="es-ES">Español</a></li><li><a href="/designs/passport/ca/" hreflang="ca" lang="ca">Català</a></li><li><a href="/designs/passport/es-ar/" hreflang="es-AR" lang="es-AR" aria-current="page">Español (Argentina)</a></li><li><a href="/designs/passport/es-mx/" hreflang="es-MX" lang="es-MX">Español (México)</a></li></ul></div></details></aside>
 <main id="main">
-<div class="cover"><svg class="emb" viewBox="-4 -4 208 108" role="img" aria-label="Pasaporte de pádel"><rect width="200" height="100" class="cs"/><g class="cl"><rect width="200" height="100"/><line x1="30.5" y1="0" x2="30.5" y2="100"/><line x1="169.5" y1="0" x2="169.5" y2="100"/><line x1="30.5" y1="50" x2="169.5" y2="50"/></g><line x1="100" y1="-3" x2="100" y2="103" class="cn"/></svg><h1>Pasaporte de pádel</h1><div>Richard</div><p>Este diseño es un pasaporte: la carrera de un entrenador internacional contada en páginas y sellos.</p></div>
+<div class="cover"><svg class="emb" viewBox="-4 -4 208 108" role="img" aria-label="Pasaporte de pádel"><rect width="200" height="100" class="cs"/><g class="cl"><rect width="200" height="100"/><line x1="30.5" y1="0" x2="30.5" y2="100"/><line x1="169.5" y1="0" x2="169.5" y2="100"/><line x1="30.5" y1="50" x2="169.5" y2="50"/></g><line x1="100" y1="-3" x2="100" y2="103" class="cn"/></svg><h1>Pasaporte de pádel</h1><div>Richard</div></div>
 <div class="spread">
  <section class="pg"><h2>Identidad</h2>
   <div class="idgrid"><div class="photo">Foto solo con el consentimiento de Richard</div>
@@ -129,7 +130,7 @@ footer{color:#ecd9dc;font:1rem/1.6 system-ui,sans-serif;padding-top:1rem}footer 
   <p>Qué ofrece Richard, para quién y dónde, con sus propias palabras cuando esté acordado.</p><span class="no">Página 3</span></section>
 </div>
 <div class="spread">
- <section class="pg"><h2>Jugadas</h2><div data-padel-play="bandeja-and-recovery" data-theme="print" data-view="top"></div><p>Una jugada de ejemplo de la biblioteca de Padel Studio, no una de Richard.</p><span class="no">Página 4</span></section>
+ <section class="pg"><h2>Jugadas</h2><div data-padel-play="bandeja-and-recovery" data-theme="print" data-view="top"></div><span class="no">Página 4</span></section>
  <section class="pg"><h2>Ingresos: lugares donde entrenó</h2><p class="tbaline">Se sellan acá cuando Richard acuerde cuáles mostrar.</p><h2>Contacto</h2><p>Una forma pública de contactar a Richard, cuando Richard elija una. Ningún dato privado en este sitio.</p><span class="no">Página 5</span></section>
 </div>
 <footer>
