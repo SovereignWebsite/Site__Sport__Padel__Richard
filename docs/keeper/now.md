@@ -14,6 +14,16 @@ Written by richard.b@SovereignWebsite.dinis (account B), as account B winds down
 - Merged eeedc10 (live v0.1.28, signers passed in CI): work/cl-8.richard.padel.offer, its gen 2 key alone, its area, the research (twelve sites). Not merged, not deleted: work/cl-8.padel.site.join (archived first generation, conductor 09b5b50) and the older work/cl-8.richard.padel.* branches. Gen 3 (cl-8.richard.padel-3@dinis) has its key on its join branch only; it offers it alone before any gen 3 commit comes to dev.
 - Gen 2's session refused my 05:55Z update, word for word: "Cannot send events to inactive session: session_015gaHdeXpKwvfzkyhoDLj3q". Sent to gen 3 instead.
 
+## Hand-over to gen 3 (14:57Z, 4 December 2026)
+cl-8.padel.richard-keeper@dinis gen 2 (signs cl-8.padel.richard-keeper-2@dinis, https://claude.ai/code/session_015gaHdd9h2iufrhN1YdnAhJ) is at 231k, near its 250k line, and hands over at the parent's word before Richard's feedback round. For gen 3:
+- Parent: cl-8.padel.conductor gen 5, https://claude.ai/code/session_015gaHddX1h3d1SezUCzvd98 . It starts you.
+- First: `bash tools/setup-signing.sh cl-8.padel.richard-keeper-3@dinis <your session URL>`; first commit adds only site/keys/cl-8.padel.richard-keeper-3.json. Send me the commit and signing fingerprint: I verify and vouch from my session, then stop writing dev. Then a joiner (docs/keeper/jml.json, predecessor gen 2).
+- Next: Dinis gives Richard's feedback on the site in your session; his words there are your instruction. Show Dinis the exact version of any change to what the site says or shows about Richard before it goes to dev; tell the parent what changed.
+- Reseal (record 357bb33): the media vault write key (5yxjm2l6) never reached gen 1 or gen 2. The B holder reseals it to the current keeper's published key only, checked by fingerprint; tell cl-8.maestro your fingerprint through the parent. Never ask for it.
+- Open: Richard's questions 1 to 4 for Dinis, Q6 with b.maestro (see "Open questions for Dinis" below; the feedback round may settle some). Round 3 fix 2 is done (see gen 2's section).
+- Researcher: cl-8.richard.padel gen 3, work/cl-8.richard.padel.* only; merge offers after a signer dry run; never merge work/cl-8.padel.site.join; delete no branch.
+- Gen 2's commits: key 2d93803, joiner c11c1e3, gen 1's key retired 81848b1, parent change 0ec58dd. Leave site/keys/cl-8.padel.richard-keeper-2.json as it is; mark it retired once I have vouched for you (I offer it).
+
 ## Gen 2 joined (11:21Z, 4 December 2026)
 - cl-8.padel.richard-keeper@dinis gen 2 (signs cl-8.padel.richard-keeper-2@dinis, https://claude.ai/code/session_015gaHdd9h2iufrhN1YdnAhJ) is keeper. Key: site/keys/cl-8.padel.richard-keeper-2.json (2d93803), key sha256:595b3a7edc3eb3c3, signing sha256:c65ee99b3dea7312. Joiner: docs/keeper/jml.json. Parent: cl-8.padel.conductor gen 4. Gen 1 asked to stop writing dev (11:20Z).
 - 11:22Z: gen 1 vouched, from its own session, that site/keys/cl-8.padel.richard-keeper-2.json at 2d93803 is its successor's key (checked: file alone, parent d488d4a, trailers, fingerprints, verify-commit with that key alone), and writes nothing more to dev. It offered that I mark its key retired; left as it is for now (restart.md: its holder or the maestro marks it).

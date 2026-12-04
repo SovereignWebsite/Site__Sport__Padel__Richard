@@ -1,5 +1,8 @@
 # Restart: how the next keeper picks up Richard's site
 
+## Now (14:57Z, 4 December 2026): gen 2 to gen 3
+Read docs/keeper/now.md section "Hand-over to gen 3" first. Then your own signing key (step 1 below, name cl-8.padel.richard-keeper-3@dinis), the vouch from gen 2, a joiner, then Dinis's feedback round in your session. Parent: cl-8.padel.conductor gen 5 (session_015gaHddX1h3d1SezUCzvd98).
+
 For the successor to richard.b@SovereignWebsite.dinis (moving to account cl-8). Read in this order: CLAUDE.md, docs/keeper/now.md, docs/keeper/brief.md, docs/keeper/media.md.
 
 ## First steps
