@@ -230,7 +230,8 @@ dl{margin:0;display:grid;gap:.45rem}dt{font:11px/1.2 system-ui,sans-serif;letter
 footer{color:#ecd9dc;font:.85rem/1.6 system-ui,sans-serif;padding-top:1rem}footer a{color:#fff}
 @media (max-width:52rem){.spread{grid-template-columns:1fr;background-image:repeating-radial-gradient(circle at 50% 50%,rgba(29,63,110,.05) 0 2px,transparent 2px 9px)}.pg+.pg{border-top:1px dashed #b9ab8e}.idgrid{grid-template-columns:1fr;gap:1rem}.idgrid .photo{max-width:17rem}.pg{padding:1.2rem 1rem 2.4rem}}
 .photo{margin:0;border:0;padding:0;aspect-ratio:auto;display:block;text-align:left}.photo img{display:block;width:100%;height:auto;border:1px solid #8a7f6c;box-shadow:0 2px 6px rgba(0,0,0,.18);filter:saturate(.9) contrast(1.02)}.photo figcaption{font:1rem/1.3 system-ui,sans-serif;margin-top:.3rem}.photo figcaption a{color:var(--muted)}
-.vid,.vid figcaption,.vid p{color:#f3e6e8}.vid a{color:#fff}.vid h2{color:#f1d98f}"""
+.vid,.vid figcaption,.vid p{color:#f3e6e8}.vid a{color:#fff}.vid h2{color:#f1d98f}
+@media (max-width:40rem){main{padding-top:.5rem}.cover{padding:0 0 .6rem}.cover svg{display:none}.cover h1{font-size:1.35rem;margin:.2rem 0 0}.idgrid .photo{max-width:none;margin:0 -1rem}.idgrid .photo img{border:0;border-radius:10px 10px 0 0;box-shadow:none}.idgrid .photo figcaption{padding:0 1rem}}"""
 
 
 def passport(lang):
@@ -288,7 +289,8 @@ fieldset{border:0;padding:0;margin:0 0 1.2rem}legend{font-weight:700;margin-bott
 footer{border-top:2px solid var(--ink);margin-top:2.5rem;padding-top:1rem;font:.85rem/1.6 system-ui,sans-serif;color:var(--muted)}
 @media (max-width:40rem){.lines li{grid-template-columns:1fr;gap:0}.stamp{position:static;display:inline-block;margin-bottom:1rem}}
 .head{display:flex;gap:1.2rem;align-items:flex-start;flex-wrap:wrap;margin-bottom:1rem}.head .meta{margin:0;border:0;padding:0}
-.pic{margin:0;background:#fff;padding:.5rem .5rem .3rem;box-shadow:0 2px 8px rgba(0,0,0,.2);transform:rotate(-2deg);width:min(19rem,78vw)}.pic img{display:block;width:100%;height:auto}.pic figcaption{font:1rem/1.3 system-ui,sans-serif;margin-top:.3rem}.pic figcaption a{color:var(--muted)}"""
+.pic{margin:0;background:#fff;padding:.5rem .5rem .3rem;box-shadow:0 2px 8px rgba(0,0,0,.2);transform:rotate(-2deg);width:min(19rem,78vw)}.pic img{display:block;width:100%;height:auto}.pic figcaption{font:1rem/1.3 system-ui,sans-serif;margin-top:.3rem}.pic figcaption a{color:var(--muted)}
+@media (max-width:40rem){main{margin:.5rem auto 2rem;padding:1rem .75rem 2rem}.stamp{position:absolute;top:1.8rem;right:1.4rem;z-index:1;margin:0;background:rgba(253,252,247,.92)}.head{display:block}.pic{width:auto;margin:0 .25rem;transform:rotate(-1deg)}.head .meta{margin-top:1rem}}"""
 
 
 def scouting(lang):
@@ -348,7 +350,7 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;font-si
 .lt{display:flex;flex-direction:column;align-items:flex-start}.lt-tag{background:var(--acc);color:#11203b;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:.2rem .6rem;font-size:1rem}
 .lt-name{background:#fff;color:#11203b;font-weight:900;font-size:clamp(2.6rem,11vw,5.5rem);line-height:1;padding:.15rem .7rem .25rem;letter-spacing:-.02em}
 .lt-credit{color:#fff;font-size:1rem}
-@media (max-width:40rem){.dhero{margin:-1.5rem -1.25rem 1.2rem;border-radius:0}.dhero img{height:40svh;object-position:44% 50%}}"""
+@media (max-width:40rem){.dhero{margin:-2.5rem -1.25rem 1.2rem;border-radius:0}.dhero img{height:max(22rem,calc(100svh - 7rem));object-position:44% 50%}}"""
 
 
 def draw(lang):
@@ -401,9 +403,9 @@ h1{font-size:clamp(2.2rem,6vw,3.8rem);line-height:1;margin:.8rem 0 .6rem;letter-
 .below h2{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;margin:0 0 .6rem}
 .below p{color:var(--muted)}
 footer{border-top:2px solid var(--ink);margin-top:3rem;padding-top:1rem;font-size:.85rem;color:var(--muted)}
-@media (max-width:46rem){.ticket{grid-template-columns:1fr}.ticket::before,.ticket::after{display:none}.stub{border-left:0;border-top:3px dashed #bbb}.fields{grid-template-columns:1fr 1fr}.below{grid-template-columns:1fr}.main{padding:1.5rem 1.2rem}}
+@media (max-width:46rem){.ticket{grid-template-columns:1fr}.ticket::before,.ticket::after{display:none}.stub{border-left:0;border-top:3px dashed #bbb}.fields{grid-template-columns:1fr 1fr}.below{grid-template-columns:1fr}.main{padding:1.5rem 1.2rem}main{padding:.75rem .75rem 3rem}}
 .pic{margin:0 auto;width:100%;max-width:15rem}.pic img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:10px;filter:contrast(1.05)}.pic figcaption{margin-top:.4rem}
-@media (max-width:46rem){.stub{order:-1;border-top:0;border-bottom:3px dashed #bbb;padding:0 0 1.2rem;gap:.8rem}.stub .pic{max-width:none}.stub .pic img{aspect-ratio:4/3.4;object-position:50% 30%;border-radius:12px 12px 0 0}.stub .pic figcaption{padding:0 1rem}}"""
+@media (max-width:46rem){.stub{order:-1;border-top:0;border-bottom:3px dashed #bbb;padding:0 0 1.2rem;gap:.8rem}.stub .pic{max-width:none}.stub .pic img{aspect-ratio:3/4;object-position:50% 30%;border-radius:12px 12px 0 0}.stub .pic figcaption{padding:0 1rem}}"""
 
 
 def ticket(lang):

@@ -6,6 +6,8 @@ Written by richard.b@SovereignWebsite.dinis (account B), as account B winds down
 - cl-8.padel.richard-keeper@dinis (gen 1, https://claude.ai/code/session_015gaHdcghaKqpKJLf8mTVN5) has taken over as keeper from richard.b, under record b-padel-move-final (Site__Agent__Decisions, signature verified). Key: site/keys/cl-8.padel.richard-keeper.json (576d192), signing sha256:0560a993dd08331e. Joiner: docs/keeper/jml.json. Parent: cl-8.padel.conductor@dinis gen 2.
 - richard.b's key file is left as it is: B keys are marked retired by their holders or b.maestro (record condition 4). No vault write key comes to me until Dinis confirms the move in a cl-8 session (condition 3).
 - Richard's six open questions below go to cl-8.decisions first.
+- 6d2bc7d: the picker never covers the plays' controls (open fix on every coach site): real overlap test, a 20 px tab that climbs the right edge to a clear place. Scan at 390 px: nothing under it on the five designs, their plays pages and /plays/.
+- Round 3 fix 2 done (phone widths only, each design in its own idea); photo share of the first screen at 390 by 844, measured: Passport 52% (was 30%, the passport opens at the photo page, edge to edge), Scouting Report 49% (36%, the polaroid fills the report, the stamp across its corner), The Draw 87% (40%, a tall replay frame with the lower-third), The Ticket 54% (33%, the stub is a photo ticket). Tactics Board 86%, unchanged.
 - Agents on work branches here: cl-8.richard.padel (researcher, agreed); cl-8.padel.site (work/cl-8.padel.site.join, a036f2f), not in the padel map: asked the conductor which rules apply; not merged.
 
 ## Where the site is
