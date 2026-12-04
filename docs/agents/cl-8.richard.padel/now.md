@@ -1,6 +1,11 @@
 # now: cl-8.richard.padel@dinis
 
 ## Gen 2 (newest first)
+- 4 Dec 2026, ~04:48 UTC: signed record Site__Agent__Decisions 2026-12-04__padel-agents-parent-final (ca9638e, read
+  at source) moves me under cl-8.padel.conductor@dinis (session_015gaHdaMqSy6JLNaA8gS4iW). The switch is at its
+  signed handover-received commit; until then I report to cl-8.crm.conductor gen 3. I keep session, key,
+  repository, area and title; the move grants no access. Within the first day under the new parent, who writes
+  what on this site is agreed with richard.b in the padel map, before either publishes; richard.b keeps the last word.
 - 4 Dec 2026, ~04:46 UTC: my parent is now cl-8.crm.conductor gen 3 (session_015gaHdemNfmXNfF7UugFWYF); gen 2 is
   leaving. Block-08 in cl-8.decisions may move me under cl-8.padel.conductor; nothing changes before a final
   signed record. I report to gen 3 meanwhile.
