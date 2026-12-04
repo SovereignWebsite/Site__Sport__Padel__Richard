@@ -15,8 +15,8 @@ EN = dict(
     results_h="Career record",
     cards=[("91", "ITF world junior ranking"), ("1998, 1999", "Wimbledon Junior"), ("1036", "ATP career high"),
            ("79", "World Padel Tour ranking"), ("2020, 2022", "World Padel Championships, Qatar and Dubai"),
-           ("2014", "Champion, Valencian Community Master"), ("WTA", "Coach to Jelena Janković and Tamira Paszek")],
-    name="The Pro", idea="Richard's old site, brought up to date: dark and gold, his name as the logo, his record first.",
+           ("2014", "Champion, Valencian Community Master"), ("WTA", "Coach to Jelena Janković and Tamira Paszek"), ("2012", "Champion, International Padel Challenge, London and Lisbon")],
+    name="The Pro", idea="Richard's old site, brought up to date: his navy and cream, his name as the logo, his record first.",
     title="Richard Brooks: tennis and padel",
 )
 ES = dict(
@@ -31,8 +31,8 @@ ES = dict(
     results_h="Trayectoria",
     cards=[("91", "Ranking mundial júnior ITF"), ("1998, 1999", "Wimbledon Junior"), ("1036", "Mejor ranking ATP"),
            ("79", "Ranking del World Padel Tour"), ("2020, 2022", "Mundiales de Pádel, Catar y Dubái"),
-           ("2014", "Campeón del Máster de la Comunidad Valenciana"), ("WTA", "Entrenador de Jelena Janković y Tamira Paszek")],
-    name="El profesional", idea="La web antigua de Richard, puesta al día: negro y oro, su nombre como logotipo y su trayectoria primero.",
+           ("2014", "Campeón del Máster de la Comunidad Valenciana"), ("WTA", "Entrenador de Jelena Janković y Tamira Paszek"), ("2012", "Campeón del International Padel Challenge, Londres y Lisboa")],
+    name="El profesional", idea="La web antigua de Richard, puesta al día: su azul marino y crema, su nombre como logotipo y su trayectoria primero.",
     title="Richard Brooks: tenis y pádel",
 )
 CA = dict(
@@ -47,8 +47,13 @@ CA = dict(
     results_h="Trajectòria",
     cards=[("91", "Rànquing mundial júnior ITF"), ("1998, 1999", "Wimbledon Junior"), ("1036", "Millor rànquing ATP"),
            ("79", "Rànquing del World Padel Tour"), ("2020, 2022", "Mundials de Pàdel, Qatar i Dubai"),
-           ("2014", "Campió del Màster de la Comunitat Valenciana"), ("WTA", "Entrenador de Jelena Janković i Tamira Paszek")],
-    name="El professional", idea="El web antic de Richard, posat al dia: negre i or, el seu nom com a logotip i la seva trajectòria primer.",
+           ("2014", "Campió del Màster de la Comunitat Valenciana"), ("WTA", "Entrenador de Jelena Janković i Tamira Paszek"), ("2012", "Campió de l'International Padel Challenge, Londres i Lisboa")],
+    name="El professional", idea="El web antic de Richard, posat al dia: el seu blau marí i crema, el seu nom com a logotip i la seva trajectòria primer.",
     title="Richard Brooks: tennis i pàdel",
 )
+PH = {"en": dict(h="Photos", credit="Photo: Richard Brooks", cats=["adidas padel photo shoot", "Padel", "Tennis", "International Padel Challenge, Lisbon 2012", "Wimbledon"]),
+      "es": dict(h="Fotos", credit="Foto: Richard Brooks", cats=["Sesión de fotos de adidas padel", "Pádel", "Tenis", "International Padel Challenge, Lisboa 2012", "Wimbledon"]),
+      "ca": dict(h="Fotos", credit="Foto: Richard Brooks", cats=["Sessió de fotos d'adidas padel", "Pàdel", "Tennis", "International Padel Challenge, Lisboa 2012", "Wimbledon"])}
+for _k, _v in (("en", EN), ("es", ES), ("ca", CA)):
+    _v["photos"] = PH[_k]
 P = {"en": EN, "es": ES, "ca": CA, "es-ar": ES, "es-mx": ES}

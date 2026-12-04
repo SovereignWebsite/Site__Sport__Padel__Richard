@@ -465,7 +465,8 @@ main{max-width:72rem;margin:0 auto;padding:0 1.25rem 3rem}
 .prof figure{margin:0}.prof img{display:block;width:100%;height:auto;border-radius:4px;border:1px solid var(--line);filter:grayscale(.15)}.prof figcaption{margin-top:.5rem;font-size:.9rem;color:var(--muted)}.prof figcaption a{color:var(--muted)}
 .prof p{margin:0 0 1.1rem;font-size:1.2rem;line-height:1.7;max-width:40rem}.prof p:last-child{margin-bottom:0}
 .cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1rem}
-@media (min-width:62rem){.cards{grid-template-columns:repeat(4,1fr)}.card:last-child{grid-column:span 2}}
+@media (min-width:62rem){.cards{grid-template-columns:repeat(4,1fr)}}
+.pgal{list-style:none;margin:0 0 3rem;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:1rem}.pgal figure{margin:0}.pgal img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:4px;border:1px solid var(--line)}.pgal figcaption{margin-top:.4rem;font-size:.9rem;color:var(--muted)}
 .card{background:var(--surface);border:1px solid var(--line);border-top:2px solid var(--gold);padding:1.6rem 1.4rem}.card b{display:block;color:var(--gold);font-size:2.6rem;font-weight:600;line-height:1}.card span{display:block;margin-top:.6rem;color:var(--fg)}
 .sec .vid{margin:0;max-width:none}.sec .prow{grid-template-columns:1fr 1fr;gap:1.2rem}.sec .prow img{aspect-ratio:4/3;object-fit:cover;object-position:50% 30%}.sec .vgrid{grid-template-columns:repeat(auto-fill,minmax(16rem,1fr))}.sec .vid h2{display:none}.sec .vgrid video,.sec .vgrid img,.sec .prow img{border-radius:4px}
 .illus{color:var(--muted);font-size:1rem}
@@ -475,6 +476,13 @@ footer{border-top:1px solid var(--line);margin-top:4rem;padding-top:1rem;font-si
 
 TROPHY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3V3zm0 4H6v1a2 2 0 0 0 1.2 1.8L7 7zm10 0v2.8A2 2 0 0 0 18 8V7h-1z"/></svg>'
 
+# Richard's photos from his Drive folder "Berna RB Web", shortlisted and approved by Dinis (4 Dec 2026); docs/keeper/media.md.
+# (category index into PH cats, width, height)
+GALLERY = [(0, 1200, 800), (0, 1200, 800), (0, 1200, 800), (0, 1200, 784), (0, 1200, 800), (0, 1200, 870), (0, 800, 1200), (0, 838, 1200),
+           (1, 720, 973), (1, 654, 1024), (2, 825, 1200), (2, 845, 1200), (2, 848, 1200), (2, 849, 1200), (2, 845, 1200), (2, 848, 1200),
+           (3, 720, 478), (3, 720, 478), (3, 720, 478), (4, 1200, 900)]
+
+
 def pro(lang, home=False):
     t, w = T[lang], PW[lang]
     me = path("pro", lang, home)
@@ -482,6 +490,9 @@ def pro(lang, home=False):
     cards = "".join(f'<li class="card"><b>{n}</b><span>{x}</span></li>' for n, x in w["cards"])
     bio = "".join(f"<p>{p}</p>" for p in w["bio"])
     alt = "Richard Brooks, World Padel Tour, Madrid"
+    ph = w["photos"]
+    gal = "".join(f'<li><figure><img src="/assets/photos/gallery/richard-{i:02d}.webp" width="{pw}" height="{phh}" alt="Richard Brooks: {ph['cats'][c]}" loading="lazy" decoding="async"><figcaption>{ph['cats'][c]}. {ph['credit']}</figcaption></figure></li>'
+                  for i, (c, pw, phh) in enumerate(GALLERY, 1))
     body = f"""<nav class="pro-nav" aria-label="Richard Brooks"><a class="mono" href="/{me}" aria-label="Richard Brooks"><img src="/assets/brand/rb-monogram-cream.svg" width="358" height="291" alt=""></a>
 <ul><li><a href="#profile">{w['profile']}</a></li><li><a href="#results">{w['results']}</a></li><li><a href="#gallery">{w['gallery']}</a></li><li><a href="/{me}plays/">{t['plays_t']}</a></li></ul></nav>
 <header class="phero">
@@ -497,7 +508,7 @@ def pro(lang, home=False):
 <section class="sec" id="profile" aria-labelledby="profile-h"><p class="kick">{w['profile']}</p><h2 id="profile-h">{w['profile_h']}</h2>
 <div class="prof">{photo(t, 'face', 'portrait', eager=False)}<div>{bio}</div></div></section>
 <section class="sec" id="results" aria-labelledby="results-h"><p class="kick">{w['results']}</p><h2 id="results-h">{w['results_h']}</h2><ul class="cards">{cards}</ul></section>
-<div class="sec" id="gallery"><p class="kick">{w['gallery']}</p><h2>{t['video_t']}</h2>{video_block(t)}</div>
+<div class="sec" id="gallery"><p class="kick">{w['gallery']}</p><h2>{ph['h']}</h2><ul class="pgal">{gal}</ul><h2>{t['video_t']}</h2>{video_block(t)}</div>
 <section class="sec" id="plays" aria-labelledby="plays-h"><p class="kick">{t['plays_t']}</p><h2 id="plays-h">{t['pz_kicker']}</h2><p class="illus">{t['illus']}</p>{play('broadcast', more=(t, 'pro', lang, home))}</section>
 <section class="sec reach" id="contact" aria-labelledby="contact-h"><h2 id="contact-h">{t['reach']}</h2><p>{t['contact_d']}</p></section>
 {footer()}

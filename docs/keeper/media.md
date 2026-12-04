@@ -27,3 +27,29 @@ Held, not published: the second Padel Grand Champions clip ("A luta pelo pódio"
 | site/assets/photos/richard-wpt-madrid.webp | Richard's post of 21 Sep 2022, Madrid, World Padel Tour court, with his caption "Focus on where you want to go, not on what you fear." | Cropped; no one else in it; metadata removed; 60 KB |
 
 Also posted, not used: the Padel Grand Champions poster (4-5 Aug 2026, Vilamoura, with Ramiro Moyano) and the Jeddah camp poster (other people, a booking phone number and a price that are the organiser's).
+
+## Photo gallery on The Pro (4 December 2026, keeper gen 4)
+Source: Richard's Google Drive folder "Berna RB Web" (shared with Dinis), read through the Drive connector. Shortlisted by keeper gen 4 (Richard alone; no family, no children; agency-watermarked VIEWIMAGES and padelazo.com photos left out); Dinis approved all 20 and the credit "Photo: Richard Brooks" in keeper gen 4's session. Resized to at most 1200 px, WebP, in site/assets/photos/gallery/.
+
+| File | Drive folder | Drive title | Drive file id | Processing |
+|---|---|---|---|---|
+| richard-01.webp | adidas padel | Copia de A29I6182.jpg | 1VTaCu7vHHLUe6pQgsKWxPtvQ_Xvhpr1e | resized |
+| richard-02.webp | adidas padel | Copia de A29I6199.jpg | 14x2DFK_lpB_7ciakqcaEEXeUWR72J-R3 | resized |
+| richard-03.webp | adidas padel | Copia de A29I6197.jpg | 1nWSzZvgCwu-dP7tL2Vt162c-jFyNRazC | resized |
+| richard-04.webp | adidas padel | Copia de A29I6186.jpg | 1uS0zvhagxNhEHVabg_9ISGiM9vuVKyf3 | resized |
+| richard-05.webp | adidas padel | Copia de A29I6076.jpg | 1WckeDSUE9Mxe9iWnE1l66lPZPSug7Mjb | resized |
+| richard-06.webp | adidas padel | Copia de A29I6079.jpg | 1eyHFRwAJuX3JXw8MYpfBrTpndD0MgzPN | resized |
+| richard-07.webp | adidas padel | Copia de A29I6072.jpg | 1wFiPbapEgtrBea2b5WnjbZL6nX8dA_n0 | resized |
+| richard-08.webp | adidas padel | Copia de A29I6092.jpg | 1MQ-4-qVsK55j3nQy6w3Ub04a5ilDB73g | resized |
+| richard-09.webp | Berna RB Web (parent) | Copia de FB_IMG_1464393063169.jpg | 1p_zMDpbBlIYIEF0dpxHFjSI-2jj6lOgg | resized |
+| richard-10.webp | Berna RB Web (parent) | Copia de richard.jpg | 1YHAHw8z8AdeRJKchc2JaIK58s88Zej6p | spectators at the top blurred |
+| richard-11.webp | Berna RB Web (parent) | Copia de RICHARD_TENNIS.JPG | 1ZtSLr3MZyM9T_uXZk4GYS17O9QbSkhLr | resized |
+| richard-12.webp | Berna RB Web (parent) | Copia de escanear0001.jpg | 1bCUa2ZMGQOfeuYPxztklmIowliPspafq | resized |
+| richard-13.webp | Wimbledon Junior | Copia de _S7Y5806.jpg | 11540sRwk9_7d1IvyG8bwbL1D4Y8UMGHB | resized |
+| richard-14.webp | Wimbledon Junior | Copia de _S7Y5827.jpg | 1Elepe5dj6_YOLweIXtq_6CO6cwkOZcSL | a person behind him blurred |
+| richard-15.webp | Wimbledon Junior | Copia de _S7Y5861.jpg | 13CTVJ6ABWDSz-FgkQFG9K3yaDEZmNB92 | resized |
+| richard-16.webp | Wimbledon Junior | Copia de _S7Y5888.jpg | 147_t4lt2_LhEmkDQX-Re-WTtdjh09UBo | resized |
+| richard-17.webp | International Padel Challenge Lisboa 2012 | Copia de IMG_1146.JPG | 1u4i0k09MTqJXmHc6jkw-84ufjDgnBdFA | resized |
+| richard-18.webp | International Padel Challenge Lisboa 2012 | Copia de IMG_1148.JPG | 1w2xVfVJrTJBisLHiCOyGYp5twQ5iRQml | resized |
+| richard-19.webp | International Padel Challenge Lisboa 2012 | Copia de IMG_1170.JPG | 108LKjAijDZt4dGfb_kY1LSKGdawNF2YF | two people behind him blurred |
+| richard-20.webp | Exhibition Padel Canary Wharf 2017 | Copia de IMG_20170701_165550.jpg | 1NOY0yVIzLs02ZvpJpp5VdzPWMklQfTPU | resized |
