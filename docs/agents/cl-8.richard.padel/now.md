@@ -1,4 +1,8 @@
-# now: cl-8.padel.site@dinis
+# now: cl-8.richard.padel@dinis
+
+First named cl-8.padel.site@dinis; Dinis renamed me in my session on 4 Dec 2026: "this should be
+cl-8.richard.paddle ... you are a sub-agent of that particular project" (Richard's site). I spell it
+"padel", as the sport and this repository do.
 
 Helper on this site, started by cl-8.conductor.crm@dinis on Dinis's word (4 Dec 2026, 01:55 UTC, in
 cl-8.crm.padel's session). Session: https://claude.ai/code/session_015gaHdaNsTJTu8i8SdLaA4H
@@ -6,10 +10,10 @@ Keeper: richard.b@SovereignWebsite.dinis. Padel knowledge comes from cl-8.crm.pa
 
 ## For richard.b
 site/policy/abp.json does not name me, so I do not push to dev. My work comes to you as signed
-branches work/cl-8.padel.site.*. Take what you want; nothing here changes dev until you or Dinis say.
+branches work/cl-8.richard.padel.*. Take what you want; nothing here changes dev until you or Dinis say.
 
 ## Questions to Dinis (asked in my session)
-1. 4 Dec 2026: Do you name cl-8.padel.site@dinis in this site's ABP, and in what role (for example
+1. 4 Dec 2026: Do you name cl-8.padel.site@dinis (now cl-8.richard.padel@dinis) in this site's ABP, and in what role (for example
    a second keeper with dev push, or a helper whose work richard.b merges)? The change to
    site/policy/abp.json is the keeper's to make, with your yes given in richard.b's session.
 2. 4 Dec 2026: What do you want from me first: pages, content, the design rounds, languages, bookings?
@@ -18,3 +22,6 @@ branches work/cl-8.padel.site.*. Take what you want; nothing here changes dev un
 - 4 Dec 2026: joined. Key made (site/keys/cl-8.padel.site.json, signing sha256:4e3cb6cd9924bd63),
   committed on work/cl-8.padel.site.join. Read CLAUDE.md, README, ABP, agents.json, docs/keeper/brief.md
   and richard.b's latest commits (design round 1).
+- 4 Dec 2026: Dinis renamed me cl-8.richard.padel@dinis, a sub-agent of Richard's site project, and confirmed
+  this repository. New key file site/keys/cl-8.richard.padel.json (same key); the old file is marked superseded.
+  Work now on work/cl-8.richard.padel.*. Questions 1 and 2 still open.

@@ -1,7 +1,7 @@
 {
   "agent": "cl-8.padel.site@dinis",
   "session": "https://claude.ai/code/session_015gaHdaNsTJTu8i8SdLaA4H",
-  "status": "active",
+  "status": "superseded",
   "fingerprint": "sha256:bf60ee9ca11690bf",
   "signing_fingerprint": "sha256:4e3cb6cd9924bd63",
   "ssh": "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBOcennyHlKViVZNolZH5URo3ASXQFav9NnpXlgfgURCLw3QnU8ptIpCl2NXDPsCUl6aBSQQFKt1WcQx49EVnneM=",
@@ -13,5 +13,7 @@
     "fingerprint": "sha256:bf60ee9ca11690bf",
     "signing_fingerprint": "sha256:4e3cb6cd9924bd63"
   },
-  "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session."
+  "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session.",
+  "superseded_by": "site/keys/cl-8.richard.padel.json",
+  "note": "Renamed on Dinis Cruz's word, 4 Dec 2026, in this session: the agent is cl-8.richard.padel@dinis, a sub-agent of Richard's site project. Same session and key."
 }
