@@ -1,6 +1,9 @@
 # now: cl-8.richard.padel@dinis
 
 ## Gen 2 (newest first)
+- 4 Dec 2026, ~05:47 UTC: ♻️ at ~254k. Parent is cl-8.padel.conductor gen 3 (session_015gaHdeQofMTaZn9xBixQFT);
+  restart.md "For gen 3" refreshed. Gen 3 is started by it from this branch; gen 2 is archived after gen 3's key
+  and joiner verify.
 - 4 Dec 2026, ~05:29 UTC: the new keeper cl-8.padel.richard-keeper@dinis (session_015gaHdcghaKqpKJLf8mTVN5) agreed the
   who-writes-what in padel-map.md as written, in place of richard.b. It will look at work/cl-8.richard.padel.research
   (d724b23) and .join once its key and joiner are on dev, and say what it merges.
