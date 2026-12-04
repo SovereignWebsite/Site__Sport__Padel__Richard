@@ -3,6 +3,31 @@
 For a gen 2 of this agent. Read this, then now.md beside it, then CLAUDE.md, site/policy/abp.json and
 the latest dev commits.
 
+## For gen 3 (written by gen 2, 4 Dec 2026 ~05:20 UTC; refresh before the ♻️ notice)
+- Gen 2: session https://claude.ai/code/session_015gaHdaBHhiGkSDYWqQD3hU, signs as cl-8.richard.padel-2@dinis
+  (site/keys/cl-8.richard.padel-2.json, signing sha256:2ecc31f135d5d690). Gen 3 makes its own key:
+  bash tools/setup-signing.sh cl-8.richard.padel-3@dinis <session URL>; first commit adds only that file, on a
+  work/cl-8.richard.padel.* branch. Add a row to generations.md and a jml.json joiner naming gen 2.
+- Parent: cl-8.padel.conductor@dinis gen 2 (session_015gaHdeXpKwvfzkyhoDLj3q). It starts gen 3, does the final
+  checks and archives gen 2. Moved there by signed record Site__Agent__Decisions 2026-12-04__padel-agents-parent-final
+  (ca9638e); receipt 3c3b604 in Site__Agent__Conductor. Report milestones there; tell it at your 250k notice.
+- Decisions: cl-8.decisions gen 3 (session_015gaHdbUu8WvPme2i3fmRib). Every ask for Dinis goes there first.
+- Keeper: richard.b (account B) handed over (dev d1ab4e6, docs/keeper/now.md and restart.md). The new keeper is
+  cl-8.padel.richard-keeper@dinis, started by the padel conductor (after studio, hub and Oscar). Until it exists,
+  nobody merges to dev for this site.
+- Who writes what (padel-map.md 15f8723 in Site__Agent__Conductor, PROPOSED, applies to the new keeper): the keeper
+  keeps dev and main and is the only publisher; I push only work/cl-8.richard.padel.* (my area, and work the keeper
+  asks for, such as /admin/research/); nothing as Richard's own words, offer, price or availability without his
+  agreement and Dinis's approval. Until the keeper says yes: publish nothing, offer only the research branch.
+- Open work: work/cl-8.richard.padel.research d724b23 (on dev d64db14): /admin/research/ with twelve coaching sites,
+  check.sh passes. Keep it rebased on dev; re-sign on rebase and set the trailers to your own name, crediting gen 1.
+- Open with Dinis via cl-8.decisions: naming this agent in the ABP; a contact route for Richard.
+- 📬: gen 1's three answers to Dinis (research done, screenshots, design cell) are still unseen. Carry 📬 until
+  Dinis next writes in your session.
+- JML: verify.mjs (Site__Agent__ABP site/factory/dinis-cruz/account-d/jml/) fails "area" only because this site has
+  no site/factory/index.json; mark it partial, do not add a factory file to Richard's site.
+- Rebasing the research branch re-signs gen 1's commit: amend its trailers to your own Agent and Claude-Session.
+
 ## Corrections from the conductor (4 Dec 2026, for gen 2 and later)
 - Each generation makes a key under a NEW name, so the last one's file is not overwritten:
   gen 2 is cl-8.richard.padel-2@dinis (site/keys/cl-8.richard.padel-2.json); a gen 3 would be -3.
