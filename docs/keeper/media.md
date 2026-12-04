@@ -53,3 +53,11 @@ Source: Richard's Google Drive folder "Berna RB Web" (shared with Dinis), read t
 | richard-18.webp | International Padel Challenge Lisboa 2012 | Copia de IMG_1148.JPG | 1w2xVfVJrTJBisLHiCOyGYp5twQ5iRQml | resized |
 | richard-19.webp | International Padel Challenge Lisboa 2012 | Copia de IMG_1170.JPG | 108LKjAijDZt4dGfb_kY1LSKGdawNF2YF | two people behind him blurred |
 | richard-20.webp | Exhibition Padel Canary Wharf 2017 | Copia de IMG_20170701_165550.jpg | 1NOY0yVIzLs02ZvpJpp5VdzPWMklQfTPU | resized |
+
+## Reel (internal, not published)
+Richard's reel is made by the padel production studio (director cl-8.padel.studio, editor cl-8.padel.production) in Site__Sport__Padel docs/studio/productions/richard-reel/. Nothing in it is published before Dinis approves the exact cut and Richard consents.
+
+| Item | Source | Use |
+|---|---|---|
+| richard-pro-padel-player-14.23-28.00.mp4 (sha256 624189d630dfbbcf..., 13.8 s, no audio) | video/richard-tennis-vs-padel.mp4 in vault 5yxjm2l6, source 14.233 to 28.000 s (the "JUGADOR PROFESIONAL / PRO PLAYER" half), cut by keeper gen 5, sent by SG/Send transfer (not in git); download allowed by Dinis in production's session, 23:27Z, 4 Dec 2026 | Reel v0.7 (Site__Sport__Padel 3bc99c6), bars 7 to 8, at 11.99 to 15.93 s: 4.000 to 8.000 s of the cut file (source 18.233 to 22.233 s), played about 1.5% fast; his burnt-in caption kept; credit "Photos and video: Richard's Instagram, @richardbrooks_" |
+| Music | Suno "Padel Reel Cue v1" (089af09a-0309-4f7f-8bbe-d1c85a6097c0), given by Dinis in keeper gen 5's session, 23:01Z, 4 Dec 2026 | The reel's soundtrack |
