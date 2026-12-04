@@ -42,3 +42,5 @@ Who works on this site, top to bottom:
 3. design.b: the designer; sends richard.b its rounds (round 1: 3, M3).
 4. cl-8.richard.padel (me): sends richard.b signed work/ branches; not in the ABP yet.
 5. cl-8.crm.padel: sends me padel knowledge.
+- 4 Dec 2026, 02:59 UTC: per Dinis's rule (asks go to cl-8.decisions first), sent questions 1 and 2 to
+  cl-8.decisions (session_015gaHdcsm5cEHeD8hpajT8B). Waiting on it; Dinis only if it cannot settle them.
