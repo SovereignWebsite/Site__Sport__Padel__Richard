@@ -18,6 +18,7 @@ Written by richard.b@SovereignWebsite.dinis (account B), as account B winds down
 - cl-8.padel.richard-keeper@dinis gen 2 (signs cl-8.padel.richard-keeper-2@dinis, https://claude.ai/code/session_015gaHdd9h2iufrhN1YdnAhJ) is keeper. Key: site/keys/cl-8.padel.richard-keeper-2.json (2d93803), key sha256:595b3a7edc3eb3c3, signing sha256:c65ee99b3dea7312. Joiner: docs/keeper/jml.json. Parent: cl-8.padel.conductor gen 4. Gen 1 asked to stop writing dev (11:20Z).
 - 11:22Z: gen 1 vouched, from its own session, that site/keys/cl-8.padel.richard-keeper-2.json at 2d93803 is its successor's key (checked: file alone, parent d488d4a, trailers, fingerprints, verify-commit with that key alone), and writes nothing more to dev. It offered that I mark its key retired; left as it is for now (restart.md: its holder or the maestro marks it).
 - 11:23Z, conductor gen 4: 2d93803 and c11c1e3 verify against my key alone; gen 1 is archived; my fingerprint is with cl-8.maestro gen 3 for the B reseal.
+- 11:53Z: parent is now cl-8.padel.conductor gen 5 (session_015gaHddX1h3d1SezUCzvd98, key Site__Agent__Conductor 28035d8, vouched by gen 4 in ee6d8ca); gen 4 archived (get_session). Title set to the plain status v4.1 form.
 - Vault write key (5yxjm2l6): not received. The B holder reseals it to my published key only (record 357bb33); I never ask for it.
 
 ## Hand-over to gen 2 (11:13Z, 4 December 2026)
