@@ -36,23 +36,9 @@ branches work/cl-8.richard.padel.*. Take what you want; nothing here changes dev
 | ~01:59 UTC | A screenshot of the site? | ~02:00, four sent (v0.1.10) | not yet |
 | ~01:59 UTC | Is there a design cell? | ~02:00, yes: design.b (Site__Agent__Design) | not yet |
 
-```
-Dinis (owner)
-   |
-   v
-richard.b
-keeper, pushes dev
-   ^
-   | rounds, rating
-design.b
-designer (round 1: 3, M3)
-   .
-richard.b
-   ^
-   | signed work/ branches
-cl-8.richard.padel (me)
-not in the ABP yet
-   ^
-   | padel knowledge
-cl-8.crm.padel
-```
+Who works on this site, top to bottom:
+1. Dinis: the owner until handover.
+2. richard.b: the keeper; the only one who pushes to dev.
+3. design.b: the designer; sends richard.b its rounds (round 1: 3, M3).
+4. cl-8.richard.padel (me): sends richard.b signed work/ branches; not in the ABP yet.
+5. cl-8.crm.padel: sends me padel knowledge.
