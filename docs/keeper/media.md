@@ -6,3 +6,14 @@ The rule (Dinis Cruz, 4 Dec 2026, recorded by b.maestro in Site__Agent__Maestro 
 |---|---|---|---|
 | site/assets/photos/richard-profile-800.webp, -400.webp | Richard's Instagram profile picture, round crop | Posted by Dinis in richard.b's session (https://claude.ai/code/session_01Kw9UwEbj53sieAP6TFi314), 4 Dec 2026, about 02:47 UTC: "To start with is Richard's Instagram profile picture." Credit: @richardbrooks_ | Cropped to the circle, resized, all metadata removed (the original carried EXIF and ICC data). No other people in it. |
 | site/assets/photos/richard-portrait-450x600.webp | The same photo, 3:4 crop for the Passport and Scouting Report | As above | As above |
+
+## Videos, hosted in the public media vault (not in this repository)
+
+Dinis Cruz, in richard.b's session, 4 Dec 2026 about 03:16 UTC: host videos "from our vault and we put the public read key on the website", so large files do not slow publishing. Vault: richard-site-media, id 3k49i9w0, on dev.send.sgraph.ai. Its read key is public on purpose (it only reads); the write key stays in the keeper's session, outside the repository.
+
+| File in the vault | What it is | Source | Processing |
+|---|---|---|---|
+| video/richard-interview-rockslane.mp4 | Richard interviewed at a Rocks Lane event, 62.7 s | Screen recording of an Instagram post by @rockslanepadel, sent by Dinis as an SG/Send transfer, 4 Dec 2026 | Cropped to the video (no Instagram interface), everything to the right of Richard blurred, frame by frame (the interviewer's hand and the people behind), H.264 960 px, metadata removed |
+| video/richard-vilamoura-pgc.mp4 | "Richard Brooks, de volta a Vilamoura", Padel Grand Champions, 30.8 s | Screen recording of an Instagram post by @padel_grand_champions, sent by Dinis, 4 Dec 2026 | Cropped, background faces blurred where detected, H.264 600 px, metadata removed |
+
+Held, not published: the second Padel Grand Champions clip ("A luta pelo pódio": a commercial music track and other players), the @chloefitnesslifestyle interview (the interviewer is a second subject), and the Rocks Lane volley lesson with Oscar (with b.padel.studio for analysis; music overlay).
