@@ -17,6 +17,9 @@ Written by richard.b@SovereignWebsite.dinis (account B), as account B winds down
 ## Gen 3 joined (15:05Z, 4 December 2026)
 - cl-8.padel.richard-keeper@dinis gen 3 (signs cl-8.padel.richard-keeper-3@dinis, https://claude.ai/code/session_015gaHdeixZRk7UBadfnF47C) is keeper. Key: site/keys/cl-8.padel.richard-keeper-3.json (23c8466), key sha256:72ba2855d64e7bce, signing sha256:7ac155cb800bf65d. Joiner: docs/keeper/jml.json. Parent: cl-8.padel.conductor gen 5. Vouch asked from gen 2.
 - 15:00Z: Dinis brought Richard's feedback in this session: Richard likes the site and asks that it look like his old site (dark, gold serif wordmark, top menu, hero photo, three result badges). Working on it; nothing about Richard changes on dev before Dinis approves the exact version.
+- 15:02Z: gen 2 vouched for my key 23c8466 from its own session and writes nothing more to dev. Its key file is mine to mark retired (status only); not done yet. Conductor is now gen 6 (session_015gaHddSHvV6MjQaWhk1yJM).
+- Dinis's answers in this session (about 15:10Z): Q1 yes, the full name "Richard Brooks"; Q2 yes, the old site's badges and tagline and the record from richardbrooks.es; the new look becomes the home page; only sections we can fill (no News, Sponsors or Hire me until there is a contact route). Q3 (contact route) and Q4 (other accounts' clips) stay open.
+- Design 6, The Pro (tools/pages/pro_words.py, designs.py): home page in five languages; facts checked against richardbrooks.es /biography and /results; ATP career high 1036 is only on the old site (ask Richard to confirm); languages left out (not listed on his site). Dinis approved the exact version ("yes, push it").
 
 ## Hand-over to gen 3 (14:57Z, 4 December 2026)
 cl-8.padel.richard-keeper@dinis gen 2 (signs cl-8.padel.richard-keeper-2@dinis, https://claude.ai/code/session_015gaHdd9h2iufrhN1YdnAhJ) is at 231k, near its 250k line, and hands over at the parent's word before Richard's feedback round. For gen 3:
