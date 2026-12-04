@@ -37,10 +37,22 @@ branches work/cl-8.richard.padel.*. Take what you want; nothing here changes dev
 | ~01:59 UTC | Is there a design cell? | ~02:00, yes: design.b (Site__Agent__Design) | not yet |
 
 ```
- Dinis (owner until handover)
+Dinis (owner)
    |
-   +-- richard.b (keeper, pushes dev) <---- design.b (designer: brief, rounds; round 1 = 3, M3)
-   |       ^
-   |       | signed work/ branches
-   +-- cl-8.richard.padel (me, not yet in the ABP) <---- cl-8.crm.padel (padel knowledge)
+   v
+richard.b
+keeper, pushes dev
+   ^
+   | rounds, rating
+design.b
+designer (round 1: 3, M3)
+   .
+richard.b
+   ^
+   | signed work/ branches
+cl-8.richard.padel (me)
+not in the ABP yet
+   ^
+   | padel knowledge
+cl-8.crm.padel
 ```
