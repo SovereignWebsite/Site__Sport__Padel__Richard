@@ -1,5 +1,5 @@
 {
- "about": "Six design previews for Richard's site, each a different idea, in five languages. Design 6, The Pro, is the home page.",
+ "about": "Five design previews for Richard's site, each a different idea, in five languages. Design 1, The Pro, is the home page.",
  "languages": [
   {
    "code": "en-GB",
@@ -23,6 +23,21 @@
   }
  ],
  "designs": [
+  {
+   "id": "pro",
+   "name": "The Pro",
+   "idea": "Richard's old site, brought up to date: dark and gold, his name as the logo, his record first.",
+   "url": "https://richard.padel.sport.sovereignweb.site/designs/pro/",
+   "languages": {
+    "en-GB": "https://richard.padel.sport.sovereignweb.site/designs/pro/",
+    "es-ES": "https://richard.padel.sport.sovereignweb.site/designs/pro/es/",
+    "ca": "https://richard.padel.sport.sovereignweb.site/designs/pro/ca/",
+    "es-AR": "https://richard.padel.sport.sovereignweb.site/designs/pro/es-ar/",
+    "es-MX": "https://richard.padel.sport.sovereignweb.site/designs/pro/es-mx/"
+   },
+   "preview": "https://richard.padel.sport.sovereignweb.site/assets/designs/pro-en.jpg",
+   "share_card": "https://richard.padel.sport.sovereignweb.site/assets/share/design-pro.jpg"
+  },
   {
    "id": "board",
    "name": "Tactics Board",
@@ -54,21 +69,6 @@
    "share_card": "https://richard.padel.sport.sovereignweb.site/assets/share/design-passport.jpg"
   },
   {
-   "id": "scouting",
-   "name": "Scouting Report",
-   "idea": "The visitor first: three questions about your game, and the report suggests where to start.",
-   "url": "https://richard.padel.sport.sovereignweb.site/designs/scouting/",
-   "languages": {
-    "en-GB": "https://richard.padel.sport.sovereignweb.site/designs/scouting/",
-    "es-ES": "https://richard.padel.sport.sovereignweb.site/designs/scouting/es/",
-    "ca": "https://richard.padel.sport.sovereignweb.site/designs/scouting/ca/",
-    "es-AR": "https://richard.padel.sport.sovereignweb.site/designs/scouting/es-ar/",
-    "es-MX": "https://richard.padel.sport.sovereignweb.site/designs/scouting/es-mx/"
-   },
-   "preview": "https://richard.padel.sport.sovereignweb.site/assets/designs/scouting-en.jpg",
-   "share_card": "https://richard.padel.sport.sovereignweb.site/assets/share/design-scouting.jpg"
-  },
-  {
    "id": "draw",
    "name": "The Draw",
    "idea": "Progress: a tournament draw from first lesson to final, each round a step of coaching.",
@@ -97,21 +97,6 @@
    },
    "preview": "https://richard.padel.sport.sovereignweb.site/assets/designs/ticket-en.jpg",
    "share_card": "https://richard.padel.sport.sovereignweb.site/assets/share/design-ticket.jpg"
-  },
-  {
-   "id": "pro",
-   "name": "The Pro",
-   "idea": "Richard's old site, brought up to date: dark and gold, his name as the logo, his record first.",
-   "url": "https://richard.padel.sport.sovereignweb.site/designs/pro/",
-   "languages": {
-    "en-GB": "https://richard.padel.sport.sovereignweb.site/designs/pro/",
-    "es-ES": "https://richard.padel.sport.sovereignweb.site/designs/pro/es/",
-    "ca": "https://richard.padel.sport.sovereignweb.site/designs/pro/ca/",
-    "es-AR": "https://richard.padel.sport.sovereignweb.site/designs/pro/es-ar/",
-    "es-MX": "https://richard.padel.sport.sovereignweb.site/designs/pro/es-mx/"
-   },
-   "preview": "https://richard.padel.sport.sovereignweb.site/assets/designs/pro-en.jpg",
-   "share_card": "https://richard.padel.sport.sovereignweb.site/assets/share/design-pro.jpg"
   }
  ]
 }

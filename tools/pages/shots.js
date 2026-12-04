@@ -12,7 +12,7 @@ const server = http.createServer((q, r) => {
   r.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); r.end(fs.readFileSync(f));
 }).listen(0);
 const port = server.address().port;
-const slugs = ['board', 'passport', 'scouting', 'draw', 'ticket', 'pro'];
+const slugs = ['pro', 'board', 'passport', 'draw', 'ticket'];
 const langs = { en: '', es: 'es/', ca: 'ca/', 'es-ar': 'es-ar/', 'es-mx': 'es-mx/' };
 const hide = '.preview,.sws-top,.family-credit{display:none!important}';
 (async () => {

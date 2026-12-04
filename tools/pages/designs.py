@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate site/designs/: six design previews, each built on a different idea, each in five languages.
+"""Generate site/designs/: five design previews, each built on a different idea, each in five languages.
 Run from the repository root: python3 tools/pages/designs.py
 Placeholder words only (tools/pages/i18n.py): no facts about Richard, no photos or likeness, no web fonts."""
 import sys, os, shutil
@@ -10,7 +10,8 @@ import vault
 
 EMBED = '<script src="https://padel.sport.sovereignweb.site/studio/embed.js" defer></script>'
 SKIP = {"en": "Skip to content", "es": "Saltar al contenido", "ca": "Salta al contingut", "es-ar": "Saltar al contenido", "es-mx": "Saltar al contenido"}
-SLUGS = ["board", "passport", "scouting", "draw", "ticket", "pro"]
+SLUGS = ["pro", "board", "passport", "draw", "ticket"]  # picker order: The Pro first (Dinis, 4 Dec: keep 1, 2, 4 and 5; Scouting Report removed)
+NIX = {"board": 0, "passport": 1, "scouting": 2, "draw": 3, "ticket": 4, "pro": 5}  # index into T[lang]["names"] and ["ideas"]
 BASE_CSS = """footer a,main a{overflow-wrap:anywhere}
 .preview{font:1rem/1.4 system-ui,sans-serif;padding:.3rem 12rem .3rem .8rem;display:flex;gap:.6rem;align-items:center;position:relative;min-height:3.2rem}
 .preview p{margin:0}.dtag{font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1px dashed currentColor;border-radius:4px;padding:.05rem .45rem}
@@ -61,7 +62,7 @@ def preview(t, slug, lang, home=False, sub=""):
     cur = slug if slug else None
     cards = "".join(
         f'<li><a href="/{path(d, lang, home and d == HOME)}"{" aria-current=\"page\"" if d == cur else ""}>'
-        f'<img src="/assets/designs/{d}-{lang}.jpg" width="960" height="600" alt="" loading="lazy" decoding="async"><span>{i + 1}. {t["names"][i]}</span></a></li>'
+        f'<img src="/assets/designs/{d}-{lang}.jpg" width="960" height="600" alt="" loading="lazy" decoding="async"><span>{i + 1}. {t["names"][NIX[d]]}</span></a></li>'
         for i, d in enumerate(SLUGS))
     links = "".join(f'<li><a href="/{path(slug, c, home)}{sub}" hreflang="{h}" lang="{h}"{" aria-current=\"page\"" if c == lang else ""}>{n}</a></li>' for c, h, _, n in LANGS)
     cur_name = dict((c, n) for c, _, _, n in LANGS)[lang]
@@ -428,7 +429,7 @@ def ticket(lang):
     return page("ticket", lang, f"{t['names'][4]}: Richard", t["ideas"][4], TK_CSS, body)
 
 
-# ------------------------------------------------------------------ 6. The Pro: Richard's old site, brought up to date (Dinis, 4 Dec)
+# ------------------------------------------------------------------ The Pro (design 1 in the picker): Richard's old site, brought up to date (Dinis, 4 Dec)
 from pro_words import P as PW
 for _c in T:  # design 6 joins the five in the picker and the index
     if len(T[_c]["names"]) == 5:
@@ -438,9 +439,9 @@ PRO_CSS = """:root{--bg:#0c0c0d;--surface:#151517;--line:rgba(212,178,94,.28);--
 body{background:var(--bg);color:var(--fg);font:18px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
 a{color:var(--gold)}.preview{background:#000;color:var(--muted)}
 .serif,.pro-nav .mono,.wm,.sec h2,.card b{font-family:"Cormorant Garamond","Cormorant","Trajan Pro",Garamond,"Iowan Old Style",Georgia,serif}
-.pro-nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:1.5rem;padding:.6rem max(1.25rem,calc((100vw - 72rem)/2));background:rgba(12,12,13,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.pro-nav .mono{font-size:1.7rem;color:var(--cream);text-decoration:none;letter-spacing:-.06em;line-height:1}
-.pro-nav ul{display:flex;flex-wrap:wrap;gap:.2rem 1.4rem;list-style:none;margin:0 auto;padding:0}
+.pro-nav{position:sticky;top:0;z-index:30;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1.5rem;padding:.6rem max(1.25rem,calc((100vw - 72rem)/2 + 1.25rem));background:rgba(12,12,13,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.pro-nav .mono{justify-self:start;font-size:1.7rem;color:var(--cream);text-decoration:none;letter-spacing:-.06em;line-height:1}
+.pro-nav ul{display:flex;flex-wrap:wrap;justify-content:center;gap:.2rem 1.8rem;list-style:none;margin:0;padding:0}
 .pro-nav ul a{color:var(--fg);text-decoration:none;font-size:1rem;display:inline-block;padding:.45rem 0}.pro-nav ul a:hover,.pro-nav ul a:focus-visible{color:var(--gold)}
 .phero{position:relative;min-height:min(92svh,52rem);display:grid;place-items:center;text-align:center;overflow:hidden;background:#000;padding:4rem 1.25rem 3rem}
 .phero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;filter:grayscale(.35) brightness(.75)}
@@ -450,7 +451,7 @@ a{color:var(--gold)}.preview{background:#000;color:var(--muted)}
 .wm{margin:.6rem 0 1rem;color:var(--cream);font-weight:500;line-height:.86;text-transform:uppercase;text-shadow:0 4px 30px rgba(0,0,0,.6)}
 .wm .l1,.wm .l2{display:flex;justify-content:center;align-items:center}
 .wm .l1{font-size:clamp(3.4rem,13vw,7.8rem);letter-spacing:.05em}
-.wm .l2{font-size:clamp(4rem,16vw,9.6rem);font-weight:700;letter-spacing:.02em}
+.wm .l2{font-size:clamp(4rem,16vw,9.6rem);font-weight:700;letter-spacing:.02em;padding-bottom:.22em}
 .wm svg{height:1.18em;width:auto;margin:0 .02em;flex:none;transform:translateY(.12em)}
 .tag{margin:0 auto;max-width:40rem;font-size:clamp(1.1rem,2.6vw,1.35rem);color:var(--fg)}
 .badges{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;list-style:none;margin:1.6rem 0 0;padding:0}
@@ -464,16 +465,17 @@ main{max-width:72rem;margin:0 auto;padding:0 1.25rem 3rem}
 .sec{padding:4.5rem 0 1rem;scroll-margin-top:4rem}
 .sec>.kick{font-size:.85rem}.sec h2{font-weight:500;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.05;margin:.4rem 0 1.6rem;color:var(--cream)}
 .sec h2::after{content:"";display:block;width:3.5rem;height:2px;background:var(--gold);margin-top:1rem}
-.prof{display:grid;grid-template-columns:minmax(0,20rem) 1fr;gap:3rem;align-items:start}
+.prof{display:grid;grid-template-columns:minmax(0,20rem) minmax(0,1fr);gap:3rem;align-items:center}
 .prof figure{margin:0}.prof img{display:block;width:100%;height:auto;border-radius:4px;border:1px solid var(--line);filter:grayscale(.15)}.prof figcaption{margin-top:.5rem;font-size:.9rem;color:var(--muted)}.prof figcaption a{color:var(--muted)}
-.prof p{margin:0 0 1.1rem;font-size:1.15rem;max-width:38rem}
+.prof p{margin:0 0 1.1rem;font-size:1.2rem;line-height:1.7;max-width:40rem}.prof p:last-child{margin-bottom:0}
 .cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1rem}
+@media (min-width:62rem){.cards{grid-template-columns:repeat(4,1fr)}.card:last-child{grid-column:span 2}}
 .card{background:var(--surface);border:1px solid var(--line);border-top:2px solid var(--gold);padding:1.6rem 1.4rem}.card b{display:block;color:var(--gold);font-size:2.6rem;font-weight:600;line-height:1}.card span{display:block;margin-top:.6rem;color:var(--fg)}
-.sec .vid{margin:0}.sec .vid h2{display:none}.sec .vgrid video,.sec .vgrid img,.sec .prow img{border-radius:4px}
+.sec .vid{margin:0;max-width:none}.sec .prow{grid-template-columns:1fr 1fr;gap:1.2rem}.sec .prow img{aspect-ratio:4/3;object-fit:cover;object-position:50% 30%}.sec .vgrid{grid-template-columns:repeat(auto-fill,minmax(16rem,1fr))}.sec .vid h2{display:none}.sec .vgrid video,.sec .vgrid img,.sec .prow img{border-radius:4px}
 .illus{color:var(--muted);font-size:1rem}
 .reach p{max-width:38rem;color:var(--muted)}
 footer{border-top:1px solid var(--line);margin-top:4rem;padding-top:1rem;font-size:.85rem;color:var(--muted)}footer a{color:var(--fg)}
-@media (max-width:48rem){.pro-nav{gap:.8rem}.pro-nav ul{gap:0 1rem;margin:0}.prof{grid-template-columns:1fr}.prof figure{max-width:15rem}.phero{min-height:auto;padding-top:5rem}}"""
+@media (max-width:48rem){.pro-nav{display:flex;gap:.8rem}.pro-nav ul{gap:0 1rem}.sec .prow{grid-template-columns:1fr}.prof{grid-template-columns:1fr}.prof figure{max-width:15rem}.phero{min-height:auto;padding-top:5rem}}"""
 
 TROPHY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3V3zm0 4H6v1a2 2 0 0 0 1.2 1.8L7 7zm10 0v2.8A2 2 0 0 0 18 8V7h-1z"/></svg>'
 
@@ -567,13 +569,13 @@ def thumb(s, lang, i, t):
     f = f"assets/designs/{s}-{lang}.jpg"
     if os.path.exists("site/" + f):
         return f'<img src="/{f}" width="960" height="600" alt="" loading="lazy" decoding="async">'
-    return f'<span class="sw sw{i + 1}"><span>{t["names"][i]}</span></span>'
+    return f'<span class="sw sw{i + 1}"><span>{t["names"][NIX[s]]}</span></span>'
 
 
 def index(lang):
     t = T[lang]
     cards = "".join(f'<li><a class="card" href="/{path(s, lang)}">{thumb(s, lang, i, t)}'
-                    f'<span class="txt"><strong>{i + 1}. {t["names"][i]}{" (" + t["is_home"] + ")" if s == HOME else ""}</strong><span class="d">{t["ideas"][i]}</span></span></a></li>' for i, s in enumerate(SLUGS))
+                    f'<span class="txt"><strong>{i + 1}. {t["names"][NIX[s]]}{" (" + t["is_home"] + ")" if s == HOME else ""}</strong><span class="d">{t["ideas"][i]}</span></span></a></li>' for i, s in enumerate(SLUGS))
     body = f"""<main id="main">
 <div class="mark">{t['ix_mark']}</div><h1>{t['ix_h1']}</h1>
 <p>{t['ix_lede']}</p><p>{t['ix_pick']}</p>
@@ -589,9 +591,9 @@ def index(lang):
 def data():
     import json
     t = T["en"]
-    return json.dumps({"about": "Six design previews for Richard's site, each a different idea, in five languages. Design 6, The Pro, is the home page.",
+    return json.dumps({"about": "Five design previews for Richard's site, each a different idea, in five languages. Design 1, The Pro, is the home page.",
         "languages": [{"code": h, "path": p} for _, h, p, _ in LANGS],
-        "designs": [{"id": s, "name": t["names"][i], "idea": t["ideas"][i], "url": U + path(s, "en"),
+        "designs": [{"id": s, "name": t["names"][NIX[s]], "idea": t["ideas"][NIX[s]], "url": U + path(s, "en"),
                      "languages": {h: U + path(s, c) for c, h, _, _ in LANGS},
                      "preview": U + f"assets/designs/{s}-en.jpg", "share_card": U + f"assets/share/design-{s}.jpg"} for i, s in enumerate(SLUGS)]},
         indent=1, ensure_ascii=False) + "\n"
@@ -605,6 +607,7 @@ if __name__ == "__main__":
         write(f"site/{path('', c)}index.html", index(c))
         write(f"site/{path('', c, True)}index.html", pro(c, home=True))
         write(f"site/{path('', c, True)}plays/index.html", plays_page("pro", c, home=True))
-        for slug, fn in zip(SLUGS, [board, passport, scouting, draw, ticket, pro]):
+        shutil.rmtree("site/designs/scouting", ignore_errors=True)  # removed at Dinis's word, 4 Dec
+        for slug, fn in zip(SLUGS, [pro, board, passport, draw, ticket]):
             write(f"site/{path(slug, c)}index.html", fn(c))
             write(f"site/{path(slug, c)}plays/index.html", plays_page(slug, c))

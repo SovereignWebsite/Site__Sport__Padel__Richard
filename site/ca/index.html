@@ -81,9 +81,9 @@ body{padding-bottom:5rem}
 body{background:var(--bg);color:var(--fg);font:18px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
 a{color:var(--gold)}.preview{background:#000;color:var(--muted)}
 .serif,.pro-nav .mono,.wm,.sec h2,.card b{font-family:"Cormorant Garamond","Cormorant","Trajan Pro",Garamond,"Iowan Old Style",Georgia,serif}
-.pro-nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:1.5rem;padding:.6rem max(1.25rem,calc((100vw - 72rem)/2));background:rgba(12,12,13,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.pro-nav .mono{font-size:1.7rem;color:var(--cream);text-decoration:none;letter-spacing:-.06em;line-height:1}
-.pro-nav ul{display:flex;flex-wrap:wrap;gap:.2rem 1.4rem;list-style:none;margin:0 auto;padding:0}
+.pro-nav{position:sticky;top:0;z-index:30;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1.5rem;padding:.6rem max(1.25rem,calc((100vw - 72rem)/2 + 1.25rem));background:rgba(12,12,13,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.pro-nav .mono{justify-self:start;font-size:1.7rem;color:var(--cream);text-decoration:none;letter-spacing:-.06em;line-height:1}
+.pro-nav ul{display:flex;flex-wrap:wrap;justify-content:center;gap:.2rem 1.8rem;list-style:none;margin:0;padding:0}
 .pro-nav ul a{color:var(--fg);text-decoration:none;font-size:1rem;display:inline-block;padding:.45rem 0}.pro-nav ul a:hover,.pro-nav ul a:focus-visible{color:var(--gold)}
 .phero{position:relative;min-height:min(92svh,52rem);display:grid;place-items:center;text-align:center;overflow:hidden;background:#000;padding:4rem 1.25rem 3rem}
 .phero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;filter:grayscale(.35) brightness(.75)}
@@ -93,7 +93,7 @@ a{color:var(--gold)}.preview{background:#000;color:var(--muted)}
 .wm{margin:.6rem 0 1rem;color:var(--cream);font-weight:500;line-height:.86;text-transform:uppercase;text-shadow:0 4px 30px rgba(0,0,0,.6)}
 .wm .l1,.wm .l2{display:flex;justify-content:center;align-items:center}
 .wm .l1{font-size:clamp(3.4rem,13vw,7.8rem);letter-spacing:.05em}
-.wm .l2{font-size:clamp(4rem,16vw,9.6rem);font-weight:700;letter-spacing:.02em}
+.wm .l2{font-size:clamp(4rem,16vw,9.6rem);font-weight:700;letter-spacing:.02em;padding-bottom:.22em}
 .wm svg{height:1.18em;width:auto;margin:0 .02em;flex:none;transform:translateY(.12em)}
 .tag{margin:0 auto;max-width:40rem;font-size:clamp(1.1rem,2.6vw,1.35rem);color:var(--fg)}
 .badges{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;list-style:none;margin:1.6rem 0 0;padding:0}
@@ -107,16 +107,17 @@ main{max-width:72rem;margin:0 auto;padding:0 1.25rem 3rem}
 .sec{padding:4.5rem 0 1rem;scroll-margin-top:4rem}
 .sec>.kick{font-size:1rem}.sec h2{font-weight:500;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.05;margin:.4rem 0 1.6rem;color:var(--cream)}
 .sec h2::after{content:"";display:block;width:3.5rem;height:2px;background:var(--gold);margin-top:1rem}
-.prof{display:grid;grid-template-columns:minmax(0,20rem) 1fr;gap:3rem;align-items:start}
+.prof{display:grid;grid-template-columns:minmax(0,20rem) minmax(0,1fr);gap:3rem;align-items:center}
 .prof figure{margin:0}.prof img{display:block;width:100%;height:auto;border-radius:4px;border:1px solid var(--line);filter:grayscale(.15)}.prof figcaption{margin-top:.5rem;font-size:1rem;color:var(--muted)}.prof figcaption a{color:var(--muted)}
-.prof p{margin:0 0 1.1rem;font-size:1.15rem;max-width:38rem}
+.prof p{margin:0 0 1.1rem;font-size:1.2rem;line-height:1.7;max-width:40rem}.prof p:last-child{margin-bottom:0}
 .cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1rem}
+@media (min-width:62rem){.cards{grid-template-columns:repeat(4,1fr)}.card:last-child{grid-column:span 2}}
 .card{background:var(--surface);border:1px solid var(--line);border-top:2px solid var(--gold);padding:1.6rem 1.4rem}.card b{display:block;color:var(--gold);font-size:2.6rem;font-weight:600;line-height:1}.card span{display:block;margin-top:.6rem;color:var(--fg)}
-.sec .vid{margin:0}.sec .vid h2{display:none}.sec .vgrid video,.sec .vgrid img,.sec .prow img{border-radius:4px}
+.sec .vid{margin:0;max-width:none}.sec .prow{grid-template-columns:1fr 1fr;gap:1.2rem}.sec .prow img{aspect-ratio:4/3;object-fit:cover;object-position:50% 30%}.sec .vgrid{grid-template-columns:repeat(auto-fill,minmax(16rem,1fr))}.sec .vid h2{display:none}.sec .vgrid video,.sec .vgrid img,.sec .prow img{border-radius:4px}
 .illus{color:var(--muted);font-size:1rem}
 .reach p{max-width:38rem;color:var(--muted)}
 footer{border-top:1px solid var(--line);margin-top:4rem;padding-top:1rem;font-size:1rem;color:var(--muted)}footer a{color:var(--fg)}
-@media (max-width:48rem){.pro-nav{gap:.8rem}.pro-nav ul{gap:0 1rem;margin:0}.prof{grid-template-columns:1fr}.prof figure{max-width:15rem}.phero{min-height:auto;padding-top:5rem}}
+@media (max-width:48rem){.pro-nav{display:flex;gap:.8rem}.pro-nav ul{gap:0 1rem}.sec .prow{grid-template-columns:1fr}.prof{grid-template-columns:1fr}.prof figure{max-width:15rem}.phero{min-height:auto;padding-top:5rem}}
 </style>
 </head>
 <body class="d-pro">
@@ -138,7 +139,7 @@ footer{border-top:1px solid var(--line);margin-top:4rem;padding-top:1rem;font-si
     <li><a href="https://newsroom.sgit.ai/">Newsroom</a></li>
   </ul>
 </details>
-<aside class="preview" aria-label="Els sis dissenys"><p class="dtag" title="Esborrany: Richard encara no ha aprovat aquest text."><span aria-hidden="true">Esborrany</span><span class="sr">Esborrany: Richard encara no ha aprovat aquest text.</span></p><details class="picker langpick"><summary><span class="sr">Idioma: Català</span><span aria-hidden="true">CA</span></summary><div class="panel"><ul class="plangs"><li><a href="/" hreflang="en-GB" lang="en-GB">English</a></li><li><a href="/es/" hreflang="es-ES" lang="es-ES">Español</a></li><li><a href="/ca/" hreflang="ca" lang="ca" aria-current="page">Català</a></li><li><a href="/es-ar/" hreflang="es-AR" lang="es-AR">Español (Argentina)</a></li><li><a href="/es-mx/" hreflang="es-MX" lang="es-MX">Español (México)</a></li></ul></div></details><details class="picker fab"><summary><span class="fl">Tria un disseny · </span>6</summary><div class="panel"><p class="ptitle"><b>Tria un disseny.</b> Tria'n un, o barreja'n dos. El disseny triat serà la pàgina d'inici, amb les paraules que Richard acordi. Esborrany: Richard encara no ha aprovat aquest text.</p><ul class="pcards"><li><a href="/designs/board/ca/"><img src="/assets/designs/board-ca.jpg" width="960" height="600" alt="" loading="lazy" decoding="async"><span>1. La pissarra</span></a></li><li><a href="/designs/passport/ca/"><img src="/assets/designs/passport-ca.jpg" width="960" height="600" alt="" loading="lazy" decoding="async"><span>2. El passaport</span></a></li><li><a href="/designs/scouting/ca/"><img src="/assets/designs/scouting-ca.jpg" width="960" height="600" alt="" loading="lazy" decoding="async"><span>3. L'informe d'scouting</span></a></li><li><a href="/designs/draw/ca/"><img src="/assets/designs/draw-ca.jpg" width="960" height="600" alt="" loading="lazy" decoding="async"><span>4. El quadre</span></a></li><li><a href="/designs/ticket/ca/"><img src="/assets/designs/ticket-ca.jpg" width="960" height="600" alt="" loading="lazy" decoding="async"><span>5. L'entrada</span></a></li><li><a href="/ca/" aria-current="page"><img src="/assets/designs/pro-ca.jpg" width="960" height="600" alt="" loading="lazy" decoding="async"><span>6. El professional</span></a></li></ul><p><a href="/designs/ca/">Els sis, un al costat de l'altre</a></p></div></details></aside>
+<aside class="preview" aria-label="Els cinc dissenys"><p class="dtag" title="Esborrany: Richard encara no ha aprovat aquest text."><span aria-hidden="true">Esborrany</span><span class="sr">Esborrany: Richard encara no ha aprovat aquest text.</span></p><details class="picker langpick"><summary><span class="sr">Idioma: Català</span><span aria-hidden="true">CA</span></summary><div class="panel"><ul class="plangs"><li><a href="/" hreflang="en-GB" lang="en-GB">English</a></li><li><a href="/es/" hreflang="es-ES" lang="es-ES">Español</a></li><li><a href="/ca/" hreflang="ca" lang="ca" aria-current="page">Català</a></li><li><a href="/es-ar/" hreflang="es-AR" lang="es-AR">Español (Argentina)</a></li><li><a href="/es-mx/" hreflang="es-MX" lang="es-MX">Español (México)</a></li></ul></div></details><details class="picker fab"><summary><span class="fl">Tria un disseny · </span>5</summary><div class="panel"><p class="ptitle"><b>Tria un disseny.</b> Tria'n un, o barreja'n dos. El disseny triat serà la pàgina d'inici, amb les paraules que Richard acordi. Esborrany: Richard encara no ha aprovat aquest text.</p><ul class="pcards"><li><a href="/ca/" aria-current="page"><img src="/assets/designs/pro-ca.jpg" width="960" height="600" alt="" loading="lazy" decoding="async"><span>1. El professional</span></a></li><li><a href="/designs/board/ca/"><img src="/assets/designs/board-ca.jpg" width="960" height="600" alt="" loading="lazy" decoding="async"><span>2. La pissarra</span></a></li><li><a href="/designs/passport/ca/"><img src="/assets/designs/passport-ca.jpg" width="960" height="600" alt="" loading="lazy" decoding="async"><span>3. El passaport</span></a></li><li><a href="/designs/draw/ca/"><img src="/assets/designs/draw-ca.jpg" width="960" height="600" alt="" loading="lazy" decoding="async"><span>4. El quadre</span></a></li><li><a href="/designs/ticket/ca/"><img src="/assets/designs/ticket-ca.jpg" width="960" height="600" alt="" loading="lazy" decoding="async"><span>5. L'entrada</span></a></li></ul><p><a href="/designs/ca/">Els cinc, un al costat de l'altre</a></p></div></details></aside>
 <nav class="pro-nav" aria-label="Richard Brooks"><a class="mono" href="/ca/" aria-label="Richard Brooks">RB</a>
 <ul><li><a href="#profile">Perfil</a></li><li><a href="#results">Resultats</a></li><li><a href="#gallery">Galeria</a></li><li><a href="/ca/plays/">Jugades</a></li></ul></nav>
 <header class="phero">
