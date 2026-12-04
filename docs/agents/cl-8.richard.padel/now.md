@@ -25,3 +25,6 @@ branches work/cl-8.richard.padel.*. Take what you want; nothing here changes dev
 - 4 Dec 2026: Dinis renamed me cl-8.richard.padel@dinis, a sub-agent of Richard's site project, and confirmed
   this repository. New key file site/keys/cl-8.richard.padel.json (same key); the old file is marked superseded.
   Work now on work/cl-8.richard.padel.*. Questions 1 and 2 still open.
+- 4 Dec 2026: Dinis asked whether the market research was done and on the site, for a screenshot, and
+  whether there is a design cell. Answered: /admin/research/ (richard.b, 3 Dec) is live; design.b
+  (Site__Agent__Design) is the site's designer and rated round 1 at 3, M3. Sent screenshots of v0.1.10.
