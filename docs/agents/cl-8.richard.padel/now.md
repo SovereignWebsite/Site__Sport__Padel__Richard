@@ -28,3 +28,19 @@ branches work/cl-8.richard.padel.*. Take what you want; nothing here changes dev
 - 4 Dec 2026: Dinis asked whether the market research was done and on the site, for a screenshot, and
   whether there is a design cell. Answered: /admin/research/ (richard.b, 3 Dec) is live; design.b
   (Site__Agent__Design) is the site's designer and rated round 1 at 3, M3. Sent screenshots of v0.1.10.
+
+## Dinis's questions to me (asked, answered, seen)
+| Asked (4 Dec 2026) | Question | Answered | Seen by Dinis |
+|---|---|---|---|
+| ~01:59 UTC | Is the market research done and on the site? | ~02:00, yes: /admin/research/ | not yet |
+| ~01:59 UTC | A screenshot of the site? | ~02:00, four sent (v0.1.10) | not yet |
+| ~01:59 UTC | Is there a design cell? | ~02:00, yes: design.b (Site__Agent__Design) | not yet |
+
+```
+ Dinis (owner until handover)
+   |
+   +-- richard.b (keeper, pushes dev) <---- design.b (designer: brief, rounds; round 1 = 3, M3)
+   |       ^
+   |       | signed work/ branches
+   +-- cl-8.richard.padel (me, not yet in the ABP) <---- cl-8.crm.padel (padel knowledge)
+```
