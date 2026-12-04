@@ -1,0 +1,255 @@
+{
+  "schema": "agent.jml/1",
+  "event": "joiner",
+  "agent": "cl-8.richard.padel@dinis",
+  "account": "cl-8",
+  "cell": "CRM",
+  "session": "https://claude.ai/code/session_015gaHdaBHhiGkSDYWqQD3hU",
+  "at": "2026-12-04T04:30Z",
+  "standard": "https://github.com/SovereignWebsite/Site__Agent__ABP/blob/dev/site/factory/dinis-cruz/account-d/jml/README.md",
+  "change": "",
+  "checks": [
+    {
+      "group": "identity",
+      "id": "name",
+      "label": "Name as signed and as titled",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "commit": "60ed853",
+        "cmd": "git log -1 --format=%B 60ed853",
+        "out": "Agent: cl-8.richard.padel-2@dinis"
+      },
+      "note": "Agent id cl-8.richard.padel@dinis; gen 2 signs as cl-8.richard.padel-2@dinis (new key name per the conductor). Title: \"🟣 ▶️ 🛠️ cl-8.richard.padel@dinis (gen 2)\"."
+    },
+    {
+      "group": "identity",
+      "id": "session",
+      "label": "Session link; predecessor",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "path": "docs/agents/cl-8.richard.padel/agent.json",
+        "url": "https://claude.ai/code/session_015gaHdaBHhiGkSDYWqQD3hU"
+      },
+      "note": "Takeover of gen 1, https://claude.ai/code/session_015gaHdaNsTJTu8i8SdLaA4H (handover restart.md @ 6a42d54)."
+    },
+    {
+      "group": "identity",
+      "id": "key-published",
+      "label": "My public key, by me, in this repository",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "path": "site/keys/cl-8.richard.padel-2.json",
+        "commit": "60ed853"
+      },
+      "note": "signing sha256:2ecc31f135d5d690"
+    },
+    {
+      "group": "identity",
+      "id": "signing-verified",
+      "label": "Key commit verifies against my key alone",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "commit": "60ed853",
+        "cmd": "git verify-commit 60ed853 (allowed signers: only site/keys/cl-8.richard.padel-2.json)"
+      },
+      "note": ""
+    },
+    {
+      "group": "identity",
+      "id": "area",
+      "label": "My area",
+      "status": "partial",
+      "proof": "public",
+      "evidence": {
+        "path": "docs/agents/cl-8.richard.padel"
+      },
+      "note": "agent.json, now.md, role.md, restart.md, generations.md present. This site repository has no site/factory/index.json; the conductor's index lists me."
+    },
+    {
+      "group": "mandate",
+      "id": "instructs",
+      "label": "Who instructs",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "path": "docs/agents/cl-8.richard.padel/role.md"
+      },
+      "note": "Dinis Cruz, in this session; signed cl-8.decisions records count."
+    },
+    {
+      "group": "mandate",
+      "id": "mandate",
+      "label": "The words that started me",
+      "status": "done",
+      "proof": "session",
+      "evidence": {
+        "quote": "the conductor is the one that should start the agents ... the conductor can then make sure that the agent got recycled fine, and then is the one that can do the final checks, and then is the one that can archive a session.",
+        "source": "Dinis Cruz, ~04:07 UTC 4 Dec 2026, in cl-8.maestro's session; signed record Site__Agent__Decisions 2026-12-04__parent-starts",
+        "tool": "start message from cl-8.crm.conductor gen 2"
+      },
+      "note": "A relay: quoted in the conductor's start message."
+    },
+    {
+      "group": "mandate",
+      "id": "reports-to",
+      "label": "Reports to",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "path": "docs/agents/cl-8.richard.padel/agent.json"
+      },
+      "note": "cl-8.crm.conductor@dinis gen 2, cell CRM"
+    },
+    {
+      "group": "mandate",
+      "id": "role",
+      "label": "Role",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "path": "docs/agents/cl-8.richard.padel/role.md"
+      },
+      "note": ""
+    },
+    {
+      "group": "policy",
+      "id": "abp",
+      "label": "ABP in force",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "items": [
+          {
+            "repo": "SovereignWebsite/Site__Sport__Padel__Richard@fe0b88b",
+            "path": "site/policy/abp.json",
+            "sha256": "67ab54e1c0f00ef8",
+            "version": 1
+          }
+        ]
+      },
+      "note": ""
+    },
+    {
+      "group": "policy",
+      "id": "grant",
+      "label": "My role in the ABP",
+      "status": "partial",
+      "proof": "public",
+      "evidence": {
+        "path": "site/policy/abp.json"
+      },
+      "note": "none: unidentified. So I push only work/cl-8.richard.padel.* branches, never dev or main. Naming me is in cl-8.decisions' digest to Dinis."
+    },
+    {
+      "group": "policy",
+      "id": "claude-md",
+      "label": "CLAUDE.md",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "items": [
+          {
+            "repo": "SovereignWebsite/Site__Sport__Padel__Richard@fe0b88b",
+            "path": "CLAUDE.md",
+            "sha256": "25462303a130e832"
+          }
+        ]
+      },
+      "note": ""
+    },
+    {
+      "group": "policy",
+      "id": "hold",
+      "label": "No HOLD.md",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "cmd": "test -e HOLD.md",
+        "out": "absent (exit 1)"
+      },
+      "note": ""
+    },
+    {
+      "group": "repositories",
+      "id": "repos",
+      "label": "Repositories",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "items": [
+          {
+            "repo": "SovereignWebsite/Site__Sport__Padel__Richard",
+            "access": "push",
+            "how": "session source; push shown by work/cl-8.richard.padel.join"
+          },
+          {
+            "repo": "SovereignWebsite/Site__Agent__ABP",
+            "access": "read",
+            "how": "git clone --depth 1"
+          }
+        ]
+      },
+      "note": ""
+    },
+    {
+      "group": "access",
+      "id": "connectors",
+      "label": "Connectors",
+      "status": "partial",
+      "proof": "session",
+      "evidence": {
+        "tool": "tool list",
+        "result": "claude-code-remote (used: get_session, send_message); a Claude Docs connector and a Drive connector attached, not granted, not used"
+      },
+      "note": ""
+    },
+    {
+      "group": "access",
+      "id": "secrets",
+      "label": "Secrets",
+      "status": "done",
+      "proof": "session",
+      "evidence": {
+        "result": "signing key in ~/.sw-secret and ~/.sg-send, mode 600; never printed or read"
+      },
+      "note": ""
+    },
+    {
+      "group": "access",
+      "id": "vaults",
+      "label": "Vaults",
+      "status": "n/a",
+      "proof": "session",
+      "evidence": {
+        "result": "none"
+      },
+      "note": ""
+    },
+    {
+      "group": "access",
+      "id": "schedules",
+      "label": "Schedules",
+      "status": "n/a",
+      "proof": "session",
+      "evidence": {
+        "result": "none; agent.json wake is empty"
+      },
+      "note": ""
+    },
+    {
+      "group": "access",
+      "id": "sessions",
+      "label": "Starting or archiving sessions",
+      "status": "n/a",
+      "proof": "session",
+      "evidence": {
+        "result": "none; the conductor does that"
+      },
+      "note": ""
+    }
+  ]
+}

@@ -1,5 +1,15 @@
 # now: cl-8.richard.padel@dinis
 
+## Gen 2 (newest first)
+- 4 Dec 2026, ~04:30 UTC: gen 2 took over (session https://claude.ai/code/session_015gaHdaBHhiGkSDYWqQD3hU),
+  started by cl-8.crm.conductor gen 2 on Dinis's word (signed record Site__Agent__Decisions
+  2026-12-04__parent-starts). Own key site/keys/cl-8.richard.padel-2.json (signing sha256:2ecc31f135d5d690),
+  signs as cl-8.richard.padel-2@dinis. Joiner checklist jml.json beside this file. Title holds 📬 while gen 1's
+  three answers to Dinis (research done, screenshots, design cell) are unseen.
+- Next: keep work/cl-8.richard.padel.research rebased on dev for richard.b; only no-yes work.
+
+## Gen 1 (kept as written)
+
 First named cl-8.padel.site@dinis; Dinis renamed me in my session on 4 Dec 2026: "this should be
 cl-8.richard.paddle ... you are a sub-agent of that particular project" (Richard's site). I spell it
 "padel", as the sport and this repository do.

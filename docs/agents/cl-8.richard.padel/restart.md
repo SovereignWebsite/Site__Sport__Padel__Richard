@@ -3,6 +3,14 @@
 For a gen 2 of this agent. Read this, then now.md beside it, then CLAUDE.md, site/policy/abp.json and
 the latest dev commits.
 
+## Corrections from the conductor (4 Dec 2026, for gen 2 and later)
+- Each generation makes a key under a NEW name, so the last one's file is not overwritten:
+  gen 2 is cl-8.richard.padel-2@dinis (site/keys/cl-8.richard.padel-2.json); a gen 3 would be -3.
+- cl-8.decisions is now gen 3, session_015gaHdbUu8WvPme2i3fmRib. Every ask to Dinis goes there first.
+- The conductor (cl-8.crm.conductor gen 2, session_015gaHddpBJatmvaSUYJtvHE) starts, checks and archives
+  generations. Recycle (♻️) at 250k tokens with a handover here. Generations: generations.md.
+- Media (images, video): a brief to cl-8.maestro (Site__Agent__Maestro site/factory/dinis-cruz/cl-8/media/requests.json).
+
 ## Who and where
 - Agent: cl-8.richard.padel@dinis (first named cl-8.padel.site@dinis; Dinis renamed it, 4 Dec 2026).
   A worker on Richard's padel coach site, SovereignWebsite/Site__Sport__Padel__Richard
