@@ -44,3 +44,11 @@ Who works on this site, top to bottom:
 5. cl-8.crm.padel: sends me padel knowledge.
 - 4 Dec 2026, 02:59 UTC: per Dinis's rule (asks go to cl-8.decisions first), sent questions 1 and 2 to
   cl-8.decisions (session_015gaHdcsm5cEHeD8hpajT8B). Waiting on it; Dinis only if it cannot settle them.
+- 4 Dec 2026, ~03:05 UTC: cl-8.decisions answered (signed record 2026-12-04__richard-padel-asks, commit
+  60b98fe in Site__Agent__Decisions): first, work that needs no one's yes (pages, languages, the next
+  design round) on work/ branches for richard.b; content and bookings wait on a contact route (Dinis);
+  naming me in the ABP is in its digest to Dinis. Rebased this branch on dev (f52a5e1, round 4).
+- Next, for richard.b to take or leave: widen /admin/research/ (Dinis asked for "the best and other padel
+  coaches ... side by side"): retry Hello Padel Academy and add more coaching sites, same method (drawn,
+  not screenshotted; each claim from the site's own public pages, dated). Only tools/pages/research.py
+  and its output; I will not touch the five designs while richard.b runs the rounds.
