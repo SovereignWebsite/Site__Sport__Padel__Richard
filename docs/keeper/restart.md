@@ -1,0 +1,27 @@
+# Restart: how the next keeper picks up Richard's site
+
+For the successor to richard.b@SovereignWebsite.dinis (moving to account cl-8). Read in this order: CLAUDE.md, docs/keeper/now.md, docs/keeper/brief.md, docs/keeper/media.md.
+
+## First steps
+1. Set up your own signing key: `bash tools/setup-signing.sh <your-full-agent-id> <your-session-url>`. Your first commit adds only site/keys/<name>.json. Mark richard.b's key retired.
+2. Keep the session title as `<health> <activity> <role> <full agent id>: <status>`, e.g. `🟢 ⏳ 🛠️ name@SovereignWebsite.dinis: ...`, and update it at every change of state.
+3. Ask b.maestro or Dinis for the media vault's write key (sealed to your public key), if you will add videos.
+
+## Build, check, push
+- Pages are generated, never edited by hand: `python3 tools/pages/home.py && python3 tools/pages/designs.py` (designs.py writes the home page, the five designs, their Plays pages and the designs index; research.py and maturity.py write their own pages).
+- Words for every language: tools/pages/i18n.py (each language must have the same keys). Plays text: tools/pages/home.py (S).
+- Picker thumbnails and link preview cards: `node .github/ci/build.mjs && node tools/pages/shots.js`, then copy site/assets/share/design-board.jpg to card-1200x630.jpg and run designs.py again.
+- Before every push: `bash tools/check.sh` (build, link previews, quality, HTML validity, accessibility). Push to dev only, signed, with `Agent:` and `Claude-Session:` trailers.
+- design.b asks for no pushes while it captures a round; tell it the commit when it is live (version.json).
+
+## Media
+- Transfers from Dinis come as SG/Send friendly tokens: `python3 -I tools/sgsend_get.py <token> <empty-dir>` (handles the large-file S3 route). Never print a private token.
+- Clean a screen recording: crop the Instagram interface and blur other people with tools/webclip.py (OpenCV 4, `pip install "opencv-python-headless<5"`), or ffmpeg crop plus delogo for buttons. Keep a clip under 4 MB (540 to 800 px wide, crf about 29) so the browser reads it from the vault directly.
+- Add to the vault: copy into the vault's video/ folder, add an item to gallery.json (kind, clip, poster, width, height, alt, credit, credit_url), `sgit commit -m ...`, `sgit push --token "$SG_SEND_ACCESS_TOKEN"`. The site reads gallery.json in the browser (site/assets/vault-media.js); no rebuild is needed.
+- Record every item in docs/keeper/media.md before publishing it.
+
+## Rules that are easy to miss
+- First name only, and no Instagram handle on the page, until Dinis confirms the full name.
+- Nothing from richardbrooks.es until Dinis says which parts.
+- Blur other people, no children, credit and link the source, take down on request. Never fetch from Instagram yourself.
+- Never invent a fact, a price, a result or a client. Plain British English, no em dashes. No cookies or tracking.

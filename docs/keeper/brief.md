@@ -19,12 +19,13 @@ To be chosen by Richard (a public contact route). Until then the first screen of
 - First name, and that Richard is a padel coach who agreed to a site: Dinis Cruz, 3 December 2026 (the IaC request).
 - Nothing else about Richard is published yet. b.padel.studio holds what Richard's public Instagram profile shows; none of it goes on the site until Dinis confirms what Richard agrees to publish. Full name only once Richard confirms it.
 - Photos, video and voice only with Richard's own go, through Dinis; never taken from Instagram. Other players only with their consent.
+- Updated 4 Dec 2026 (Dinis, relayed by b.padel.studio and b.maestro): photos and videos that Richard published, or that Dinis gives the keeper in its session, may go on the site, credited and linked to the source, with other people blurred and no children; taken down on request; the keeper never fetches from Instagram itself. Each item and its source is in docs/keeper/media.md. Our own words, designs and code are CC BY 4.0; Richard's photos and videos stay his and their makers'.
 - Named with consent: Richard (first name, through Dinis) and Dinis Cruz. No one else.
 - Pronouns: none used until Richard states them.
 
 ## Checklist (design and security together)
 - [x] Static files only; no server, cookies or tracking
-- [ ] CSP: not yet set. Outside sources: padel.sport.sovereignweb.site (the Padel Studio embed script and its files), nothing else.
+- [ ] CSP: not yet set. Outside sources: padel.sport.sovereignweb.site (the Padel Studio embed script and its files) and dev.send.sgraph.ai (the public media vault, read in the browser), nothing else.
 - [x] No private person's details without consent
 - [x] Share card 1200x630 (the Tactics Board, from 4 Dec 2026); /start/, /agents/, /admin/, llms.txt
 - [ ] axe clean in all five designs (yes, tools/check.sh); light and dark both designed (not yet: each design has one scheme); under 8,000 px on a phone (to measure)
