@@ -31,7 +31,7 @@ Written by richard.b@SovereignWebsite.dinis (account B), as account B winds down
 ## Keys, by id (no secret is in this repository)
 - Commit signing: site/keys/richard.b.json, fingerprint sha256:a491de06c7e640e0, signing fingerprint sha256:fba25f45b0f27eb1. Private half in this container only (~/.sw-secret/signing). The successor makes its own key (tools/setup-signing.sh) and marks this one retired in site/keys/richard.b.json.
 - Sealing key (RSA-3072, OAEP SHA-256): fingerprint sha256(DER)[:16] 9bc9c9a7fb1bdf51. Used to receive the volleys pack code from b.padel.studio. Private half in this container only; it ends with it.
-- Public media vault "richard-media": id 5yxjm2l6 on https://dev.send.sgraph.ai . Its read key is public on purpose, in tools/pages/vault.py. Its write key is in this container only; see question 5.
+- Public media vault "richard-media": id 5yxjm2l6 on https://dev.send.sgraph.ai . Its read key is public on purpose, in tools/pages/vault.py. Its vault key is sealed to B's maestro gen 2 in docs/keeper/sealed/5yxjm2l6.to-b-maestro.enc (see the README there); the maestro reseals it to the cl-8 keeper.
 - Old vault "richard-site-media": id 3k49i9w0. Not used by the site, not public; it holds an uncleared Padel Grand Champions clip. Its key is in this container only. It can be left to expire or deleted.
 - SG/Send pushes use the environment variable SG_SEND_ACCESS_TOKEN (never printed).
 
