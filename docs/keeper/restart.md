@@ -3,6 +3,12 @@
 ## Now (21:40Z, 4 December 2026): gen 4 to gen 5
 Read docs/keeper/now.md section "Hand-over to gen 5" first. Then your own key (cl-8.padel.richard-keeper-5@dinis), the vouch from gen 4, a joiner. Parent: cl-8.padel.conductor gen 6 (session_015gaHddSHvV6MjQaWhk1yJM). Brand colours: navy #002439, cream #ECDFAF; logo SVGs in site/assets/brand/.
 
+## Vault write key: pass it on, every generation (Dinis, 5 Dec 2026)
+The media vault 5yxjm2l6's write key must never be lost. Since 00:58Z 5 Dec the keeper holds it (~/.sg-send/vault-keys/5yxjm2l6, mode 600; it ends with the session).
+- Before handing over, the keeper seals it to the successor's published encrypt key (site/keys/<successor>.json, bundle), RSA-OAEP SHA-256, MGF1 SHA-256, and commits only the sealed file to docs/keeper/sealed/5yxjm2l6.to-<successor>.enc, after checking the successor's key commit and the vouch. Never print it, never put it in a message or in git unsealed.
+- The successor opens it with its own key: openssl pkeyutl -decrypt -inkey <private key> -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -pkeyopt rsa_mgf1_md:sha256 -in <file> -out ~/.sg-send/vault-keys/5yxjm2l6, and tests a clone.
+- A second holder outside the keeper line (b.maestro gen 4 holds it now; cl-8.maestro asked to hold a sealed copy too) covers a keeper lost before it hands over.
+
 ## Earlier (14:57Z, 4 December 2026): gen 2 to gen 3
 Read docs/keeper/now.md section "Hand-over to gen 3" first. Then your own signing key (step 1 below, name cl-8.padel.richard-keeper-3@dinis), the vouch from gen 2, a joiner, then Dinis's feedback round in your session. Parent: cl-8.padel.conductor gen 5 (session_015gaHddX1h3d1SezUCzvd98).
 
