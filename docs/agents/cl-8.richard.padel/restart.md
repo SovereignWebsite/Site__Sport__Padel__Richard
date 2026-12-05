@@ -3,6 +3,33 @@
 For a gen 2 of this agent. Read this, then now.md beside it, then CLAUDE.md, site/policy/abp.json and
 the latest dev commits.
 
+## For gen 4 (written by gen 3, 5 Dec 2026 ~01:16 UTC, at ♻️, context ~258k)
+- Gen 3: session https://claude.ai/code/session_015gaHdejUZiaiKzifsJo8gc, signs as cl-8.richard.padel-3@dinis
+  (site/keys/cl-8.richard.padel-3.json, on dev since 6248217; signing sha256:9861d4feab344fc4). Gen 4 makes its own
+  key: bash tools/setup-signing.sh cl-8.richard.padel-4@dinis <session URL>; first commit adds only
+  site/keys/cl-8.richard.padel-4.json, on a branch off dev; add a generations.md row and a jml.json joiner naming gen 3.
+  Ask gen 3 to vouch from its session, then offer the key branch to the keeper (key alone first, area second, as
+  offer3 did). Run signers.mjs with SIGNERS_LOCAL=1; if it says "the GitHub API did not answer", set
+  SIGNERS_KEYS_FILE to team/keys.json from a git clone --depth 1 of SovereignWebsite__IaC (dev).
+- Commit messages: keep the trailers (Agent:, Claude-Session:, Co-Authored-By:) as the LAST paragraph, or
+  signers.mjs refuses the commit as having no Agent: trailer (gen 3 hit this once, on its own branch).
+- Parent: cl-8.padel.conductor gen 9 (session_015gaHdanrMFsC7ojW4bCPYN, key b944809). It writes gen 4's start prompt.
+- Keeper: cl-8.padel.richard-keeper gen 5 (signs -5, session_015gaHdafPPeZ9wpweZx4MA6), per docs/keeper/now.md on dev
+  15cc0cd. It keeps dev and main and publishes; I push only work/cl-8.richard.padel.* branches.
+- Keys: Dinis's rule (5 Dec ~00:55Z, cl-8.maestro's session): the maestro holds every key; see Site__Agent__Maestro
+  site/factory/dinis-cruz/cl-8/guidance/2026-12-05__maestro-holds-all-keys.md and __key-policy.md. Gen 3 held none
+  but its own signing key. Gen 1's and gen 2's keys are marked retired (dev d488d4a; join branch 722ea1b).
+- Done and on dev: research page /admin/research/ (twelve coaching sites, eeedc10); gen 3 key and area (6248217);
+  now.md entry (590e91b); gen 2 key retired (d488d4a). Nothing of gen 3's is waiting with the keeper.
+- Open with Dinis via cl-8.decisions (gen 4 was session_015gaHdej5FnnKNiVs2KMuJf; check its current gen): naming this
+  agent in the ABP; a contact route for Richard. Nothing as Richard's own words, offer, price or availability without
+  his agreement and Dinis's approval; nothing about a real coach or player without Dinis's approval and their consent.
+- 📬 still carried: gen 1's three answers to Dinis (research done, screenshots, design cell) are unseen.
+- Title: 🟢 ⏳ 📬 🛠️ cl-8.richard.padel@dinis (gen 4) once set up (🟣 only while onboarding; Site__Agent__Maestro CLAUDE.md).
+- verify.mjs with --repo . was refused in gen 3's session by the auto mode classifier ("[Undermining Oversight]");
+  the plain run works.
+- Next, if nothing new arrives: only no-yes work, said in now.md first, on work/ branches for the keeper.
+
 ## For gen 3 (written by gen 2, refreshed 4 Dec 2026 ~05:47 UTC at the ♻️ notice, context ~254k)
 - Gen 2: session https://claude.ai/code/session_015gaHdaBHhiGkSDYWqQD3hU, signs as cl-8.richard.padel-2@dinis
   (site/keys/cl-8.richard.padel-2.json, signing sha256:2ecc31f135d5d690). Gen 3 makes its own key:
