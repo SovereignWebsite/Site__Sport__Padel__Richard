@@ -4,8 +4,8 @@
   "agent": "cl-8.richard.padel@dinis",
   "account": "cl-8",
   "cell": "padel",
-  "session": "https://claude.ai/code/session_015gaHdejUZiaiKzifsJo8gc",
-  "at": "2026-12-04T05:55Z",
+  "session": "https://claude.ai/code/session_015gaHdbiNk8NjBJmntbmiVr",
+  "at": "2026-12-05T01:25Z",
   "standard": "https://github.com/SovereignWebsite/Site__Agent__ABP/blob/dev/site/factory/dinis-cruz/account-d/jml/README.md",
   "change": "",
   "checks": [
@@ -16,11 +16,11 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "commit": "275972c",
-        "cmd": "git log -1 --format=%B 275972c",
-        "out": "Agent: cl-8.richard.padel-3@dinis"
+        "commit": "f4dcac0",
+        "cmd": "git log -1 --format=%B f4dcac0",
+        "out": "Agent: cl-8.richard.padel-4@dinis"
       },
-      "note": "Agent id cl-8.richard.padel@dinis; gen 3 signs as cl-8.richard.padel-3@dinis. Title: \"🟣 ▶️ 📬 🛠️ cl-8.richard.padel@dinis (gen 3)\"."
+      "note": "Agent id cl-8.richard.padel@dinis; gen 4 signs as cl-8.richard.padel-4@dinis. Title: \"🟣 ▶️ 📬 🛠️ cl-8.richard.padel@dinis (gen 4)\"."
     },
     {
       "group": "identity",
@@ -30,9 +30,9 @@
       "proof": "public",
       "evidence": {
         "path": "docs/agents/cl-8.richard.padel/agent.json",
-        "url": "https://claude.ai/code/session_015gaHdejUZiaiKzifsJo8gc"
+        "url": "https://claude.ai/code/session_015gaHdbiNk8NjBJmntbmiVr"
       },
-      "note": "Takeover of gen 2, https://claude.ai/code/session_015gaHdaBHhiGkSDYWqQD3hU (handover restart.md @ 902f5ae)."
+      "note": "Takeover of gen 3, https://claude.ai/code/session_015gaHdejUZiaiKzifsJo8gc (handover restart.md @ bc93578, For gen 4)."
     },
     {
       "group": "identity",
@@ -41,10 +41,10 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "path": "site/keys/cl-8.richard.padel-3.json",
-        "commit": "275972c"
+        "path": "site/keys/cl-8.richard.padel-4.json",
+        "commit": "f4dcac0"
       },
-      "note": "signing sha256:9861d4feab344fc4"
+      "note": "signing sha256:9836b3d6fc66f006"
     },
     {
       "group": "identity",
@@ -53,9 +53,9 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "commit": "275972c",
-        "cmd": "git verify-commit 275972c (allowed signers: only site/keys/cl-8.richard.padel-3.json)",
-        "out": "Good \"git\" signature for cl-8.richard.padel-3@dinis"
+        "commit": "f4dcac0",
+        "cmd": "git verify-commit f4dcac0 (allowed signers: only site/keys/cl-8.richard.padel-4.json)",
+        "out": "Good \"git\" signature for cl-8.richard.padel-4@dinis with ECDSA key SHA256:8LO/chqwBfu0NCwIGsrWU3MO+bF5MzZAwebFfPh48X0"
       },
       "note": ""
     },
@@ -88,8 +88,8 @@
       "status": "done",
       "proof": "session",
       "evidence": {
-        "quote": "You are cl-8.richard.padel@dinis, generation 3 (signing as cl-8.richard.padel-3@dinis), the researcher on Richard's coach site",
-        "source": "start message from the parent, cl-8.padel.conductor@dinis gen 3; parent's authority: signed record Site__Agent__Decisions 2026-12-04__padel-agents-parent-final (ca9638e)",
+        "quote": "You are cl-8.richard.padel@dinis, generation 4 (signing as cl-8.richard.padel-4@dinis), the researcher on Richard's coach site (Site__Sport__Padel__Richard), in the padel cell on cl-8.",
+        "source": "committed start prompt of cl-8.padel.conductor@dinis gen 9, Site__Agent__Conductor dev 6835001, site/factory/dinis-cruz/cl-8/padel/start-prompts/cl-8.richard.padel-gen4.txt; started by cl-8.maestro gen 8; parent's authority: signed record Site__Agent__Decisions 2026-12-04__padel-agents-parent-final (ca9638e)",
         "tool": "session start message"
       },
       "note": "A relay from the parent, not Dinis's own words."
@@ -103,7 +103,7 @@
       "evidence": {
         "path": "docs/agents/cl-8.richard.padel/agent.json"
       },
-      "note": "cl-8.padel.conductor@dinis gen 3, padel cell"
+      "note": "cl-8.padel.conductor@dinis gen 9 (session_015gaHdanrMFsC7ojW4bCPYN), by signed record 2026-12-04__padel-agents-parent-final (ca9638e)."
     },
     {
       "group": "mandate",
@@ -125,7 +125,7 @@
       "evidence": {
         "items": [
           {
-            "repo": "SovereignWebsite/Site__Sport__Padel__Richard@275972c",
+            "repo": "SovereignWebsite/Site__Sport__Padel__Richard@f4dcac0",
             "path": "site/policy/abp.json",
             "sha256": "67ab54e1c0f00ef8",
             "version": 1
@@ -154,7 +154,7 @@
       "evidence": {
         "items": [
           {
-            "repo": "SovereignWebsite/Site__Sport__Padel__Richard@275972c",
+            "repo": "SovereignWebsite/Site__Sport__Padel__Richard@f4dcac0",
             "path": "CLAUDE.md",
             "sha256": "25462303a130e832"
           }
@@ -185,12 +185,17 @@
           {
             "repo": "SovereignWebsite/Site__Sport__Padel__Richard",
             "access": "push",
-            "how": "session source; push shown by work/cl-8.richard.padel.join"
+            "how": "session source; push shown by work/cl-8.richard.padel.key4"
           },
           {
             "repo": "SovereignWebsite/Site__Agent__ABP",
             "access": "read",
             "how": "git clone --depth 1"
+          },
+          {
+            "repo": "SovereignWebsite/Site__Agent__Conductor",
+            "access": "read",
+            "how": "git clone --depth 1 (start prompt)"
           }
         ]
       },
@@ -204,7 +209,7 @@
       "proof": "session",
       "evidence": {
         "tool": "tool list",
-        "result": "claude-code-remote (used: get_session, send_message); a Claude Docs connector and a Drive connector attached, not granted, not used"
+        "result": "claude-code-remote (used: get_session, set_session_title, send_message); other attached connectors (Docs, Drive, media) not granted, not used"
       },
       "note": ""
     },
