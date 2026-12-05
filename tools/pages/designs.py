@@ -22,9 +22,9 @@ BASE_CSS = """footer a,main a{overflow-wrap:anywhere}
 .picker.dpick .panel{max-height:calc(100vh - 5rem);overflow:auto}
 .ptitle{max-width:64rem;margin:0 auto .8rem!important;font:1rem/1.5 system-ui,sans-serif}
 .sws-top{font-size:.75rem!important}
-body.d-pro .family-credit{top:.55rem!important}
-@media (max-width:40rem){body.d-pro .family-credit{top:.3rem!important}}
-@media (max-width:40rem){.preview{justify-content:flex-start;flex-wrap:wrap;padding-right:.8rem}.d-pro .preview{justify-content:flex-end;padding-right:.8rem;padding-top:2rem}body:not(.d-pro) .preview{padding-top:2rem}body:not(.d-pro) .family-credit{top:.3rem!important}.dpick .fl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+body.d-pro .family-credit{top:.15rem!important}.d-pro .sws-top{justify-content:flex-start!important;padding-right:12rem!important}
+@media (max-width:40rem){body.d-pro .family-credit{top:2rem!important}.d-pro .sws-top{padding-right:.8rem!important}}
+@media (max-width:40rem){.preview{justify-content:flex-start;flex-wrap:wrap;padding-right:.8rem}.d-pro .preview{justify-content:flex-end;padding-right:.8rem;padding-top:2rem}body:not(.d-pro) .preview{padding-top:2rem}body:not(.d-pro) .family-credit{top:2rem!important}.dpick .fl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 [data-padel-play] .stage.has-toggle{display:flex;flex-direction:column;padding-top:0!important}[data-padel-play] .stage-toggle{position:static!important;inset:auto!important;align-self:flex-start;margin:.5rem 0 0!important}
 .picker summary{cursor:pointer;font-weight:700;list-style:none;display:inline-flex;align-items:center;gap:.35rem;min-height:44px;padding:0 .8rem;border:2px solid currentColor;border-radius:999px}
 .picker summary::-webkit-details-marker{display:none}.picker summary::after{content:"";width:.4rem;height:.4rem;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px)}
