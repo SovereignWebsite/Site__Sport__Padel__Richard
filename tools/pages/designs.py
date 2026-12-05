@@ -13,16 +13,16 @@ SKIP = {"en": "Skip to content", "es": "Saltar al contenido", "ca": "Salta al co
 SLUGS = ["pro", "board", "passport", "draw", "ticket"]  # picker order: The Pro first (Dinis, 4 Dec: keep 1, 2, 4 and 5; Scouting Report removed)
 NIX = {"board": 0, "passport": 1, "scouting": 2, "draw": 3, "ticket": 4, "pro": 5}  # index into T[lang]["names"] and ["ideas"]
 BASE_CSS = """footer a,main a{overflow-wrap:anywhere}
-.preview{font:.85rem/1.3 system-ui,sans-serif;padding:.35rem 11rem .35rem .8rem;display:flex;gap:.5rem;align-items:center;justify-content:flex-end;position:relative;min-height:2.6rem;z-index:35}
-.preview p{margin:0}.dtag{font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:.72rem}
-.preview .picker summary{min-height:32px;padding:0 .6rem;border-width:1px;font-weight:600;font-size:.85rem}
+.preview{font:.78rem/1.3 system-ui,sans-serif;padding:.25rem 11rem .25rem .8rem;display:flex;gap:.45rem;align-items:center;justify-content:flex-end;position:relative;min-height:2.1rem;z-index:35}
+.preview p{margin:0}.dtag{font-weight:500;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem}
+.preview .picker summary{min-height:26px;padding:0 .55rem;border-width:1px;font-weight:500;font-size:.78rem;gap:.25rem}.preview .picker summary::after{width:.3rem;height:.3rem;border-width:0 1px 1px 0}.preview .flags{margin-right:.25rem}.preview .flag{width:18px;height:12px}
 .langpick summary{white-space:nowrap}
 .flags{display:inline-flex;gap:.2rem;margin-right:.35rem;vertical-align:middle}.flag{display:block;width:21px;height:14px;border-radius:2px;box-shadow:0 0 0 1px rgba(127,127,127,.35)}
 .plangs .flags{margin-right:.45rem}
 .picker.dpick .panel{max-height:calc(100vh - 5rem);overflow:auto}
 .ptitle{max-width:64rem;margin:0 auto .8rem!important;font:1rem/1.5 system-ui,sans-serif}
 .sws-top{font-size:.75rem!important}
-body.d-pro .family-credit{top:.15rem!important}.d-pro .sws-top{justify-content:flex-start!important;padding-right:12rem!important}
+body.d-pro .family-credit{top:.15rem!important}body:not(.d-pro) .family-credit{top:1.95rem!important}.d-pro .sws-top{justify-content:flex-start!important;padding-right:12rem!important}
 @media (max-width:40rem){body.d-pro .family-credit{top:2rem!important}.d-pro .sws-top{padding-right:.8rem!important}}
 @media (max-width:40rem){.preview{justify-content:flex-start;flex-wrap:wrap;padding-right:.8rem}.d-pro .preview{justify-content:flex-end;padding-right:.8rem;padding-top:2rem}body:not(.d-pro) .preview{padding-top:2rem}body:not(.d-pro) .family-credit{top:2rem!important}.dpick .fl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 [data-padel-play] .stage.has-toggle{display:flex;flex-direction:column;padding-top:0!important}[data-padel-play] .stage-toggle{position:static!important;inset:auto!important;align-self:flex-start;margin:.5rem 0 0!important}
