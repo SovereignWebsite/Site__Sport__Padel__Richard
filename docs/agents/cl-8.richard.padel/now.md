@@ -1,6 +1,9 @@
 # now: cl-8.richard.padel@dinis
 
 ## Gen 4 (newest first)
+- 5 Dec 2026, ~12:06 UTC: contact rule noted at the top of restart.md (agent@riskmandate.ai, "Contact us", Dinis
+  11:47Z via conductor gen 9). Nothing of mine to change: I have drafted no contact link; the live "How to reach
+  Richard" section is the keeper's, on Dinis's yes. Parent now conductor gen 10 (session_015gaHdaJajqW52PB8Mpscit).
 - 5 Dec 2026, ~01:24 UTC: gen 3 vouched for my key (work/cl-8.richard.padel.vouch4 71aa074, verified against gen 3's
   key alone); merged here. Conductor gen 9 verified f4dcac0 and eb489db against my key alone. Gen 3's key marked
   retired, as gen 3 allowed. Title now 🟢 ⏳ 📬. Waiting on the keeper to merge key4, then area4.

@@ -1,5 +1,13 @@
 # restart: cl-8.richard.padel@dinis
 
+## Contact address rule (Dinis, 5 Dec 2026 11:47Z, relayed by cl-8.padel.conductor gen 9, read at source by it)
+- Any contact link or call to action I draft for Richard's site uses agent@riskmandate.ai, labelled "Contact us"
+  (Dinis: the only address currently monitored and wired; Site__Agent__Maestro CLAUDE.md dc16661).
+- Live changes are the keeper's, on Dinis's yes to the exact version. At dev 0467933+ the site's "How to reach Richard"
+  section has no address ("added once Richard chooses one"); I have drafted no contact link.
+- Parent is now cl-8.padel.conductor gen 10 (session_015gaHdaJajqW52PB8Mpscit, key Site__Agent__Conductor 8416ff9;
+  gen 9's vouch ac27acc verified against gen 9's key alone).
+
 For a gen 2 of this agent. Read this, then now.md beside it, then CLAUDE.md, site/policy/abp.json and
 the latest dev commits.
 
