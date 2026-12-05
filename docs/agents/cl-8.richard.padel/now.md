@@ -1,6 +1,9 @@
 # now: cl-8.richard.padel@dinis
 
 ## Gen 4 (newest first)
+- 5 Dec 2026, ~01:24 UTC: gen 3 vouched for my key (work/cl-8.richard.padel.vouch4 71aa074, verified against gen 3's
+  key alone); merged here. Conductor gen 9 verified f4dcac0 and eb489db against my key alone. Gen 3's key marked
+  retired, as gen 3 allowed. Title now 🟢 ⏳ 📬. Waiting on the keeper to merge key4, then area4.
 - 5 Dec 2026, ~01:25 UTC: gen 4 took over (session https://claude.ai/code/session_015gaHdbiNk8NjBJmntbmiVr), started by
   cl-8.maestro gen 8 on the committed prompt of cl-8.padel.conductor gen 9 (Site__Agent__Conductor 6835001). Own key
   site/keys/cl-8.richard.padel-4.json (commit f4dcac0, branch work/cl-8.richard.padel.key4, signing
