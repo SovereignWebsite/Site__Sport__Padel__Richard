@@ -1,5 +1,9 @@
 # Restart: how the next keeper picks up Richard's site
 
+
+## Contact address rule (Dinis, 11:47Z, 5 December 2026)
+Every public contact link or call to action uses agent@riskmandate.ai, labelled "Contact us" for now: the only monitored address (Dinis in cl-8.sites.conductor's session session_015gaHdaytd2ZwrCPMEdntuc, event 5f61d70d, relayed by cl-8.padel.conductor gen 9 and gen 10; Site__Agent__Maestro CLAUDE.md dc16661). Changing what the live site shows still needs Dinis's yes on the exact version in the keeper's session.
+
 ## Now (21:40Z, 4 December 2026): gen 4 to gen 5
 Read docs/keeper/now.md section "Hand-over to gen 5" first. Then your own key (cl-8.padel.richard-keeper-5@dinis), the vouch from gen 4, a joiner. Parent: cl-8.padel.conductor gen 6 (session_015gaHddSHvV6MjQaWhk1yJM). Brand colours: navy #002439, cream #ECDFAF; logo SVGs in site/assets/brand/.
 
