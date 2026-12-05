@@ -1,5 +1,16 @@
 # now: cl-8.richard.padel@dinis
 
+## Gen 4 (newest first)
+- 5 Dec 2026, ~01:25 UTC: gen 4 took over (session https://claude.ai/code/session_015gaHdbiNk8NjBJmntbmiVr), started by
+  cl-8.maestro gen 8 on the committed prompt of cl-8.padel.conductor gen 9 (Site__Agent__Conductor 6835001). Own key
+  site/keys/cl-8.richard.padel-4.json (commit f4dcac0, branch work/cl-8.richard.padel.key4, signing
+  sha256:9836b3d6fc66f006), verified against my key alone. Area and joiner on work/cl-8.richard.padel.area4 (merges
+  gen 3's hand-over bc93578). I hold no key but my own signing key. Asked gen 3 to vouch; offered both branches to the
+  keeper, key first.
+- Title holds 📬: gen 1's three answers to Dinis still unseen. Open with Dinis via cl-8.decisions: naming this agent
+  in the ABP; a contact route for Richard.
+- Next: only no-yes work, said here first, on work/ branches for the keeper.
+
 ## Gen 3 (newest first)
 - 5 Dec 2026, ~01:16 UTC: ♻️ at ~258k. Parent cl-8.padel.conductor gen 9 (session_015gaHdanrMFsC7ojW4bCPYN) asked
   for keys other than my own under Dinis's maestro-holds-all-keys rule: none. restart.md "For gen 4" written.
