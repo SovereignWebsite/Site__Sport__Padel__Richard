@@ -18,6 +18,7 @@ EN = dict(
            ("2014", "Champion, Valencian Community Master"), ("WTA", "Coach to Jelena Janković and Tamira Paszek"), ("2012", "Champion, International Padel Challenge, London and Lisbon")],
     name="The Pro", idea="Richard's old site, brought up to date: his navy and cream, his name as the logo, his record first.",
     title="Richard Brooks: tennis and padel",
+    reel="Richard Brooks: reel", reel_c="Reel, 34 s. Photos and video: Richard Brooks. Music and background made with AI.",
 )
 ES = dict(
     kicker="Tenis y pádel",
@@ -34,6 +35,7 @@ ES = dict(
            ("2014", "Campeón del Máster de la Comunidad Valenciana"), ("WTA", "Entrenador de Jelena Janković y Tamira Paszek"), ("2012", "Campeón del International Padel Challenge, Londres y Lisboa")],
     name="El profesional", idea="La web antigua de Richard, puesta al día: su azul marino y crema, su nombre como logotipo y su trayectoria primero.",
     title="Richard Brooks: tenis y pádel",
+    reel="Richard Brooks: vídeo", reel_c="Vídeo, 34 s. Fotos y vídeo: Richard Brooks. Música y fondo hechos con IA.",
 )
 CA = dict(
     kicker="Tennis i pàdel",
@@ -50,6 +52,7 @@ CA = dict(
            ("2014", "Campió del Màster de la Comunitat Valenciana"), ("WTA", "Entrenador de Jelena Janković i Tamira Paszek"), ("2012", "Campió de l'International Padel Challenge, Londres i Lisboa")],
     name="El professional", idea="El web antic de Richard, posat al dia: el seu blau marí i crema, el seu nom com a logotip i la seva trajectòria primer.",
     title="Richard Brooks: tennis i pàdel",
+    reel="Richard Brooks: vídeo", reel_c="Vídeo, 34 s. Fotos i vídeo: Richard Brooks. Música i fons fets amb IA.",
 )
 PH = {"en": dict(h="Photos", credit="Photo: Richard Brooks", cats=["adidas padel photo shoot", "Padel", "Tennis", "International Padel Challenge, Lisbon 2012", "Wimbledon"]),
       "es": dict(h="Fotos", credit="Foto: Richard Brooks", cats=["Sesión de fotos de adidas padel", "Pádel", "Tenis", "International Padel Challenge, Lisboa 2012", "Wimbledon"]),
