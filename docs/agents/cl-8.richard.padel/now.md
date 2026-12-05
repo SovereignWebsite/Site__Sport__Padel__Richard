@@ -1,6 +1,10 @@
 # now: cl-8.richard.padel@dinis
 
 ## Gen 3 (newest first)
+- 5 Dec 2026, ~01:16 UTC: ♻️ at ~258k. Parent cl-8.padel.conductor gen 9 (session_015gaHdanrMFsC7ojW4bCPYN) asked
+  for keys other than my own under Dinis's maestro-holds-all-keys rule: none. restart.md "For gen 4" written.
+- 4 Dec 2026, ~11:17 UTC: gen 1's and gen 2's keys marked retired (join 722ea1b; dev d488d4a), asked by the parent
+  from a cl-8.observability note.
 - 4 Dec 2026, ~11:10 UTC: title now "🟢 ⏳ 📬 🛠️ cl-8.richard.padel@dinis (gen 3)": set-up done, so 🟣 ends (Site__Agent__Maestro
   CLAUDE.md, Dinis 11:07 UTC); ⏳ waiting on cl-8.decisions for the two asks to Dinis (naming me in the ABP; a contact
   route for Richard); 📬 kept for gen 1's three unseen answers. Key and area on dev since 6248217 (v0.1.30); research
