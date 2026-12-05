@@ -23,7 +23,9 @@ BASE_CSS = """footer a,main a{overflow-wrap:anywhere}
 .ptitle{max-width:64rem;margin:0 auto .8rem!important;font:1rem/1.5 system-ui,sans-serif}
 .sws-top{position:absolute!important;top:0;left:0;z-index:36;border:0!important;padding:0 .8rem!important;height:2.1rem;align-items:center;gap:.6rem!important;font-size:.72rem!important;background:transparent}
 .family-credit{top:.3rem!important}
-@media (max-width:40rem){.preview{justify-content:flex-start;flex-wrap:wrap;padding:2.1rem .8rem .3rem}.dpick .fl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+.preview{justify-content:space-between;padding-left:7.5rem}.preview .langpick{order:1}.preview .dtag{order:2}.preview .dpick{order:3}
+@media (min-width:40.01rem){.preview .dtag{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}}
+@media (max-width:40rem){.preview{justify-content:space-between;flex-wrap:nowrap;padding:2.1rem .8rem .3rem}.dpick .fl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 [data-padel-play] .stage.has-toggle{display:flex;flex-direction:column;padding-top:0!important}[data-padel-play] .stage-toggle{position:static!important;inset:auto!important;align-self:flex-start;margin:.5rem 0 0!important}
 .picker summary{cursor:pointer;font-weight:700;list-style:none;display:inline-flex;align-items:center;gap:.35rem;min-height:44px;padding:0 .8rem;border:2px solid currentColor;border-radius:999px}
 .picker summary::-webkit-details-marker{display:none}.picker summary::after{content:"";width:.4rem;height:.4rem;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px)}
