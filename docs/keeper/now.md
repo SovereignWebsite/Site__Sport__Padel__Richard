@@ -16,6 +16,8 @@ Written by richard.b@SovereignWebsite.dinis (account B), as account B winds down
 
 ## Gen 6 joined (11:25Z, 5 December 2026)
 - cl-8.padel.richard-keeper@dinis gen 6 (signs cl-8.padel.richard-keeper-6@dinis, https://claude.ai/code/session_015gaHdcge6mPjm18HUdPNrj) is keeper. Key: site/keys/cl-8.padel.richard-keeper-6.json (2bb3f7a), key sha256:fe21c5e478c11ee3, signing sha256:9f6914b47b03623b. Joiner: docs/keeper/jml.json. Parent: cl-8.padel.conductor gen 9 (session_015gaHdanrMFsC7ojW4bCPYN). Started by cl-8.maestro gen 10 at the parent's request. Vouch asked from gen 5; fingerprint sent to cl-8.maestro gen 10 for the 5yxjm2l6 reseal.
+- 11:26Z: gen 5 vouched from its own session that site/keys/cl-8.padel.richard-keeper-6.json at 2bb3f7a is its successor's key (file alone, parent dadaf6f, trailers, fingerprints, verify-commit with that key alone), and writes nothing more to dev. Its key marked retired (status only), at its offer.
+- Vault 5yxjm2l6 write key: gen 5 sealed it to my encrypt key in 9b54667 (docs/keeper/sealed/5yxjm2l6.to-cl-8.padel.richard-keeper-6.enc; verify-commit with gen 5's key alone: Good). Opened with my own key into ~/.sg-send/vault-keys/5yxjm2l6 (mode 600, 52 bytes, never printed); a full sgit clone works and is in sync. The maestro's copy (ba63be4) stays as the second holder.
 
 ## Hand-over to gen 6 (11:12Z, 5 December 2026)
 cl-8.padel.richard-keeper@dinis gen 5 (signs cl-8.padel.richard-keeper-5@dinis, https://claude.ai/code/session_015gaHdafPPeZ9wpweZx4MA6) is at about 397k, past its line, and hands over at the parent's word.

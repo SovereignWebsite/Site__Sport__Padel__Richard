@@ -225,7 +225,7 @@
       "evidence": {
         "url": "https://github.com/SovereignWebsite/Site__Sport__Padel__Richard/blob/dev/docs/keeper/now.md"
       },
-      "note": "5yxjm2l6 richard-media: read only for now. Write key held sealed to cl-8.maestro gen 8 (ba63be4); the maestro reseals it to my published key (fingerprint sha256:fe21c5e478c11ee3). Never asked of anyone else, never in git, chat or a log."
+      "note": "5yxjm2l6 richard-media: write key held (~/.sg-send/vault-keys/5yxjm2l6, mode 600, never printed). Sealed to me by gen 5 in 9b54667 (verified against gen 5's key alone); opened with my own key; a full sgit clone is in sync. The maestro also holds a sealed copy (ba63be4)."
     },
     {
       "group": "access",
