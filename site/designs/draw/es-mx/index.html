@@ -56,10 +56,9 @@ footer a,main a{overflow-wrap:anywhere}
 .plangs .flags{margin-right:.45rem}
 .picker.dpick .panel{max-height:calc(100vh - 5rem);overflow:auto}
 .ptitle{max-width:64rem;margin:0 auto .8rem!important;font:1rem/1.5 system-ui,sans-serif}
-.sws-top{font-size:1rem!important}
-body.d-pro .family-credit{top:.15rem!important}body:not(.d-pro) .family-credit{top:1.95rem!important}.d-pro .sws-top{justify-content:flex-start!important;padding-right:12rem!important}
-@media (max-width:40rem){body.d-pro .family-credit{top:2rem!important}.d-pro .sws-top{padding-right:.8rem!important}}
-@media (max-width:40rem){.preview{justify-content:flex-start;flex-wrap:wrap;padding-right:.8rem}.d-pro .preview{justify-content:flex-end;padding-right:.8rem;padding-top:2rem}body:not(.d-pro) .preview{padding-top:2rem}body:not(.d-pro) .family-credit{top:2rem!important}.dpick .fl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+.sws-top{position:absolute!important;top:0;left:0;z-index:36;border:0!important;padding:0 .8rem!important;height:2.1rem;align-items:center;gap:.6rem!important;font-size:1rem!important;background:transparent}
+.family-credit{top:.3rem!important}
+@media (max-width:40rem){.preview{justify-content:flex-start;flex-wrap:wrap;padding:2.1rem .8rem .3rem}.dpick .fl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 [data-padel-play] .stage.has-toggle{display:flex;flex-direction:column;padding-top:0!important}[data-padel-play] .stage-toggle{position:static!important;inset:auto!important;align-self:flex-start;margin:.5rem 0 0!important}
 .picker summary{cursor:pointer;font-weight:700;list-style:none;display:inline-flex;align-items:center;gap:.35rem;min-height:44px;padding:0 .8rem;border:2px solid currentColor;border-radius:999px}
 .picker summary::-webkit-details-marker{display:none}.picker summary::after{content:"";width:.4rem;height:.4rem;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px)}
@@ -81,7 +80,7 @@ body.d-pro .family-credit{top:.15rem!important}body:not(.d-pro) .family-credit{t
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 :root{--bg:#f1f3f6;--fg:#11203b;--muted:#46536a;--card:#fff;--acc:#ff5a1f;--acc-ink:#b23500;--line:#c7cfdb;--family-top:2.75rem;--family-fg:#d9e0ea;--family-fg-strong:#fff;--family-bg:#11203b}
 body{background:var(--bg);color:var(--fg);font:17px/1.55 "Avenir Next","Segoe UI",system-ui,sans-serif}
-a{color:var(--acc-ink)}.preview{background:#11203b;color:#d9e0ea}.preview a{color:#fff}
+a{color:var(--acc-ink)}.preview{background:#11203b;color:#d9e0ea}.sws-top{color:#d9e0ea}.preview a{color:#fff}
 main{max-width:76rem;margin:0 auto;padding:2.5rem 1.25rem 3rem}
 .kick{font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--acc-ink);font-size:1rem}
 h1{font-weight:900;font-size:clamp(2.4rem,6.5vw,4.6rem);line-height:.98;margin:.4rem 0 .8rem;letter-spacing:-.02em;max-width:16ch}

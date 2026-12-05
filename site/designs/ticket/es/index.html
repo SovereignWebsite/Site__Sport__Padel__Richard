@@ -56,10 +56,9 @@ footer a,main a{overflow-wrap:anywhere}
 .plangs .flags{margin-right:.45rem}
 .picker.dpick .panel{max-height:calc(100vh - 5rem);overflow:auto}
 .ptitle{max-width:64rem;margin:0 auto .8rem!important;font:1rem/1.5 system-ui,sans-serif}
-.sws-top{font-size:1rem!important}
-body.d-pro .family-credit{top:.15rem!important}body:not(.d-pro) .family-credit{top:1.95rem!important}.d-pro .sws-top{justify-content:flex-start!important;padding-right:12rem!important}
-@media (max-width:40rem){body.d-pro .family-credit{top:2rem!important}.d-pro .sws-top{padding-right:.8rem!important}}
-@media (max-width:40rem){.preview{justify-content:flex-start;flex-wrap:wrap;padding-right:.8rem}.d-pro .preview{justify-content:flex-end;padding-right:.8rem;padding-top:2rem}body:not(.d-pro) .preview{padding-top:2rem}body:not(.d-pro) .family-credit{top:2rem!important}.dpick .fl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+.sws-top{position:absolute!important;top:0;left:0;z-index:36;border:0!important;padding:0 .8rem!important;height:2.1rem;align-items:center;gap:.6rem!important;font-size:1rem!important;background:transparent}
+.family-credit{top:.3rem!important}
+@media (max-width:40rem){.preview{justify-content:flex-start;flex-wrap:wrap;padding:2.1rem .8rem .3rem}.dpick .fl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 [data-padel-play] .stage.has-toggle{display:flex;flex-direction:column;padding-top:0!important}[data-padel-play] .stage-toggle{position:static!important;inset:auto!important;align-self:flex-start;margin:.5rem 0 0!important}
 .picker summary{cursor:pointer;font-weight:700;list-style:none;display:inline-flex;align-items:center;gap:.35rem;min-height:44px;padding:0 .8rem;border:2px solid currentColor;border-radius:999px}
 .picker summary::-webkit-details-marker{display:none}.picker summary::after{content:"";width:.4rem;height:.4rem;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px)}
@@ -81,7 +80,7 @@ body.d-pro .family-credit{top:.15rem!important}body:not(.d-pro) .family-credit{t
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 :root{--bg:#e3ee4d;--ink:#111;--muted:#3b3b36;--card:#fff;--family-fg:#eee;--family-fg-strong:#fff;--family-bg:#111;--family-top:2.75rem}
 body{background:var(--bg);color:var(--ink);font:17px/1.5 "Helvetica Neue",Arial,system-ui,sans-serif}
-a{color:var(--ink)}.preview{background:#111;color:#eee}.preview a{color:#fff}
+a{color:var(--ink)}.preview{background:#111;color:#eee}.sws-top{color:#eee}.preview a{color:#fff}
 main{max-width:60rem;margin:0 auto;padding:3rem 1rem}
 .ticket{display:grid;grid-template-columns:1fr 13rem;background:var(--card);border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.18);position:relative;overflow:hidden}
 .ticket::before,.ticket::after{content:"";position:absolute;right:12.25rem;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--bg)}
