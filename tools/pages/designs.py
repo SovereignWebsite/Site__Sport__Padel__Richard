@@ -13,17 +13,19 @@ SKIP = {"en": "Skip to content", "es": "Saltar al contenido", "ca": "Salta al co
 SLUGS = ["pro", "board", "passport", "draw", "ticket"]  # picker order: The Pro first (Dinis, 4 Dec: keep 1, 2, 4 and 5; Scouting Report removed)
 NIX = {"board": 0, "passport": 1, "scouting": 2, "draw": 3, "ticket": 4, "pro": 5}  # index into T[lang]["names"] and ["ideas"]
 BASE_CSS = """footer a,main a{overflow-wrap:anywhere}
-.preview{font:1rem/1.4 system-ui,sans-serif;padding:.3rem 12rem .3rem .8rem;display:flex;gap:.6rem;align-items:center;position:relative;min-height:3.2rem}
-.preview p{margin:0}.dtag{font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1px dashed currentColor;border-radius:4px;padding:.05rem .45rem}
-.langpick summary{min-height:40px;padding:0 .7rem;white-space:nowrap}
-.fab summary{position:fixed;right:1rem;bottom:1rem;z-index:45;background:#c2410c;color:#fff;border-color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.35);min-height:48px;padding:0 1.1rem;font:700 1rem/1 system-ui,sans-serif}
-.fab summary::after{transform:rotate(-135deg) translateY(-2px)}.fab[open] summary::after{transform:rotate(45deg) translateY(-2px)}
-.picker.fab .panel{position:fixed;left:.75rem;right:.75rem;top:auto;bottom:4.75rem;max-height:calc(100vh - 7rem);overflow:auto;border-radius:12px;z-index:44}
+.preview{font:.85rem/1.3 system-ui,sans-serif;padding:.35rem 11rem .35rem .8rem;display:flex;gap:.5rem;align-items:center;justify-content:flex-end;position:relative;min-height:2.6rem;z-index:35}
+.preview p{margin:0}.dtag{font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:.72rem}
+.preview .picker summary{min-height:32px;padding:0 .6rem;border-width:1px;font-weight:600;font-size:.85rem}
+.langpick summary{white-space:nowrap}
+.flags{display:inline-flex;gap:.2rem;margin-right:.35rem;vertical-align:middle}.flag{display:block;width:21px;height:14px;border-radius:2px;box-shadow:0 0 0 1px rgba(127,127,127,.35)}
+.plangs .flags{margin-right:.45rem}
+.picker.dpick .panel{max-height:calc(100vh - 5rem);overflow:auto}
 .ptitle{max-width:64rem;margin:0 auto .8rem!important;font:1rem/1.5 system-ui,sans-serif}
-body{padding-bottom:5rem}
-.fab summary{transition:opacity .2s,transform .2s}.fab.fab-away summary{right:0;bottom:var(--fab-b,1rem);width:1.25rem;padding:0;justify-content:center;min-height:52px;border-radius:10px 0 0 10px;border-right:0;font-size:1rem}.fab.fab-away .fl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.fab.fab-away summary::after{display:none}
-@media (prefers-reduced-motion:reduce){.fab summary{transition:none}}
-[data-padel-play] .stage.has-toggle{display:flex;flex-direction:column;padding-top:0!important}html{scroll-padding-bottom:5.5rem}[data-padel-play] .stage-toggle{position:static!important;inset:auto!important;align-self:flex-start;margin:.5rem 0 0!important}
+.sws-top{font-size:.75rem!important}
+body.d-pro .family-credit{top:.55rem!important}
+@media (max-width:40rem){body.d-pro .family-credit{top:.3rem!important}}
+@media (max-width:40rem){.preview{justify-content:flex-start;flex-wrap:wrap}.d-pro .preview{justify-content:flex-end;padding-right:.8rem;padding-top:2rem}.dpick .fl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+[data-padel-play] .stage.has-toggle{display:flex;flex-direction:column;padding-top:0!important}[data-padel-play] .stage-toggle{position:static!important;inset:auto!important;align-self:flex-start;margin:.5rem 0 0!important}
 .picker summary{cursor:pointer;font-weight:700;list-style:none;display:inline-flex;align-items:center;gap:.35rem;min-height:44px;padding:0 .8rem;border:2px solid currentColor;border-radius:999px}
 .picker summary::-webkit-details-marker{display:none}.picker summary::after{content:"";width:.4rem;height:.4rem;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px)}
 .picker .panel{position:absolute;left:0;right:0;top:100%;z-index:40;background:#fff;color:#1d1d1b;padding:1rem;box-shadow:0 12px 30px rgba(0,0,0,.3);text-align:left}
@@ -58,19 +60,35 @@ def hl(lang):
     return dict((c, h) for c, h, _, _ in LANGS)[lang]
 
 
+
+# Small inline flags for the language picker (Dinis, 5 Dec: "a flag for the country and a flag for the culture").
+# Country first, then the culture's own flag where it differs (Catalan: the senyera). Simplified, decorative only.
+def _f(inner):
+    return f'<svg class="flag" viewBox="0 0 30 20" width="21" height="14" aria-hidden="true" focusable="false">{inner}</svg>'
+FLAG = {
+    "gb": _f('<rect width="30" height="20" fill="#012169"/><path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0L30 20M30 0L0 20" stroke="#C8102E" stroke-width="1.6"/><path d="M15 0V20M0 10H30" stroke="#fff" stroke-width="6"/><path d="M15 0V20M0 10H30" stroke="#C8102E" stroke-width="3.4"/>'),
+    "es": _f('<rect width="30" height="20" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/>'),
+    "cat": _f('<rect width="30" height="20" fill="#FCDD09"/><path d="M0 3.3H30M0 7.8H30M0 12.2H30M0 16.7H30" stroke="#DA121A" stroke-width="2.2"/>'),
+    "ar": _f('<rect width="30" height="20" fill="#74ACDF"/><rect y="6.67" width="30" height="6.67" fill="#fff"/><circle cx="15" cy="10" r="2" fill="#F6B40E"/>'),
+    "mx": _f('<rect width="30" height="20" fill="#fff"/><rect width="10" height="20" fill="#006847"/><rect x="20" width="10" height="20" fill="#CE1126"/><circle cx="15" cy="10" r="2.3" fill="#8C5A2B"/>'),
+}
+FLAGS = {"en": ["gb"], "es": ["es"], "ca": ["es", "cat"], "es-ar": ["ar"], "es-mx": ["mx"]}
+def flags(c):
+    return '<span class="flags">' + "".join(FLAG[k] for k in FLAGS[c]) + '</span>'
+
 def preview(t, slug, lang, home=False, sub=""):
     cur = slug if slug else None
     cards = "".join(
         f'<li><a href="/{path(d, lang, home and d == HOME)}"{" aria-current=\"page\"" if d == cur else ""}>'
         f'<img src="/assets/designs/{d}-{lang}.jpg" width="960" height="600" alt="" loading="lazy" decoding="async"><span>{i + 1}. {t["names"][NIX[d]]}</span></a></li>'
         for i, d in enumerate(SLUGS))
-    links = "".join(f'<li><a href="/{path(slug, c, home)}{sub}" hreflang="{h}" lang="{h}"{" aria-current=\"page\"" if c == lang else ""}>{n}</a></li>' for c, h, _, n in LANGS)
+    links = "".join(f'<li><a href="/{path(slug, c, home)}{sub}" hreflang="{h}" lang="{h}"{" aria-current=\"page\"" if c == lang else ""}>{flags(c)}{n}</a></li>' for c, h, _, n in LANGS)
     cur_name = dict((c, n) for c, _, _, n in LANGS)[lang]
     # One compact bar (draft tag, language), and the five designs on a floating button that stays on screen
     # (Dinis via b.padel.studio, 4 Dec: "If you just show them one design, they think that's it"; dima.b's 5-designs button).
     return (f'<aside class="preview" aria-label="{t["compare"]}"><p class="dtag" title="{t["draft_short"]}"><span aria-hidden="true">{t["draft_tag"]}</span><span class="sr">{t["draft_short"]}</span></p>'
-            f'<details class="picker langpick"><summary><span class="sr">{t["lang"]}: {cur_name}</span><span aria-hidden="true">{lang.upper()}</span></summary><div class="panel"><ul class="plangs">{links}</ul></div></details>'
-            f'<details class="picker fab"><summary><span class="fl">{t["choose"]} · </span>{len(SLUGS)}</summary><div class="panel"><p class="ptitle"><b>{t["choose"]}.</b> {t["ix_pick"]} {t["draft_short"]}</p><ul class="pcards">{cards}</ul>'
+            f'<details class="picker langpick"><summary><span class="sr">{t["lang"]}: {cur_name}</span>{flags(lang)}<span aria-hidden="true">{lang.upper()}</span></summary><div class="panel"><ul class="plangs">{links}</ul></div></details>'
+            f'<details class="picker dpick"><summary><span class="fl">{t["choose"]} · </span>{len(SLUGS)}</summary><div class="panel"><p class="ptitle"><b>{t["choose"]}.</b> {t["ix_pick"]} {t["draft_short"]}</p><ul class="pcards">{cards}</ul>'
             f'<p><a href="/{path("", lang)}">{t["all_five"]}</a></p></div></details></aside>')
 
 
@@ -135,7 +153,7 @@ def page(slug, lang, title, desc, css, body, home=False, sub=""):
     t = T[lang]
     card = f"{U}assets/share/design-{slug}.jpg" if os.path.exists(f"site/assets/share/design-{slug}.jpg") else None
     return (head(title, desc, path(slug, lang, home) + sub, BASE_CSS + "\n" + css, lang=hl(lang), alternates=[(h, x + sub) for h, x in alts(slug, home)], image=card, image_alt=f"Design preview: {title}")
-            + f'<body class="d-{slug}">\n<a class="skip" href="#main">{SKIP[lang]}</a>\n{FAMILY}\n{preview(t, slug, lang, home, sub)}\n{body}\n{EMBED}\n<script src=\"/assets/vault-media.js\" defer></script>\n<script src=\"/assets/fab.js\" defer></script>\n</body>\n</html>\n')
+            + f'<body class="d-{slug}">\n<a class="skip" href="#main">{SKIP[lang]}</a>\n{FAMILY}\n{preview(t, slug, lang, home, sub)}\n{body}\n{EMBED}\n<script src=\"/assets/vault-media.js\" defer></script>\n</body>\n</html>\n')
 
 
 def court_svg(cls, label):
