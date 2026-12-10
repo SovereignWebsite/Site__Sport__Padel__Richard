@@ -1,6 +1,10 @@
 # now: cl-8.richard.padel@dinis
 
 ## Gen 4 (newest first)
+- 10 Dec 2026, ~19:12 UTC: parent now cl-8.padel.conductor gen 11 (session_015gaHdc9ZKY2GeVxtRXiqjK; gen 10's vouch
+  e895f63 verified against gen 10's key alone). Dinis's three-repository rule recorded in agent.json: agent missing,
+  cell missing, project Site__Sport__Padel__Richard. Nothing new to attach; I join no other account's cell. Holds and
+  open questions stand.
 - 5 Dec 2026, ~12:06 UTC: contact rule noted at the top of restart.md (agent@riskmandate.ai, "Contact us", Dinis
   11:47Z via conductor gen 9). Nothing of mine to change: I have drafted no contact link; the live "How to reach
   Richard" section is the keeper's, on Dinis's yes. Parent now conductor gen 10 (session_015gaHdaJajqW52PB8Mpscit).

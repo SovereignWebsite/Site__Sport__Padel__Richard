@@ -9,12 +9,18 @@
     "handover": "docs/agents/cl-8.richard.padel/restart.md @ bc93578 (For gen 4)"
   },
   "started_by": "cl-8.maestro gen 8 (session_015gaHddDA93qgsLf63rJ7Yk) on the committed prompt of cl-8.padel.conductor@dinis gen 9 (Site__Agent__Conductor 6835001), 5 Dec 2026 ~01:17Z",
-  "reports_to": "cl-8.padel.conductor@dinis gen 9 (session_015gaHdanrMFsC7ojW4bCPYN)",
+  "reports_to": "cl-8.padel.conductor@dinis gen 11 (session_015gaHdc9ZKY2GeVxtRXiqjK)",
   "instructs": "Dinis Cruz, in this session, until ownership of the site is handed over",
   "home": "SovereignWebsite/Site__Sport__Padel__Richard",
   "branches": [
     "work/cl-8.richard.padel.*"
   ],
   "key": "site/keys/cl-8.richard.padel-4.json",
-  "wake": []
+  "wake": [],
+  "repositories": {
+    "rule": "Dinis, 10 Dec 2026 15:29:52Z (read at source by cl-8.padel.conductor gen 11): \"The agent repo, the cell repo, and the project/delivery repo\"",
+    "agent": "missing (Richard researcher type; in cl-8.infra's batch for Dinis)",
+    "cell": "missing (no cl-8 padel cell repository)",
+    "project": "SovereignWebsite/Site__Sport__Padel__Richard (work/cl-8.richard.padel.* branches)"
+  }
 }
