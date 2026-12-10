@@ -4,6 +4,9 @@
 ## Contact address rule (Dinis, 11:47Z, 5 December 2026)
 Every public contact link or call to action uses agent@riskmandate.ai, labelled "Contact us" for now: the only monitored address (Dinis in cl-8.sites.conductor's session session_015gaHdaytd2ZwrCPMEdntuc, event 5f61d70d, relayed by cl-8.padel.conductor gen 9 and gen 10; Site__Agent__Maestro CLAUDE.md dc16661). Changing what the live site shows still needs Dinis's yes on the exact version in the keeper's session.
 
+## Recycle point (10 December 2026)
+Every cl-8 agent now recycles at 380k, not 250k (cl-8.maestro gen 14, relayed by cl-8.padel.conductor gen 11): tell the parent at about 360k; it starts the successor then.
+
 ## Now (19:20Z, 10 December 2026): gen 6 to gen 7
 Read docs/keeper/now.md "Hand-over to gen 7" first. Your own key (cl-8.padel.richard-keeper-7@dinis), then a joiner. Parent: cl-8.padel.conductor gen 11 (session_015gaHdc9ZKY2GeVxtRXiqjK). Gen 6 seals the vault write key to your published key.
 
