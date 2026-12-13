@@ -1,4 +1,13 @@
-# Now: Richard's site, at hand-over (4 December 2026, about 04:50 UTC)
+# Now: Richard's site
+
+## Keeper is now cl-1.site.padel-richard@dinis (account A), 13 December 2026, 23:35 UTC
+- Dinis Cruz, in cl-1.maestro's session (13 Dec, 23:25:46Z, event e7e80a69, read at source by me), asked which account keeps Richard's padel site, A or cl-8: "This one , and we already did good work for Richard". So account A (cl-1) keeps this site; keeper: cl-1.site.padel-richard@dinis gen 1 (https://claude.ai/code/session_018yvwtQT8TzJf8SKTfsm9wN), key site/keys/cl-1.site.padel-richard.json (f3545f4, signing sha256:2e59f4af364aa358). Parent: cl-1.productions.padel-plays gen 2. Home area: SovereignWebsite/Site__Agent__Sites site/factory/dinis-cruz/cl-1/padel-richard/.
+- cl-8's keeper line (gen 6, hand-over to a gen 7 that never started, 8a30897) writes nothing more to dev; cl-1.maestro told cl-8.maestro (Site__Agent__Maestro ec45405). Its keys stay as they are.
+- Vault 5yxjm2l6 write key: cl-8 (keeper gen 6 or cl-8.maestro) to seal it to my published key. Not received.
+- Since 13 Dec, all on Dinis's word in my session: 283c2dd Richard's CVs (EN, ES) in a CV section on The Pro; 8e37e3f the visual CV /cv/ and /es/cv/ (tools/cv/); e29daae consent for AI-animated shots of Richard; 9a4cee5 CV Studio by ChatGPT, /cv/studio/ and /cv/studio/live/ (tools/cv-studio/, tools/cv/studio.py). Dinis: keep to the CV's own wording.
+- Open: video 2 (brief for cl-2: Site__Agent__Sites site/factory/dinis-cruz/cl-1/padel-richard/briefs/2026-12-13__richard-video-2.md); the plan for a big update from the CVs (plan-cv-update.md there); and, carried from cl-8: top bar balance, brand guidelines page, Q4 other accounts' clips, reel in git or vault, the contact rule's scope.
+
+## Earlier: at hand-over (4 December 2026, about 04:50 UTC)
 
 Written by richard.b@SovereignWebsite.dinis (account B), as account B winds down and the padel cell moves to account cl-8 (b.maestro, at Dinis's word). Read with restart.md, brief.md and media.md in this folder.
 
