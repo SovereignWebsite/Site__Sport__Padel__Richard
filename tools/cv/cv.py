@@ -61,7 +61,7 @@ EN = dict(
     contact_h="Contact",
     credit="Photos: Richard Brooks. Facts from Richard's own CV. Designed for Richard's site.",
     print_btn="Print or save as PDF", pdf="Download PDF",
-    draft="Draft for Richard and Dinis: not yet linked from the site.",
+    draft="",
 )
 
 ES = dict(
@@ -109,7 +109,7 @@ ES = dict(
     contact_h="Contacto",
     credit="Fotos: Richard Brooks. Datos del currículum de Richard. Diseñado para la web de Richard.",
     print_btn="Imprimir o guardar en PDF", pdf="Descargar PDF",
-    draft="Borrador para Richard y Dinis: aún no enlazado desde la web.",
+    draft="",
 )
 
 NAVY, CREAM, GOLD = "#002439", "#ECDFAF", "#C9A85A"
@@ -227,7 +227,7 @@ def page(w):
     ul = lambda xs: "<ul>" + "".join(f"<li>{x}</li>" for x in xs) + "</ul>"
     contact = "".join(f'<li><span>{k}</span><a href="{u}">{v}</a></li>' for k, v, u in CONTACT)
     body = f"""<body>
-<nav class="tools" aria-label="{w['title']}"><a href="{o_href}" hreflang="{o_code}">{o_lab}</a><a href="{pdf}" type="application/pdf">{w['pdf']}</a><p class="note">{w['draft']}</p></nav>
+<nav class="tools" aria-label="{w['title']}"><a href="{o_href}" hreflang="{o_code}">{o_lab}</a><a href="{pdf}" type="application/pdf">{w['pdf']}</a><a href="{'/' if w['lang'].startswith('en') else '/es/'}#cv">Richard Brooks</a></nav>
 <main>
 <article class="sheet" aria-label="{w['title']}, 1">
 <header class="top">
@@ -258,7 +258,7 @@ def page(w):
 </html>
 """
     alts = [("en-GB", "cv/"), ("es-ES", "es/cv/")]
-    return head(w["title"], w["desc"], w["path"], CSS, lang=w["lang"], noindex=True, alternates=alts,
+    return head(w["title"], w["desc"], w["path"], CSS, lang=w["lang"], noindex=False, alternates=alts,
                 site_name="Richard Brooks", image_alt="Richard Brooks") + body
 
 
