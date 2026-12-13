@@ -1,0 +1,166 @@
+{
+  "name": "Richard Brooks",
+  "email": "richardbrooks.es@gmail.com",
+  "web": "richardbrooks.es",
+  "languages": "English, Spanish and French",
+  "credential": "RPT Professional 1",
+  "gb": "1",
+  "wpt": "79",
+  "pair": "27",
+  "atp": "586",
+  "singles": "1,036",
+  "junior": "91",
+  "spain": "12",
+  "club": "Padel Indoor La Cala",
+  "academy": "Rocks Lane Padel Academy",
+  "stops": [
+    [
+      "1998 + 1999",
+      "Wimbledon",
+      "Reached round two of Junior Wimbledon twice. Hit with Stefan Edberg both years."
+    ],
+    [
+      "2006 – 2012",
+      "The coach’s chair",
+      "Coached Jelena Janković and Tamira Paszek on the WTA tour. Directed tennis in Alicante from 2010 to 2012."
+    ],
+    [
+      "2013 – 2016",
+      "World Padel Tour",
+      "Reached No. {wpt} individually and No. {pair} as a pair. Won the 2014 Valencian Masters with Matías Nicoletti."
+    ],
+    [
+      "2019 – 2026",
+      "Finestrat",
+      "Owned {club} in Spain. Represented Great Britain at the World Padel Championships in Qatar and Dubai."
+    ],
+    [
+      "2026",
+      "Chiswick",
+      "Head Coach at {academy} in London, after a playing career that took me to British Padel Tour No. {gb}."
+    ]
+  ],
+  "layers": [
+    [
+      "Competition",
+      "British Padel Tour No. {gb} and World Padel Tour No. {wpt} at my peak."
+    ],
+    [
+      "Coaching",
+      "Worked with ATP and WTA players, then coached professional padel players from 2016."
+    ],
+    [
+      "Leadership",
+      "Directed tennis in Alicante and owned {club} in Finestrat from 2019 to 2026."
+    ]
+  ],
+  "coaches": [
+    [
+      "2006",
+      "Tony Holzinger",
+      "ATP tour"
+    ],
+    [
+      "2007",
+      "Jelena Janković",
+      "WTA tour"
+    ],
+    [
+      "2008",
+      "Tamira Paszek",
+      "WTA tour"
+    ],
+    [
+      "2026",
+      "Head Coach",
+      "Rocks Lane, London"
+    ]
+  ],
+  "tours": [
+    [
+      "Tennis",
+      "1999 – 2006    /    ATP",
+      "ATP doubles",
+      "atp",
+      "ATP singles",
+      "singles",
+      "ITF junior singles",
+      "junior",
+      "Played Junior Wimbledon twice and reached the second round both times. Turned professional in 1999.",
+      "Coached Jelena Janković and Tamira Paszek on the WTA tour. Led the tennis programme in Alicante from 2010 to 2012."
+    ],
+    [
+      "Padel",
+      "2013 – 2016    /    WPT",
+      "British Padel Tour",
+      "gb",
+      "WPT individual",
+      "wpt",
+      "WPT pairs",
+      "pair",
+      "Won the 2014 Valencian Masters with Matías Nicoletti. Played for Great Britain in Qatar in 2020 and Dubai in 2022.",
+      "Coached professional padel players from 2016 and ran {club} in Spain. Joined Rocks Lane in London as Head Coach in 2026."
+    ]
+  ],
+  "pins": [
+    [
+      "On court",
+      "Head Coach at {academy}, Chiswick, in 2026. Coached ATP and WTA players earlier in my career."
+    ],
+    [
+      "Club operations",
+      "Owned and ran {club} in Finestrat, Spain, from 2019 to 2026 while coaching tennis and padel players."
+    ],
+    [
+      "Commercial work",
+      "Gave international exhibitions with adidas in 2015. Became a national distributor for Robin Söderling’s RS brand in 2020."
+    ]
+  ],
+  "periods": [
+    [
+      "Tennis director",
+      2010,
+      2012
+    ],
+    [
+      "World Padel Tour",
+      2013,
+      2016
+    ],
+    [
+      "Club owner",
+      2019,
+      2026
+    ],
+    [
+      "Head coach, London",
+      2026,
+      2026
+    ]
+  ],
+  "route": [
+    [
+      "2015",
+      "Exhibitions",
+      "Signed with adidas International as a player. Demonstrated padel in the Bahamas, London and France."
+    ],
+    [
+      "2020",
+      "Distribution",
+      "Became a national distributor for Robin Söderling’s RS brand while running {club} in Finestrat."
+    ],
+    [
+      "2020 + 2022",
+      "Great Britain",
+      "Represented Great Britain at the World Padel Championships in Qatar and Dubai."
+    ],
+    [
+      "2026",
+      "London",
+      "Head Coach at {academy} in Chiswick. Previously coached Jelena Janković and Tamira Paszek on the WTA tour."
+    ]
+  ],
+  "international": "2023   /   GREAT BRITAIN   /   MEN’S 40+   /   FIP SENIOR EUROPEAN PADEL CHAMPIONSHIPS",
+  "credit": "© @richardbrooks_",
+  "country": "GBR"
+}

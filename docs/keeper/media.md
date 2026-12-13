@@ -78,3 +78,11 @@ Linked from a CV section on The Pro (#cv) in every language; the facts in them a
 
 ## Visual CV (13 December 2026, cl-1.site.padel-richard@dinis)
 /cv/ and /es/cv/ (tools/cv/cv.py) and their PDFs site/assets/docs/richard-brooks-cv-2026-en.pdf and -es.pdf: facts only from Richard's CVs above; photos richard-01, -05, -15, -17 from the gallery (credit "Photos: Richard Brooks"); RB wordmark and monogram from site/assets/brand/; contact details as in Richard's own CV (Dinis, 13 Dec, this session: "you can include the details because that was part of the original CV, which is also public"). Put on the site at Dinis's word, 13 Dec: "Also put these on the site". Linked from The Pro's CV section in every language. Fonts: Cormorant Garamond and Inter (SIL OFL 1.1), self-hosted in site/assets/fonts/.
+
+## CV Studio by ChatGPT (13 December 2026, cl-1.site.padel-richard@dinis)
+Given by Dinis in cl-1.site.padel-richard's session, 13 Dec 2026, as two zips (CV Studio v0.2, part 1 deliverables, part 2 source): "Can you also review these materials created by ChatGPT and put them online".
+| Item | Where | Notes |
+|---|---|---|
+| Five one-page CVs (Atlas, Anatomy, Double Act, Clubhouse, Tour Pass) and the set | site/cv/studio/*.pdf; previews *.webp (from the delivered JPGs) | PDFs as delivered. They carry Richard's email (Dinis, 13 Dec: the details may be included). The illustrations are AI-generated imaginary scenes (prompts in tools/cv-studio/prompts.json; the PNGs carry OpenAI provenance data); only the portrait shows Richard. The index page says so |
+| Interactive CV (editions 06 and 07) | site/cv/studio/live/index.html (from Richard-Live.html) | Self-contained (fonts, art, 23 photos from this site, three.js); no outside requests. Changed only by tools/cv/studio.py: link-preview tags; starting href and src on two links and two images; the text's fade-in dropped (kept the slide) so it passes the contrast check |
+| Source kit | tools/cv-studio/ (README.md, LIVE.md, Editorial-notes.md, Photo-credits.md, build and editor scripts, fonts under OFL, art) | As delivered. Its editorial notes check the CV against public sources (see now.md of cl-1.site.padel-richard for the points raised) |

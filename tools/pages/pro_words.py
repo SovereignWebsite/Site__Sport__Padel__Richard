@@ -61,11 +61,11 @@ for _k, _v in (("en", EN), ("es", ES), ("ca", CA)):
     _v["photos"] = PH[_k]
 # Richard's own CVs, in English and Spanish, given by Dinis in cl-1.site.padel-richard's session, 13 Dec 2026 ("Ok here are the latest docs I received from Richard, can you put them on the site?"); docs/keeper/media.md.
 CV = {"en": dict(k="CV", h="Richard's CV", d="Richard's own CV: his tennis and padel rankings, results, coaching and work since 1994.",
-                 en="Download in English (PDF, 2.3 MB)", es="Download in Spanish (PDF, 2.3 MB)", v="See the visual CV"),
+                 en="Download in English (PDF, 2.3 MB)", es="Download in Spanish (PDF, 2.3 MB)", v="See the visual CV", s="CV Studio: five editions"),
       "es": dict(k="Currículum", h="El currículum de Richard", d="El currículum de Richard, escrito por él: sus rankings y resultados de tenis y pádel, sus jugadores y su trabajo desde 1994.",
-                 en="Descargar en inglés (PDF, 2,3 MB)", es="Descargar en español (PDF, 2,3 MB)", v="Ver el currículum visual"),
+                 en="Descargar en inglés (PDF, 2,3 MB)", es="Descargar en español (PDF, 2,3 MB)", v="Ver el currículum visual", s="CV Studio: cinco ediciones (en inglés)"),
       "ca": dict(k="Currículum", h="El currículum de Richard", d="El currículum de Richard, escrit per ell: els seus rànquings i resultats de tennis i pàdel, els seus jugadors i la seva feina des del 1994.",
-                 en="Descarregar en anglès (PDF, 2,3 MB)", es="Descarregar en castellà (PDF, 2,3 MB)", v="Veure el currículum visual (en castellà)")}
+                 en="Descarregar en anglès (PDF, 2,3 MB)", es="Descarregar en castellà (PDF, 2,3 MB)", v="Veure el currículum visual (en castellà)", s="CV Studio: cinc edicions (en anglès)")}
 for _k, _v in (("en", EN), ("es", ES), ("ca", CA)):
     _v["cv"] = CV[_k]
 P = {"en": EN, "es": ES, "ca": CA, "es-ar": ES, "es-mx": ES}

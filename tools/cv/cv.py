@@ -227,7 +227,7 @@ def page(w):
     ul = lambda xs: "<ul>" + "".join(f"<li>{x}</li>" for x in xs) + "</ul>"
     contact = "".join(f'<li><span>{k}</span><a href="{u}">{v}</a></li>' for k, v, u in CONTACT)
     body = f"""<body>
-<nav class="tools" aria-label="{w['title']}"><a href="{o_href}" hreflang="{o_code}">{o_lab}</a><a href="{pdf}" type="application/pdf">{w['pdf']}</a><a href="{'/' if w['lang'].startswith('en') else '/es/'}#cv">Richard Brooks</a></nav>
+<nav class="tools" aria-label="{w['title']}"><a href="{o_href}" hreflang="{o_code}">{o_lab}</a><a href="{pdf}" type="application/pdf">{w['pdf']}</a><a href="/cv/studio/">CV Studio</a><a href="{'/' if w['lang'].startswith('en') else '/es/'}#cv">Richard Brooks</a></nav>
 <main>
 <article class="sheet" aria-label="{w['title']}, 1">
 <header class="top">

@@ -514,7 +514,7 @@ def pro(lang, home=False):
     alt = "Richard Brooks, World Padel Tour, Madrid"
     first = "en" if lang == "en" else "es"
     cvl = "".join(f'<a{" class=\"main\"" if c == first else ""} href="/assets/docs/richard-brooks-cv-{c}.pdf" hreflang="{c}" type="application/pdf">{w["cv"][c]}</a>' for c in sorted(("en", "es"), key=lambda c: c != first))
-    cvl = f'<a class="main" href="{"/cv/" if lang == "en" else "/es/cv/"}">{w["cv"]["v"]}</a>' + cvl.replace(' class="main"', "")
+    cvl = f'<a class="main" href="{"/cv/" if lang == "en" else "/es/cv/"}">{w["cv"]["v"]}</a><a href="/cv/studio/">{w["cv"]["s"]}</a>' + cvl.replace(' class="main"', "")
     ph = w["photos"]
     gal = "".join(f'<li><figure><img src="/assets/photos/gallery/richard-{i:02d}.webp" width="{pw}" height="{phh}" alt="Richard Brooks: {ph['cats'][c]}" loading="lazy" decoding="async"><figcaption>{ph['cats'][c]}. {ph['credit']}</figcaption></figure></li>'
                   for i, (c, pw, phh) in enumerate(GALLERY, 1))
