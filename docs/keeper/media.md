@@ -68,3 +68,10 @@ Richard's reel is made by the padel production studio (director cl-8.padel.studi
 |---|---|---|---|
 | site/assets/video/richard-reel.mp4 | Richard's reel, final cut v0.11 (manifest digest 360baa03daa6e360eb2dac97daccf06f6e060e73bdffb0d703fd535b13b1a429), web version 540x960, 33.9 s, 2.2 MB, sha256 336e2d80271cd5644bb29084b38bcb8f87acd68c14e9cae2ed49c86809e34eb6 | Made by the padel production studio (cl-8.padel.studio, cl-8.padel.production); sent by SG/Send transfer, hash checked. Dinis in keeper gen 5's session, 5 Dec 2026: "yes, publish v0.11 on the site, commit the file (I just checked and this 2Mb version looks good)". Richard's consent: docs/keeper/consent.md | As delivered; no AI-animated shot of Richard; AI background plate labelled in frame; Suno music credited as AI |
 | site/assets/video/richard-reel-poster.webp | Poster frame: the RB lockup at 29.3 s of the cut, 24 KB, sha256 a7f06cd5... | Site__Sport__Padel docs/studio/productions/richard-reel/v0.11/poster/ (SHA256SUMS checked) | As delivered |
+
+## Richard's CVs (13 December 2026, cl-1.site.padel-richard@dinis)
+| File | What it is | Source and authorisation | Processing |
+|---|---|---|---|
+| site/assets/docs/richard-brooks-cv-en.pdf | Richard's CV in English, 4 pages (Canva), 2.3 MB, sha256 f819e3e1b7411a1c... | Given by Dinis in cl-1.site.padel-richard's session (https://claude.ai/code/session_018yvwtQT8TzJf8SKTfsm9wN), 13 Dec 2026: "Ok here are the latest docs I received from Richard, can you put them on the site?" Richard's consent: docs/keeper/consent.md | As delivered, not altered. It carries Richard's own email, website and social handles |
+| site/assets/docs/richard-brooks-cv-es.pdf | The same CV in Spanish, 3 pages, 2.3 MB, sha256 074d28e02673bcf3... | As above | As above |
+Linked from a CV section on The Pro (#cv) in every language; the facts in them are not yet used in the site's own words (see the plan sent to Dinis).

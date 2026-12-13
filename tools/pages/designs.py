@@ -491,6 +491,7 @@ main{max-width:72rem;margin:0 auto;padding:0 1.25rem 3rem}
 .card{background:var(--surface);border:1px solid var(--line);border-top:2px solid var(--gold);padding:1.6rem 1.4rem}.card b{display:block;color:var(--gold);font-size:2.6rem;font-weight:600;line-height:1}.card span{display:block;margin-top:.6rem;color:var(--fg)}
 .sec .vid{margin:0;max-width:none}.sec .prow{grid-template-columns:1fr 1fr;gap:1.2rem}.sec .prow img{aspect-ratio:4/3;object-fit:cover;object-position:50% 30%}.sec .vgrid{grid-template-columns:repeat(auto-fill,minmax(16rem,1fr))}.sec .vid h2{display:none}.sec .vgrid video,.sec .vgrid img,.sec .prow img{border-radius:4px}
 .illus{color:var(--muted);font-size:1rem}
+.cvd{max-width:40rem;font-size:1.2rem;line-height:1.7;margin:0}.cvl{justify-content:flex-start}
 .reach p{max-width:38rem;color:var(--muted)}
 footer{border-top:1px solid var(--line);margin-top:4rem;padding-top:1rem;font-size:.85rem;color:var(--muted)}footer a{color:var(--fg)}
 @media (max-width:48rem){.pro-nav{display:flex;gap:.8rem}.pro-nav ul{gap:0 1rem}.sec .prow{grid-template-columns:1fr}.prof{grid-template-columns:1fr}.prof figure{max-width:15rem}.phero{min-height:auto;padding-top:5rem}}"""
@@ -511,11 +512,13 @@ def pro(lang, home=False):
     cards = "".join(f'<li class="card"><b>{n}</b><span>{x}</span></li>' for n, x in w["cards"])
     bio = "".join(f"<p>{p}</p>" for p in w["bio"])
     alt = "Richard Brooks, World Padel Tour, Madrid"
+    first = "en" if lang == "en" else "es"
+    cvl = "".join(f'<a{" class=\"main\"" if c == first else ""} href="/assets/docs/richard-brooks-cv-{c}.pdf" hreflang="{c}" type="application/pdf">{w["cv"][c]}</a>' for c in sorted(("en", "es"), key=lambda c: c != first))
     ph = w["photos"]
     gal = "".join(f'<li><figure><img src="/assets/photos/gallery/richard-{i:02d}.webp" width="{pw}" height="{phh}" alt="Richard Brooks: {ph['cats'][c]}" loading="lazy" decoding="async"><figcaption>{ph['cats'][c]}. {ph['credit']}</figcaption></figure></li>'
                   for i, (c, pw, phh) in enumerate(GALLERY, 1))
     body = f"""<nav class="pro-nav" aria-label="Richard Brooks"><a class="mono" href="/{me}" aria-label="Richard Brooks"><img src="/assets/brand/rb-monogram-cream.svg" width="358" height="291" alt=""></a>
-<ul><li><a href="#profile">{w['profile']}</a></li><li><a href="#results">{w['results']}</a></li><li><a href="#gallery">{w['gallery']}</a></li><li><a href="/{me}plays/">{t['plays_t']}</a></li></ul></nav>
+<ul><li><a href="#profile">{w['profile']}</a></li><li><a href="#results">{w['results']}</a></li><li><a href="#gallery">{w['gallery']}</a></li><li><a href="#cv">{w['cv']['k']}</a></li><li><a href="/{me}plays/">{t['plays_t']}</a></li></ul></nav>
 <header class="phero">
 <img src="/assets/photos/richard-hero-madrid.webp" width="1030" height="680" alt="{alt}" fetchpriority="high" decoding="async">
 <div class="ph-in"><p class="kick">{w['kicker']}</p>
@@ -530,6 +533,8 @@ def pro(lang, home=False):
 <section class="sec" id="profile" aria-labelledby="profile-h"><p class="kick">{w['profile']}</p><h2 id="profile-h">{w['profile_h']}</h2>
 <div class="prof">{photo(t, 'face', 'portrait', eager=False)}<div>{bio}</div></div></section>
 <section class="sec" id="results" aria-labelledby="results-h"><p class="kick">{w['results']}</p><h2 id="results-h">{w['results_h']}</h2><ul class="cards">{cards}</ul></section>
+<section class="sec" id="cv" aria-labelledby="cv-h"><p class="kick">{w['cv']['k']}</p><h2 id="cv-h">{w['cv']['h']}</h2><p class="cvd">{w['cv']['d']}</p>
+<p class="cta cvl">{cvl}</p></section>
 <div class="sec" id="gallery"><p class="kick">{w['gallery']}</p><h2>{ph['h']}</h2><ul class="pgal">{gal}</ul><h2>{t['video_t']}</h2>{video_block(t)}</div>
 <section class="sec" id="plays" aria-labelledby="plays-h"><p class="kick">{t['plays_t']}</p><h2 id="plays-h">{t['pz_kicker']}</h2><p class="illus">{t['illus']}</p>{play('broadcast', more=(t, 'pro', lang, home))}</section>
 <section class="sec reach" id="contact" aria-labelledby="contact-h"><h2 id="contact-h">{t['reach']}</h2><p>{t['contact_d']}</p></section>
